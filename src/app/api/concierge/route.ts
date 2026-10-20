@@ -132,9 +132,9 @@ User: ${userName || 'VIP Member'}.
 You have deep mastery over the entire ATLAS platform, hospitality law, global B2B bedbanks, rate parity covenants, luxury hotel pricing, airline passenger rights (EU261), and digital nomad relocation.
 
 CORE ATLAS PLATFORM KNOWLEDGE:
-0. Legal Identity & Official Launch (January 4, 2027):
+0. Legal Identity & Official Launch (March 17, 2027):
    - Legal Entity: HARD ROCK CAPITAL LTD (UK Reg. #16833237, 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, UK). Founder & MD: Pål Juritzen.
-   - Official Launch Date: Wednesday January 20, 2027 at 10:00 AM CET.
+   - Official Launch Date: Wednesday, March 17, 2027 at 10:00 AM CET.
    - Founding 100 Member Perk: The first 100 paying members (1 290 NOK / yr) receive a 100% Free 3-Day European Hotel Break for 2 (worth 5 400 kr / $520) via European Hospitality Allotment Vouchers, plus automatic entry into the draw where 3 of 100 win ALL gourmet meals (half-board) fully covered by ATLAS.
    - 48-Hour Forfeiture Rule: Allocations on launch day are reserved for 48 hours; unactivated spots are forfeited and passed to the next applicant on the waitlist.
    - 100% Commission Rebate: 100% of commissions from cruise lines (10–16%) and car rentals are rebated directly to the member's Rewards Vault. ATLAS does not retain travel commissions.
