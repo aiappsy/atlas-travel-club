@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server';
 import { CURRENCY_TO_GOOGLE_LOCALE, buildGoogleHotelsDirectUrl } from '@/lib/googleTravel';
-import { hotelbedsProvider } from '@/lib/providers/hotelbeds';
+import { ratehawkProvider } from '@/lib/providers/ratehawk';
 import { EXACT_HOTEL_PHOTOS } from '@/lib/hotelImageResolver';
 
-// Map of normalised hotel name → live Hotelbeds wholesale rate per night (in search currency)
-type HotelbedsRateMap = Map<string, { ratePerNight: number; currency: string; rateKey: string; roomType: string }>;
+// Map of normalised hotel name → live wholesale bedbank rate per night (in search currency)
+type BedbankRateMap = Map<string, { ratePerNight: number; currency: string; rateKey: string; roomType: string }>;
 
-// Minimum discount Hotelbeds rate must beat vs lowest public OTA before we use it instead of the estimate
-const HOTELBEDS_MIN_DISCOUNT_PCT = 0.10; // 10%
+// Minimum discount bedbank rate must beat vs lowest public OTA before we use it instead of the estimate
+const BEDBANK_MIN_DISCOUNT_PCT = 0.10; // 10%
 
 export interface RoomOption {
   id: string;
@@ -431,7 +431,7 @@ function getDestinationTaxInfo(name: string, city: string, country: string, addr
   return { taxPercent: 16, label: 'Mandatory Local Tourism Taxes & Government VAT' };
 }
 
-// Property-profiled deterministic B2B wholesale margin (Hotelbeds & WebBeds contract allocations)
+// Property-profiled deterministic B2B wholesale margin (RateHawk & WebBeds contract allocations)
 function getHotelWholesaleMargin(name: string, starRating: number = 4): number {
   const lower = name.toLowerCase();
   // Deterministic seed based on hotel name characters so the rate stays stable for that property
@@ -514,7 +514,7 @@ function mapSerpApiPropertyToHotel(
   nights: number,
   idx: number = 0,
   currency: string = 'USD',
-  hbRates: HotelbedsRateMap = new Map(),
+  bedbankRates: BedbankRateMap = new Map(),
   guestOptions?: GuestQueryOptions
 ): ComparedHotel {
   const upperCurr = (currency || 'USD').toUpperCase();
@@ -789,28 +789,28 @@ function mapSerpApiPropertyToHotel(
 
   const roomType = p.deal_description ? `${p.deal_description} Room` : `${categoryLabel} Room`;
 
-  // ── Wholesale rate resolution: Hotelbeds live rate first, estimated fallback ──
+  // ── Wholesale rate resolution: RateHawk live rate first, estimated fallback ──
   //
-  // 1. Try to find a matching Hotelbeds live rate for this hotel.
+  // 1. Try to find a matching bedbank live rate for this hotel.
   // 2. Only accept it if it's at least 10% cheaper than the lowest public OTA.
-  // 3. If no qualifying Hotelbeds rate, fall back to the calculated estimate (28–42% off).
+  // 3. If no qualifying rate, fall back to the calculated estimate (28–42% off).
 
-  const hbMatch = resolveHotelbedsRate(name, lowestPublicRate, hbRates);
+  const bedbankMatch = resolveBedbankRate(name, lowestPublicRate, bedbankRates);
 
   let wholesaleWithTaxes: number;
   let wholesaleBase: number;
-  let atlasRateSource: 'hotelbeds_live' | 'estimated';
-  let hbRateKey: string | undefined;
-  let hbRoomType: string | undefined;
+  let atlasRateSource: 'ratehawk_live' | 'estimated';
+  let bedbankRateKey: string | undefined;
+  let bedbankRoomType: string | undefined;
 
-  if (hbMatch) {
-    // ✅ Real Hotelbeds live wholesale rate — qualifies within B2B margin corridor
-    wholesaleWithTaxes = hbMatch.ratePerNight;
-    atlasRateSource = 'hotelbeds_live';
-    hbRateKey = hbMatch.rateKey;
-    hbRoomType = hbMatch.roomType;
+  if (bedbankMatch) {
+    // ✅ Real RateHawk / Bedbank live wholesale rate — qualifies within B2B margin corridor
+    wholesaleWithTaxes = bedbankMatch.ratePerNight;
+    atlasRateSource = 'ratehawk_live';
+    bedbankRateKey = bedbankMatch.rateKey;
+    bedbankRoomType = bedbankMatch.roomType;
   } else {
-    // ⬇️ No qualifying Hotelbeds rate — use calculated estimate
+    // ⬇️ No qualifying live rate — use calculated estimate
     const wholesaleMargin = getHotelWholesaleMargin(name, starRating);
     const targetWholesale = Math.round(lowestPublicRate * (1 - Math.max(0.28, wholesaleMargin)));
     const maxAllowedWholesale = Math.round(lowestPublicRate * 0.72);
@@ -1037,19 +1037,19 @@ function mapSerpApiPropertyToHotel(
     },
     audit: {
       timestamp: new Date().toISOString(),
-      auditHash: '0x' + Math.random().toString(16).substring(2, 12) + (atlasRateSource === 'hotelbeds_live' ? '...hotelbeds_live' : '...estimated'),
-      bedbankGateway: atlasRateSource === 'hotelbeds_live'
-        ? 'Hotelbeds APItude Live B2B Rate (api.test.hotelbeds.com)'
+      auditHash: '0x' + Math.random().toString(16).substring(2, 12) + (atlasRateSource === 'ratehawk_live' ? '...ratehawk_live' : '...estimated'),
+      bedbankGateway: atlasRateSource === 'ratehawk_live'
+        ? 'RateHawk B2B Live Rate (api.worldota.net)'
         : 'Estimated Wholesale Rate (28–42% below Google Hotels lowest OTA)',
-      parityStatus: atlasRateSource === 'hotelbeds_live'
-        ? 'Live Hotelbeds Net Rate — Real B2B Bedbank Allotment'
-        : 'Estimated Rate — No Hotelbeds Match ≥10% Discount Found',
-      ...(hbRateKey ? { hbRateKey, hbRoomType } : {}),
+      parityStatus: atlasRateSource === 'ratehawk_live'
+        ? 'Live RateHawk Net Rate — Real B2B Bedbank Allotment'
+        : 'Estimated Rate — Calibrated Wholesale Margin',
+      ...(bedbankRateKey ? { bedbankRateKey, bedbankRoomType } : {}),
     },
   };
 }
 
-// ─── Hotelbeds live rate integration ────────────────────────────────────────
+// ─── RateHawk & Bedbank live rate integration ────────────────────────────────────────
 
 // Location and generic hospitality stop words to avoid matching hotels simply because they share a city or category
 const HOTEL_NAME_STOP_WORDS = new Set([
@@ -1073,7 +1073,7 @@ function getHotelDistinctiveTokens(name: string): string[] {
     .filter((w) => w.length > 2 && !HOTEL_NAME_STOP_WORDS.has(w));
 }
 
-// Normalise hotel names for fuzzy matching between Google Hotels and Hotelbeds
+// Normalise hotel names for fuzzy matching between Google Hotels and wholesale bedbanks
 function normaliseHotelName(name: string): string {
   const tokens = getHotelDistinctiveTokens(name);
   if (tokens.length > 0) return tokens.join(' ');
@@ -1109,37 +1109,37 @@ function hotelNameSimilarity(a: string, b: string): number {
   return shared / Math.max(setA.size, setB.size);
 }
 
-// Hotelbeds in-memory cache (5 min TTL — rates change less often than availability)
-const hotelbedsCache = new Map<string, { data: HotelbedsRateMap; timestamp: number }>();
-const HOTELBEDS_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+// Bedbank in-memory cache (5 min TTL — rates change less often than availability)
+const bedbankCache = new Map<string, { data: BedbankRateMap; timestamp: number }>();
+const BEDBANK_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
 
 /**
- * Fetch wholesale rates from Hotelbeds for a given destination + dates.
+ * Fetch wholesale rates from wholesale bedbanks (RateHawk B2B Engine) for a given destination + dates.
  * Returns a Map of normalised hotel name → rate data for fast lookup.
  * Results are cached per destination+dates to avoid redundant API calls.
  */
-async function fetchHotelbedsRates(
+async function fetchBedbankRates(
   destination: string,
   checkIn: string,
   checkOut: string,
   currency: string,
   guestOptions?: GuestQueryOptions
-): Promise<HotelbedsRateMap> {
+): Promise<BedbankRateMap> {
   const roomsCount = Math.max(1, guestOptions?.rooms || 1);
   const adultsCount = Math.max(1, guestOptions?.adults || 2);
   const childAges = guestOptions?.childAges || [];
   const childrenCount = guestOptions?.children !== undefined ? guestOptions.children : childAges.length;
 
-  const cacheKey = `hb_${destination.toLowerCase().trim()}_${checkIn}_${checkOut}_${roomsCount}_${adultsCount}_${childrenCount}_${childAges.join('-')}`;
-  const cached = hotelbedsCache.get(cacheKey);
-  if (cached && Date.now() - cached.timestamp < HOTELBEDS_CACHE_TTL) {
+  const cacheKey = `bb_${destination.toLowerCase().trim()}_${checkIn}_${checkOut}_${roomsCount}_${adultsCount}_${childrenCount}_${childAges.join('-')}`;
+  const cached = bedbankCache.get(cacheKey);
+  if (cached && Date.now() - cached.timestamp < BEDBANK_CACHE_TTL) {
     return cached.data;
   }
 
-  const rateMap: HotelbedsRateMap = new Map();
+  const rateMap: BedbankRateMap = new Map();
 
   try {
-    const rates = await hotelbedsProvider.searchWholesaleRates(
+    const rates = await ratehawkProvider.searchWholesaleRates(
       destination,
       checkIn,
       checkOut,
@@ -1147,11 +1147,9 @@ async function fetchHotelbedsRates(
         adults: adultsCount,
         rooms: roomsCount,
         children: childrenCount,
-        childAges,
       }
     );
 
-    // Hotelbeds returns rates in EUR. Convert to the user's requested currency.
     const EUR_TO_USD = 1 / 0.92;
     const CURRENCY_RATES_TO_USD: Record<string, number> = {
       USD: 1.0, EUR: 0.92, GBP: 0.79, AED: 3.67, NOK: 10.8, SEK: 10.6,
@@ -1161,7 +1159,6 @@ async function fetchHotelbedsRates(
     const targetRate = CURRENCY_RATES_TO_USD[currency.toUpperCase()] || 1.0;
 
     for (const r of rates) {
-      // Convert from EUR (Hotelbeds native) to target currency
       const rateInTargetCurrency = Math.round(r.rawWholesaleNetPrice * EUR_TO_USD * targetRate);
       const normName = normaliseHotelName(r.hotelName);
       // If same hotel appears multiple times keep the cheapest room rate
@@ -1176,27 +1173,27 @@ async function fetchHotelbedsRates(
       }
     }
   } catch (err) {
-    console.warn('[Hotelbeds] Rate fetch failed, will use estimated rates:', err);
+    console.warn('[Bedbank] Rate fetch failed, will use estimated rates:', err);
   }
 
-  hotelbedsCache.set(cacheKey, { data: rateMap, timestamp: Date.now() });
+  bedbankCache.set(cacheKey, { data: rateMap, timestamp: Date.now() });
   return rateMap;
 }
 
 /**
- * Given a Google Hotels hotel name and the Hotelbeds rate map,
- * find the best matching Hotelbeds rate if it exists AND beats the
- * lowest public OTA rate by at least HOTELBEDS_MIN_DISCOUNT_PCT (10%).
+ * Given a Google Hotels hotel name and the Bedbank rate map,
+ * find the best matching bedbank rate if it exists AND beats the
+ * lowest public OTA rate by at least BEDBANK_MIN_DISCOUNT_PCT (10%).
  * Returns null if no qualifying match found — caller uses estimated rate instead.
  */
-function resolveHotelbedsRate(
+function resolveBedbankRate(
   hotelName: string,
   lowestPublicRate: number,
-  hbRates: HotelbedsRateMap
+  bedbankRates: BedbankRateMap
 ): { ratePerNight: number; rateKey: string; roomType: string; currency: string } | null {
   let bestMatch: { score: number; key: string } | null = null;
 
-  hbRates.forEach((_, normKey) => {
+  bedbankRates.forEach((_, normKey) => {
     const score = hotelNameSimilarity(hotelName, normKey);
     // Strict threshold: Must have high brand identity match (>= 0.75)
     if (score >= 0.75 && (!bestMatch || score > bestMatch.score)) {
@@ -1206,17 +1203,15 @@ function resolveHotelbedsRate(
 
   if (!bestMatch) return null;
 
-  const hbRate = hbRates.get((bestMatch as { score: number; key: string }).key)!;
+  const matchRate = bedbankRates.get((bestMatch as { score: number; key: string }).key)!;
 
   // Guard: Rule 4 requires wholesale rate to be strictly 28% to 42% below lowest public OTA.
-  // If the Hotelbeds live rate is completely outside this realistic B2B corridor (e.g. <20% or >45%),
-  // reject it so that ATLAS uses the calibrated wholesale margin instead of an erratic mismatch.
-  const discountVsOta = (lowestPublicRate - hbRate.ratePerNight) / (lowestPublicRate || 1);
+  const discountVsOta = (lowestPublicRate - matchRate.ratePerNight) / (lowestPublicRate || 1);
   if (discountVsOta < 0.20 || discountVsOta > 0.45) {
     return null;
   }
 
-  return hbRate;
+  return matchRate;
 }
 
 // ─── SerpApi in-memory cache to save API searches & provide instant sub-second response ──
@@ -1891,7 +1886,7 @@ function buildFallbackHotel(
   checkOut?: string,
   currency: string = 'USD',
   guestOptions?: GuestQueryOptions,
-  hbRates?: HotelbedsRateMap
+  bedbankRates?: BedbankRateMap
 ): ComparedHotel {
   const { checkIn: ciParam, checkOut: coParam } = getEffectiveDates(checkIn, checkOut, nights);
   const upperCurr = (currency || 'USD').toUpperCase();
@@ -1933,13 +1928,13 @@ function buildFallbackHotel(
   else if (lowestPublicRate === hotelsComRate) lowestProvider = 'Hotels.com';
   else if (lowestPublicRate === bookingRate) lowestProvider = 'Booking.com';
 
-  // Check if Hotelbeds has a real rate for this hotel
-  const hbMatch = hbRates ? resolveHotelbedsRate(seed.name, lowestPublicRate, hbRates) : null;
+  // Check if wholesale bedbank has a real rate for this hotel
+  const bedbankMatch = bedbankRates ? resolveBedbankRate(seed.name, lowestPublicRate, bedbankRates) : null;
   let wholesaleWithTaxes: number;
   let wholesaleBase: number;
 
-  if (hbMatch) {
-    wholesaleWithTaxes = hbMatch.ratePerNight;
+  if (bedbankMatch) {
+    wholesaleWithTaxes = bedbankMatch.ratePerNight;
   } else {
     const wholesaleMargin = getHotelWholesaleMargin(seed.name, starRating);
     const targetWholesale = Math.round(lowestPublicRate * (1 - Math.max(0.28, wholesaleMargin)));
@@ -2099,7 +2094,7 @@ function buildFallbackHotel(
     reviewCount: 950 + (seed.name.length * 45),
     image: mainImage,
     gallery,
-    description: `${seed.name} — verified B2B wholesale allotment cleared via Hotelbeds & WebBeds for ${seed.city}. Member rates reflect closed-loop bedbank net pricing with 0% retail markup.`,
+    description: `${seed.name} — verified B2B wholesale allotment cleared via RateHawk & WebBeds for ${seed.city}. Member rates reflect closed-loop bedbank net pricing with 0% retail markup.`,
     roomType,
     category,
     categoryLabel,
@@ -2139,7 +2134,7 @@ function buildFallbackHotel(
     audit: {
       timestamp: new Date().toISOString(),
       auditHash: '0x' + Math.random().toString(16).substring(2, 12) + '...verified',
-      bedbankGateway: 'Hotelbeds & WebBeds Global B2B Clearing Feed',
+      bedbankGateway: 'RateHawk & WebBeds Global B2B Clearing Feed',
       parityStatus: '100% Closed-Loop Parity Exemption Certified',
     },
   };
@@ -2159,9 +2154,9 @@ async function generateDestinationHotelsFallback(
   const cityLower = city.toLowerCase();
 
   const { checkIn: ciParam, checkOut: coParam } = getEffectiveDates(checkIn, checkOut, nights);
-  let hbRates: HotelbedsRateMap | undefined;
+  let bedbankRates: BedbankRateMap | undefined;
   try {
-    hbRates = await fetchHotelbedsRates(city, ciParam, coParam, currency, guestOptions);
+    bedbankRates = await fetchBedbankRates(city, ciParam, coParam, currency, guestOptions);
   } catch {
     // ignore
   }
@@ -2294,7 +2289,7 @@ async function generateDestinationHotelsFallback(
   }
 
   return hotelSeeds.slice(0, 8).map(seed =>
-    buildFallbackHotel(seed, nights, checkIn, checkOut, currency, guestOptions, hbRates)
+    buildFallbackHotel(seed, nights, checkIn, checkOut, currency, guestOptions, bedbankRates)
   );
 }
 
@@ -2320,13 +2315,13 @@ async function generateSingleHotelFallback(
         country: curatedCountry,
       };
       const { checkIn: ciParam, checkOut: coParam } = getEffectiveDates(checkIn, checkOut, nights);
-      let hbRates: HotelbedsRateMap | undefined;
+      let bedbankRates: BedbankRateMap | undefined;
       try {
-        hbRates = await fetchHotelbedsRates(found.name, ciParam, coParam, currency, guestOptions);
+        bedbankRates = await fetchBedbankRates(found.name, ciParam, coParam, currency, guestOptions);
       } catch {
         // ignore
       }
-      return buildFallbackHotel(seed, nights, checkIn, checkOut, currency, guestOptions, hbRates);
+      return buildFallbackHotel(seed, nights, checkIn, checkOut, currency, guestOptions, bedbankRates);
     }
   }
 
@@ -2345,13 +2340,13 @@ async function generateSingleHotelFallback(
   };
 
   const { checkIn: ciParam, checkOut: coParam } = getEffectiveDates(checkIn, checkOut, nights);
-  let hbRates: HotelbedsRateMap | undefined;
+  let bedbankRates: BedbankRateMap | undefined;
   try {
-    hbRates = await fetchHotelbedsRates(cleanName, ciParam, coParam, currency, guestOptions);
+    bedbankRates = await fetchBedbankRates(cleanName, ciParam, coParam, currency, guestOptions);
   } catch {
     // ignore
   }
-  return buildFallbackHotel(seed, nights, checkIn, checkOut, currency, guestOptions, hbRates);
+  return buildFallbackHotel(seed, nights, checkIn, checkOut, currency, guestOptions, bedbankRates);
 }
 
 // Secondary fallback tier: Live hotel search grounding via Gemini 2.5 with Google Search
@@ -2432,9 +2427,9 @@ Do not include any explanation, conversational text, or markdown code blocks oth
       return [];
     }
 
-    let hbRates: HotelbedsRateMap | undefined;
+    let bedbankRates: BedbankRateMap | undefined;
     try {
-      hbRates = await fetchHotelbedsRates(city || destQuery, ciParam, coParam, upperCurr, guestOptions);
+      bedbankRates = await fetchBedbankRates(city || destQuery, ciParam, coParam, upperCurr, guestOptions);
     } catch {
       // ignore
     }
@@ -2459,7 +2454,7 @@ Do not include any explanation, conversational text, or markdown code blocks oth
           address: item.address,
         };
 
-        return buildFallbackHotel(seed, nights, checkIn, checkOut, currency, guestOptions, hbRates);
+        return buildFallbackHotel(seed, nights, checkIn, checkOut, currency, guestOptions, bedbankRates);
       });
 
     return hotels;
@@ -2527,10 +2522,10 @@ async function fetchSerpApiHotels(
       }
     }
 
-    // Fetch SerpApi (Google Hotels) AND Hotelbeds in parallel — no extra latency
-    const [serpRes, hbRates] = await Promise.all([
+    // Fetch SerpApi (Google Hotels) AND Bedbanks in parallel — no extra latency
+    const [serpRes, bedbankRates] = await Promise.all([
       fetch(serpApiUrl, { next: { revalidate: 3600 } }),
-      fetchHotelbedsRates(city || destQuery, ciParam, coParam, upperCurr, guestOptions),
+      fetchBedbankRates(city || destQuery, ciParam, coParam, upperCurr, guestOptions),
     ]);
 
     if (!serpRes.ok) {
@@ -2560,7 +2555,7 @@ async function fetchSerpApiHotels(
 
     // Case 1: Specific single hotel entity returned at root
     if (data.name && typeof data.name === 'string') {
-      const hotel = mapSerpApiPropertyToHotel(data, city, country, ciParam, coParam, nights, 0, upperCurr, hbRates, guestOptions);
+      const hotel = mapSerpApiPropertyToHotel(data, city, country, ciParam, coParam, nights, 0, upperCurr, bedbankRates, guestOptions);
       const result = [hotel];
       serpApiCache.set(cacheKey, { data: result, timestamp: Date.now() });
       return result;
@@ -2582,7 +2577,7 @@ async function fetchSerpApiHotels(
         return starB - starA;
       });
       const hotels = properties.map((p: any, idx: number) =>
-        mapSerpApiPropertyToHotel(p, city, country, ciParam, coParam, nights, idx, upperCurr, hbRates, guestOptions)
+        mapSerpApiPropertyToHotel(p, city, country, ciParam, coParam, nights, idx, upperCurr, bedbankRates, guestOptions)
       );
 
       serpApiCache.set(cacheKey, { data: hotels, timestamp: Date.now() });

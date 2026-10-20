@@ -594,8 +594,8 @@ export default function LuxuryHomePage() {
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               {locale === 'no'
-                ? 'Koblet direkte til store grossister (WebBeds, RateHawk, Hotelbeds) for ekte innkjøpspriser uten fordyrende OTA-påslag.'
-                : 'Direct connection to major B2B bedbanks (WebBeds, RateHawk, Hotelbeds) for raw wholesale rates without OTA advertising markup.'}
+                ? 'Koblet direkte til store grossister (WebBeds, RateHawk) for ekte innkjøpspriser uten fordyrende OTA-påslag.'
+                : 'Direct connection to major B2B bedbanks (WebBeds, RateHawk) for raw wholesale rates without OTA advertising markup.'}
             </p>
           </div>
 

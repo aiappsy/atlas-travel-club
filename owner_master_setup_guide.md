@@ -33,21 +33,21 @@ To breeze through the B2B verification process, keep these standard business det
 
 ---
 
-## 🏨 2. Wholesale Hotels: Hotelbeds & WebBeds
+## 🏨 2. Wholesale Hotels: RateHawk and WebBeds
 
 * **Service Provided**: Access to 400,000+ wholesale hotels worldwide at 30%–70% off Expedia rates.
 * **Estimated Approval**: 2 – 3 Business Days.
 * **Revenue Model**: 100% net rate pass-through to members (monetized via monthly memberships).
 
 ### Step-by-Step Registration:
-1. Go to **[hotelbeds.com/distribution](https://www.hotelbeds.com/distribution)** or **[webbeds.com/api-integration](https://www.webbeds.com/)**.
+1. Go to **[worldota.net](https://www.worldota.net)** or **[webbeds.com/api-integration](https://www.webbeds.com/)**.
 2. Click **"Become a Client / Partner"** and select **"Closed-Loop Travel Club / B2B Agency"**.
 3. Under *Integration Type*, select **"APIs (APItude / XML Booking API)"**.
-4. Once your account manager approves your contract, log into the **Hotelbeds Developer Portal** (`developer.hotelbeds.com`).
+4. Once your account manager approves your contract, log into the **RateHawk Developer Portal** (`docs.worldota.net`).
 5. Copy your **API Key**, **Secret**, and **Live Endpoint URL**.
 6. **Where to Paste in HotelsClub**:
    - Go to [Admin Console > B2B Suppliers](http://localhost:3005/admin).
-   - Paste your API Key under **Hotelbeds B2B API** and toggle **"Wholesale Hotel Engine"** in the Switchboard.
+   - Paste your API Key under **RateHawk B2B API** and toggle **"Wholesale Hotel Engine"** in the Switchboard.
 
 ---
 

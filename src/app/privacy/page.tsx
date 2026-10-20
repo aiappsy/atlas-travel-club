@@ -90,8 +90,8 @@ export default function PrivacyPolicyPage() {
             <ul className="list-disc pl-5 space-y-1 text-slate-600">
               <li>
                 {locale === 'no'
-                  ? 'B2B Bedbanks & GDS-nettverk: Overføring av gjestenavn til hotellets resepsjon (Hotelbeds, WebBeds, Amadeus).'
-                  : 'B2B Bedbanks & GDS Networks: Transmitting guest names to hotel front desks for voucher redemption (Hotelbeds, WebBeds, Amadeus).'}
+                  ? 'B2B Bedbanks & GDS-nettverk: Overføring av gjestenavn til hotellets resepsjon (RateHawk, WebBeds, Amadeus).'
+                  : 'B2B Bedbanks & GDS Networks: Transmitting guest names to hotel front desks for voucher redemption (RateHawk, WebBeds, Amadeus).'}
               </li>
               <li>
                 {locale === 'no'

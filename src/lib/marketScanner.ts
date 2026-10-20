@@ -58,7 +58,7 @@ export function runLiveMarketScan(): LiveMarketScanReport {
       savingsPerNight: 121,
       savingsPercent: 31,
       otaProvider: 'Expedia',
-      bedbankSource: 'Hotelbeds B2B Feed #4',
+      bedbankSource: 'RateHawk B2B Feed #4',
       lastAuditedSecondsAgo: Math.floor(Math.random() * 20) + 4,
     },
     {

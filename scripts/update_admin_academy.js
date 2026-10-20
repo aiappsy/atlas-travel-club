@@ -328,10 +328,10 @@ const academyTabView = `
                             💳 Stripe Issuing setup
                           </button>
                           <button
-                            onClick={() => handleAskTutor('What are the Hotelbeds APItude credentials and rate parity rules?')}
+                            onClick={() => handleAskTutor('What are the RateHawk WorldOTA API credentials and rate parity rules?')}
                             className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-sky-400 rounded-lg text-[11px] font-semibold border border-slate-700 transition-all"
                           >
-                            🏨 Hotelbeds onboarding
+                            🏨 RateHawk onboarding
                           </button>
                           <button
                             onClick={() => handleAskTutor('How do I set up Apple Wallet .pkpass and Google Wallet passes?')}

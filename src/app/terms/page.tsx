@@ -114,8 +114,8 @@ export default function TermsOfServicePage() {
             <p>
               <strong>{locale === 'no' ? 'Leverandørnettverk:' : 'Fulfillment:'}</strong>{' '}
               {locale === 'no'
-                ? 'Hotellbestillinger, villaer, cruise og flybilletter formidles gjennom direkte integrerte B2B Bedbanks, GDS-strømmer og partnernettverk (inkludert Hotelbeds, WebBeds og Amadeus).'
-                : 'Hotel bookings, luxury villas, nomad colivings, cruises, and jet charters are fulfilled through integrated direct B2B Bedbanks, GDS feeds, and partner networks (including Hotelbeds, WebBeds, and Amadeus).'}
+                ? 'Hotellbestillinger, villaer og flybilletter formidles gjennom direkte integrerte B2B Bedbanks, GDS-strømmer og partnernettverk (inkludert RateHawk, WebBeds og Amadeus).'
+                : 'Hotel bookings, luxury villas, nomad colivings, and jet charters are fulfilled through integrated direct B2B Bedbanks, GDS feeds, and partner networks (including RateHawk, WebBeds, and Amadeus).'}
             </p>
             <p>
               <strong>{locale === 'no' ? 'Kuponger & Bekreftelser:' : 'Vouchers:'}</strong>{' '}

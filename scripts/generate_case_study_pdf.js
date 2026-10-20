@@ -85,7 +85,7 @@ doc.addPage();
 addHeader('3. The Financial Anatomy of a Booking: Retail vs. Wholesale');
 
 doc.fillColor(dark).fontSize(8.5).font('Helvetica').text(
-  'To understand the "True Wholesale Cost," one must look toward B2B Bedbanks (Hotelbeds, WebBeds, Travco)—the private institutional exchanges where rooms are traded at raw clearing costs before the public retail marketing layer is applied.\n\n' +
+  'To understand the "True Wholesale Cost," one must look toward B2B Bedbanks (RateHawk, WebBeds, and Travco)—the private institutional exchanges where rooms are traded at raw clearing costs before the public retail marketing layer is applied.\n\n' +
   'Consider the economic breakdown of a standard 3-night stay in a 5-star property:',
   38,
   68,
@@ -200,7 +200,7 @@ const sovPillars = [
   {
     num: 'PILLAR 1',
     title: 'Wholesale Liquidity Access (B2B Bedbanks)',
-    desc: 'Direct XML/REST integration into B2B Bedbanks (Hotelbeds, WebBeds, Travco), bypassing the 18%–25% markup to access raw clearing net rates across 1,000,000+ properties.'
+    desc: 'Direct XML/REST integration into B2B Bedbanks (RateHawk, WebBeds, and Travco), bypassing the 18%–25% markup to access raw clearing net rates across 1,000,000+ properties.'
   },
   {
     num: 'PILLAR 2',

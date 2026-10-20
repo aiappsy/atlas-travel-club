@@ -474,13 +474,13 @@ function buildSetupGuideHtml() {
     },
     {
       num: '02',
-      title: 'Wholesale B2B Bedbanks: Hotelbeds & WebBeds',
-      portal: 'hotelbeds.com/distribution | webbeds.com',
+      title: 'Wholesale B2B Bedbanks: RateHawk and WebBeds',
+      portal: 'worldota.net | webbeds.com',
       approval: '2 – 3 Business Days',
       revenue: '100% Net Wholesale Pass-Through (Monetized via Subscriptions)',
       adminSection: 'Admin > B2B Suppliers',
       steps: [
-        'Register as a "Closed-Loop Private Travel Club" at hotelbeds.com/distribution.',
+        'Register as a "Closed-Loop Private Travel Club" at worldota.net.',
         'Request APItude REST / XML Booking API and Content credentials.',
         'Extract API Key, Secret, and Live Endpoint URL from Developer Portal.',
         'Paste in Admin > B2B Suppliers and toggle Wholesale Hotel Engine to Active.'

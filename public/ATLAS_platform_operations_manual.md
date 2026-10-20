@@ -76,7 +76,7 @@ Unlike public OTAs that pocket 100% of profits, ATLAS pools **20% of net company
 
 ### 4.2 Handling Check-in Inquiries
 If a hotel front desk claims they cannot find a reservation under the member's name:
-- Explain that the reservation is booked through the wholesale B2B bedbank allotment (e.g., Hotelbeds / WebBeds).
+- Explain that the reservation is booked through the wholesale B2B bedbank allotment (e.g., RateHawk / WebBeds).
 - Instruct the front desk agent to search by the **Bedbank Confirmation Reference Number** listed on the B2B Wholesale Voucher.
 
 ### Operator Action Checklist:

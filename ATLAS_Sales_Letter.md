@@ -48,7 +48,7 @@ Hotels cannot sell discounted rooms to the general public.
 
 > **The Closed-Loop Rule:** *A private, password-protected membership organization is legally classified as a private collective. Pricing displayed behind a paid member login is non-public and 100% EXEMPT from Rate Parity agreements.*
 
-Hotels quietly dump millions of unbooked rooms, suites, and private villas into confidential B2B clearinghouses known as **"Bedbanks" (Hotelbeds, WebBeds, Travco)** at raw wholesale cost.
+Hotels quietly dump millions of unbooked rooms, suites, and private villas into confidential B2B clearinghouses known as **"Bedbanks" (RateHawk, WebBeds, Travco)** at raw wholesale cost.
 
 **ATLAS is the master key to that confidential vault.**
 

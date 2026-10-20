@@ -44,7 +44,7 @@ export default function TravelDisclaimerPage() {
           <section className="space-y-3">
             <h2 className="text-lg font-black text-slate-900">1. Independent Third-Party Supplier Relationship</h2>
             <p>
-              HARD ROCK CAPITAL LTD ("ATLAS", trading as ATLAS Travel Club) acts solely as an intermediary technology collective facilitating bookings between authenticated club members and independent third-party travel suppliers—including B2B bedbanks (Hotelbeds, RateHawk, WebBeds), commercial airlines (via Duffel NDC), private jet charter operators, luxury villa managers, and car rental agencies (each, a "Travel Supplier").
+              HARD ROCK CAPITAL LTD ("ATLAS", trading as ATLAS Travel Club) acts solely as an intermediary technology collective facilitating bookings between authenticated club members and independent third-party travel suppliers—including B2B bedbanks (RateHawk, WebBeds), commercial airlines (via Duffel NDC), private jet charter operators, luxury villa managers, and car rental agencies (each, a "Travel Supplier").
             </p>
             <p>
               <strong>Travel Suppliers are independent contractors and are NOT agents, employees, joint venturers, or partners of ATLAS.</strong> ATLAS does not own, manage, inspect, or operate any hotel, aircraft, yacht, or vehicle featured on the platform.

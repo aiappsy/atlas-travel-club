@@ -51,10 +51,10 @@ Register the following webhook in Stripe Dashboard > Developers > Webhooks:
 Public Online Travel Agencies (OTAs like Expedia and Booking.com) mark up hotel room rates by 25% to 40% to cover massive advertising budgets. ATLAS accesses closed-loop B2B bedbanks that distribute wholesale room allotments directly from hotel chains.
 
 ### 2.2 Supplier Account Onboarding
-1. **Hotelbeds (APItude)**:
-   - Register for a Developer / B2B Commercial Account at [developer.hotelbeds.com](https://developer.hotelbeds.com).
+1. **RateHawk (APItude)**:
+   - Register for a Developer / B2B Commercial Account at [docs.worldota.net](https://docs.worldota.net).
    - Request **APItude Hotel Booking API** and **Hotel Content API** credentials.
-   - Extract `HOTELBEDS_API_KEY` and `HOTELBEDS_SECRET`.
+   - Extract `RATEHAWK_API_KEY` and `RATEHAWK_API_SECRET`.
 2. **WebBeds (Sunhotels / Totalstay)**:
    - Apply for B2B API distribution access at [webbeds.com](https://webbeds.com).
    - Secure XML/JSON gateway endpoints, Client ID, and Authentication Hash.
@@ -67,7 +67,7 @@ Public Online Travel Agencies (OTAs like Expedia and Booking.com) mark up hotel 
 - **NEVER** expose raw wholesale supplier identifiers or unauthenticated direct booking links to public search engine scrapers.
 
 ### Action Checklist:
-- [ ] Complete Hotelbeds APItude commercial agreement
+- [ ] Complete RateHawk WorldOTA API commercial agreement
 - [ ] Secure WebBeds API keys and whitelist server IP addresses
 - [ ] Store API tokens in Admin Console Wholesale Gateways tab
 - [ ] Verify rate comparison engine returns live wholesale spreads
@@ -178,7 +178,7 @@ src/
 ## Chapter 2: Adding a New Hotel Supplier Adapter
 
 ### 2.1 The Unified Hotel Adapter Pattern
-All hotel suppliers (Hotelbeds, WebBeds, Direct API, Scraped wholesale) must implement the unified `HotelSupplierAdapter` interface to ensure zero-breaking-change integration.
+All hotel suppliers (RateHawk, WebBeds, Direct API, Scraped wholesale) must implement the unified `HotelSupplierAdapter` interface to ensure zero-breaking-change integration.
 
 ```typescript
 export interface HotelSupplierAdapter {
@@ -321,7 +321,7 @@ Unlike public OTAs that pocket 100% of profits, ATLAS pools **20% of net company
 
 ### 4.2 Handling Check-in Inquiries
 If a hotel front desk claims they cannot find a reservation under the member's name:
-- Explain that the reservation is booked through the wholesale B2B bedbank allotment (e.g., Hotelbeds / WebBeds).
+- Explain that the reservation is booked through the wholesale B2B bedbank allotment (e.g., RateHawk / WebBeds).
 - Instruct the front desk agent to search by the **Bedbank Confirmation Reference Number** listed on the B2B Wholesale Voucher.
 
 ### Action Checklist:

@@ -309,7 +309,7 @@ export default function CaseStudyPage() {
                 1. Wholesale Liquidity Access
               </div>
               <p className="text-xs text-slate-600">
-                Direct XML integration into B2B Bedbanks (Hotelbeds, WebBeds), bypassing the 20%–45% retail markup across 1,000,000+ properties.
+                Direct XML integration into B2B Bedbanks (RateHawk, WebBeds), bypassing the 20%–45% retail markup across 1,000,000+ properties.
               </p>
             </div>
 

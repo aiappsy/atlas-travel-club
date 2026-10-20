@@ -79,7 +79,7 @@ export const MOCK_PROOF_AUDITS: SavingsProofAudit[] = [
     },
     totalNetValueDelivered: 1867.60,
     lastAuditedTimestamp: 'Today at 06:42 UTC (Real-time Bedbank Sync)',
-    auditHash: '0x33b1e70...hotelbeds_ver_ok'
+    auditHash: '0x33b1e70...ratehawk_ver_ok'
   },
   {
     id: 'proof-ritz-paris',

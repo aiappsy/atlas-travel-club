@@ -29,9 +29,9 @@
 
 ## 2. Core Business Model & Revenue Mechanics
 
-ATLAS is modeled on the **Costco Membership Club** paradigm:
+ATLAS is modeled on the **private subscription membership club** paradigm:
 1. **0 kr Markup (Wholesale Net Rates)**:
-   - On flights (Duffel NDC) and wholesale hotels (RateHawk / Hotelbeds / WebBeds), members book at true wholesale cost.
+   - On flights (Duffel NDC) and wholesale hotels (RateHawk / WebBeds), members book at true wholesale cost.
    - ATLAS adds 0% markup.
 2. **100% Commission Rebate to Members**:
    - On cruise lines (10–16% commission) and luxury hotel programs where contracts enforce public rate parity, retail rates are paid at booking.
@@ -60,7 +60,7 @@ This is a critical solvency rule:
 ## 4. Supplier Ecosystem & Architecture
 
 * **Flights**: Duffel NDC API (`duffel_token`).
-* **Hotels**: RateHawk (ETG API), Hotelbeds API, WebBeds API.
+* **Hotels**: RateHawk (ETG API), WebBeds API, Nuitee API.
 * **Signature Resorts**: Incentivations / Resort Vacation Certificates (RCI inventory) — 3 tiers:
   - Last-Minute (7 nights within 30 days): 2 890 NOK ($269 / 2 900 pts). Wholesale cost: $219.
   - Standard Helår (7 nights up to 365 days): 4 490 NOK ($420 / 4 500 pts). Wholesale cost: $379.

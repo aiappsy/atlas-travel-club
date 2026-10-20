@@ -78,7 +78,7 @@ const davaoHotels = `
     audit: {
       timestamp: new Date().toISOString(),
       auditHash: '0x' + Math.random().toString(16).substring(2, 12) + '...verified',
-      bedbankGateway: 'Hotelbeds & WebBeds B2B XML Gateway #9041',
+      bedbankGateway: 'RateHawk and WebBeds B2B XML Gateway #9041',
       parityStatus: '100% Closed-Loop Parity Exemption Certified',
     },
   },
@@ -141,7 +141,7 @@ const davaoHotels = `
     audit: {
       timestamp: new Date().toISOString(),
       auditHash: '0x' + Math.random().toString(16).substring(2, 12) + '...verified',
-      bedbankGateway: 'Hotelbeds & WebBeds B2B XML Gateway #9041',
+      bedbankGateway: 'RateHawk and WebBeds B2B XML Gateway #9041',
       parityStatus: '100% Closed-Loop Parity Exemption Certified',
     },
   },
@@ -203,7 +203,7 @@ const davaoHotels = `
     audit: {
       timestamp: new Date().toISOString(),
       auditHash: '0x' + Math.random().toString(16).substring(2, 12) + '...verified',
-      bedbankGateway: 'Hotelbeds & WebBeds B2B XML Gateway #9041',
+      bedbankGateway: 'RateHawk and WebBeds B2B XML Gateway #9041',
       parityStatus: '100% Closed-Loop Parity Exemption Certified',
     },
   },
@@ -265,7 +265,7 @@ const davaoHotels = `
     audit: {
       timestamp: new Date().toISOString(),
       auditHash: '0x' + Math.random().toString(16).substring(2, 12) + '...verified',
-      bedbankGateway: 'Hotelbeds & WebBeds B2B XML Gateway #9041',
+      bedbankGateway: 'RateHawk and WebBeds B2B XML Gateway #9041',
       parityStatus: '100% Closed-Loop Parity Exemption Certified',
     },
   },
@@ -339,7 +339,7 @@ function generateDynamicDestinationHotels(destQuery: string, nights: number): Co
       audit: {
         timestamp: new Date().toISOString(),
         auditHash: '0x' + Math.random().toString(16).substring(2, 12) + '...verified',
-        bedbankGateway: 'Hotelbeds & WebBeds Global B2B Clearing Feed',
+        bedbankGateway: 'RateHawk and WebBeds Global B2B Clearing Feed',
         parityStatus: '100% Closed-Loop Parity Exemption Certified',
       },
     },
@@ -401,7 +401,7 @@ function generateDynamicDestinationHotels(destQuery: string, nights: number): Co
       audit: {
         timestamp: new Date().toISOString(),
         auditHash: '0x' + Math.random().toString(16).substring(2, 12) + '...verified',
-        bedbankGateway: 'Hotelbeds & WebBeds Global B2B Clearing Feed',
+        bedbankGateway: 'RateHawk and WebBeds Global B2B Clearing Feed',
         parityStatus: '100% Closed-Loop Parity Exemption Certified',
       },
     }

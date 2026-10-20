@@ -2,7 +2,7 @@
 **Operating Entity:** Hard Rock Capital Ltd (UK Company No. 16833237)  
 **Platform Domain:** `atlastravelclub.com`  
 **Fintech Partner:** Wise Platform (Wise Multi-Currency Treasury, Card Issuing & Payouts API)  
-**Wholesale Bedbanks:** WebBeds, Hotelbeds, RateHawk  
+**Wholesale Bedbanks:** WebBeds, RateHawk  
 **Version:** 3.1 (Optional Card & Frictionless Checkout Update)  
 **Updated:** October 2026  
 

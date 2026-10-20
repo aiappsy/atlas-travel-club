@@ -7,8 +7,8 @@ export async function GET() {
     supportedProviders: ['pruvo', 'hotelmize', 'bedbank_sentinel'],
     expectedPayload: {
       event: 'price_drop_detected',
-      bookingReference: 'ATLAS-HB-102948',
-      supplier: 'hotelbeds',
+      bookingReference: 'ATLAS-RH-102948',
+      supplier: 'ratehawk',
       hotelName: 'The Bellagio Resort & Casino',
       originalNetPrice: 590.00,
       newLowerNetPrice: 420.00,
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
       newLowerNetPrice,
       currency = 'USD',
       freeCancellationDeadline,
-      supplier = 'hotelbeds',
+      supplier = 'ratehawk',
     } = rawBody;
 
     if (!bookingReference || typeof originalNetPrice !== 'number' || typeof newLowerNetPrice !== 'number') {

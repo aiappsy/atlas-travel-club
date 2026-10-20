@@ -14,7 +14,7 @@
 ## Core Platform Architecture
 
 ### 1. Autonomous Travel Market Scanner & Real-Time Grounding
-- **52 B2B Bedbank & GDS Pipelines**: Real-time evaluation across Hotelbeds, WebBeds, Amadeus, Sabre, Travco, W2M, and Tourico.
+- **52 B2B Bedbank & GDS Pipelines**: Real-time evaluation across RateHawk, WebBeds, Amadeus, Sabre, Travco, W2M, and Tourico.
 - **1,048,200 Monitored Wholesale Properties**: Computes real-time wholesale arbitrage spreads (averaging **44.8% below public OTAs**).
 - **The Pruvo Price-Drop Sentinel**: Continuous 24/7 background audit automatically re-booking when hotel rates drop ($70–$240 average refund credited back to member Visa cards).
 - **AirHelp EU 261 / UK 261 Flight Delay Compensation**: Autonomous statutory claim filing (€600 / $650 per passenger for 3+ hr flight delays).

@@ -27,18 +27,6 @@ let suppliers: SupplierConfig[] = [
     lastPing: 'Awaiting credentials from Rafael onboarding',
   },
   {
-    id: 'hotelbeds',
-    name: 'Hotelbeds APItude Bedbank (HBX Group)',
-    category: 'Hotel Bedbank',
-    enabled: true,
-    apiKey: process.env.HOTELBEDS_API_KEY ? `${process.env.HOTELBEDS_API_KEY.slice(0, 8)}...` : 'dc875f56...',
-    apiSecret: '••••••••••••••••',
-    endpointMode: (process.env.HOTELBEDS_ENV === 'live' ? 'live' : 'sandbox'),
-    commissionPassThroughPercent: 100,
-    status: 'connected',
-    lastPing: 'Active (Status: 200 OK, Certification Ready)',
-  },
-  {
     id: 'amadeus',
     name: 'Amadeus GDS Global Distribution',
     category: 'GDS System',

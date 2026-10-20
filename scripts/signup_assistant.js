@@ -18,7 +18,7 @@ if (!fs.existsSync(userDataDir)) {
 
 const PROVIDERS = [
   {
-    name: 'Travelpayouts (All-in-One Master Network: Hotelbeds, Booking.com, AirHelp, SafetyWing, eSIMs)',
+    name: 'Travelpayouts (All-in-One Master Network: RateHawk, Booking.com, AirHelp, SafetyWing, eSIMs)',
     url: 'https://www.travelpayouts.com/en/signup',
     keyName: 'TRAVELPAYOUTS_MARKER',
     desc: 'Sign in with Google. Once on the dashboard, navigate to Settings > API & Markers to copy your Marker / Token.'

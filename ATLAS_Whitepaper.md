@@ -60,7 +60,7 @@ The unsuspecting traveler is trapped in a multi-billion-dollar walled garden.
 
 ## 2. The ATLAS Discovery: B2B Bedbanks & Closed-Loop Sovereignty
 
-Hotels have inventory to fill. When corporate travelers cancel or seasons change, hotels quietly dump millions of unbooked rooms into confidential B2B clearinghouses known as **"Bedbanks" (Hotelbeds, WebBeds, Travco)** at **30% to 70% below retail prices**.
+Hotels have inventory to fill. When corporate travelers cancel or seasons change, hotels quietly dump millions of unbooked rooms into confidential B2B clearinghouses known as **"Bedbanks" (RateHawk, WebBeds, Travco)** at **30% to 70% below retail prices**.
 
 These B2B Bedbanks are strictly forbidden from selling directly to the open public. 
 
@@ -228,7 +228,7 @@ Every other travel site in the world takes your money and says goodbye. **ATLAS 
 ```
 ┌────────────────────────────────────────┬────────────────────────────────────────┐
 │ 1. WHOLESALE HOTELS (1,000,000+)       │ 2. CURATED LUXURY VILLAS & CHALETS     │
-│ Direct B2B Bedbanks (Hotelbeds/WebBeds)│ Beachfront St. Barts & Courchevel ski  │
+│ Direct B2B Bedbanks (RateHawk/WebBeds) │ Beachfront St. Barts & Courchevel ski  │
 │ with 30% to 70% discounts & 0% markup. │ chalets with French chefs & butlers.   │
 ├────────────────────────────────────────┼────────────────────────────────────────┤
 │ 3. PRIVATE JET AVIATION EMPTY LEGS     │ 4. CAPTAINED YACHTS & EXOTIC SUPERCARS │

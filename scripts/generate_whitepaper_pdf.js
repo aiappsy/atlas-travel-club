@@ -61,7 +61,7 @@ doc.rect(65, 370, 465, 255).fill('#1E293B');
 doc.fillColor(gold).fontSize(10.5).font('Helvetica-Bold').text('THE UNFAIR ADVANTAGE: WHY THE 1% NEVER PAY RETAIL', 80, 385);
 
 const coverHighlights = [
-  '• 100% Wholesale Net Rates: Direct B2B Bedbank pipelines (Hotelbeds & WebBeds) at 30%–70% off retail.',
+  '• 100% Wholesale Net Rates: Direct B2B Bedbank pipelines (RateHawk and WebBeds) at 30%–70% off retail.',
   '• Curated Luxury Estates: Private beachfront villas and alpine chalets with private French chefs (45% off).',
   '• Private Jet Empty Legs: Repositioning flights on Bombardier Challengers from $690/seat (80% off).',
   '• FinTech Reloadable Visa® Card: 0% FX fees worldwide + automated cash deposits from price drops & claims.',
@@ -94,7 +94,7 @@ addHeader('The Outrage: The $1.2T Travel Cartel & Dual-Engine Solution', '1');
 doc.fillColor(dark).fontSize(8.2).font('Helvetica').text(
   'Every time you book a hotel room, villa, or flight on Expedia, Booking.com, or Hotels.com, you are paying an artificial 18% to 25% retail markup. That extra $150–$300/night does not go to the hotel or get you better service—it exists solely to pay for the Google Search and TV ads that lured you in.\n\n' +
   '• The Rate Parity Trap: Hotels are contractually forbidden from advertising lower rates publicly on the web.\n' +
-  '• The Closed-Loop Breakthrough: International antitrust law provides a strict legal exemption for private, password-protected membership clubs. ATLAS passes confidential B2B Bedbank inventory (Hotelbeds, WebBeds) at 0% retail markup.',
+  '• The Closed-Loop Breakthrough: International antitrust law provides a strict legal exemption for private, password-protected membership clubs. ATLAS passes confidential B2B Bedbank inventory (RateHawk, WebBeds) at 0% retail markup.',
   38,
   68,
   { width: 519, lineGap: 2.8 }
@@ -105,7 +105,7 @@ doc.rect(38, 175, 519, 125).fill(bgLight);
 doc.rect(38, 175, 4, 125).fill(gold);
 doc.fillColor(primary).fontSize(9.5).font('Helvetica-Bold').text('ENGINE 1: THE RAW B2B WHOLESALE PIPELINE (UPFRONT DISCOUNTS)', 50, 185);
 doc.fillColor(dark).fontSize(7.8).font('Helvetica').text(
-  '• Direct Bedbank Net Feeds: Real-time XML/REST pipes into Hotelbeds, WebBeds, and Travco accessing 1,000,000+ properties at confidential wholesale net cost with 0% retail markup (30% to 70% off).\n' +
+  '• Direct Bedbank Net Feeds: Real-time XML/REST pipes into RateHawk, WebBeds, and Travco accessing 1,000,000+ properties at confidential wholesale net cost with 0% retail markup (30% to 70% off).\n' +
   '• Curated Luxury Estates (Le Collectionist): Beachfront villas in St. Barts and ski chalets in Courchevel with on-site French chefs and butlers at 45% below public villa brokers.\n' +
   '• Private Jet Aviation (LunaJets & FlyXO): Real-time empty-leg repositioning flights from $690/seat (80% off).',
   50,
@@ -215,7 +215,7 @@ doc.addPage();
 addHeader('The 10 Luxury & Wholesale Travel Verticals', '3');
 
 const verticals = [
-  { name: '1. Wholesale Hotels (1M+ Properties)', desc: 'Direct B2B Bedbank net rates from Hotelbeds, WebBeds, and Travco at 30% to 70% off retail.' },
+  { name: '1. Wholesale Hotels (1M+ Properties)', desc: 'Direct B2B Bedbank net rates from RateHawk, WebBeds, and Travco at 30% to 70% off retail.' },
   { name: '2. Curated Luxury Villas & Chalets', desc: 'Hand-picked estates in St. Barts and Courchevel with on-site French chefs and butlers (45% off).' },
   { name: '3. Private Jet Aviation Empty Legs', desc: 'Real-time repositioning flights on Bombardier Challenger and Citation jets from $690/seat (80% off).' },
   { name: '4. Captained Yachts & Supercars', desc: '75ft Sunseeker Predator motor yachts and doorstep Ferrari F8 deliveries at raw wholesale day rates.' },

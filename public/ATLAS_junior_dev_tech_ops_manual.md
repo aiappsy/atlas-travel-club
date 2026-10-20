@@ -47,7 +47,7 @@ src/
 ## Chapter 2: Adding a New Hotel Supplier Adapter (Est. Reading Time: 18 mins)
 
 ### 2.1 The Unified Hotel Adapter Pattern
-All hotel suppliers (Hotelbeds, WebBeds, Direct API, Scraped wholesale) must implement the unified `HotelSupplierAdapter` interface to ensure zero-breaking-change integration.
+All hotel suppliers (RateHawk, WebBeds, Direct API, Scraped wholesale) must implement the unified `HotelSupplierAdapter` interface to ensure zero-breaking-change integration.
 
 ```typescript
 export interface HotelSupplierAdapter {

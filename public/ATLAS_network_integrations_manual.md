@@ -56,10 +56,10 @@ Register the following webhook in Stripe Dashboard > Developers > Webhooks:
 Public Online Travel Agencies (OTAs like Expedia and Booking.com) mark up hotel room rates by 25% to 40% to cover massive advertising budgets. ATLAS accesses closed-loop B2B bedbanks that distribute wholesale room allotments directly from hotel chains.
 
 ### 2.2 Supplier Account Onboarding
-1. **Hotelbeds (APItude)**:
-   - Register for a Developer / B2B Commercial Account at [developer.hotelbeds.com](https://developer.hotelbeds.com).
+1. **RateHawk (APItude)**:
+   - Register for a Developer / B2B Commercial Account at [docs.worldota.net](https://docs.worldota.net).
    - Request **APItude Hotel Booking API** and **Hotel Content API** credentials.
-   - Extract `HOTELBEDS_API_KEY` and `HOTELBEDS_SECRET`.
+   - Extract `RATEHAWK_API_KEY` and `RATEHAWK_API_SECRET`.
 2. **WebBeds (Sunhotels / Totalstay)**:
    - Apply for B2B API distribution access at [webbeds.com](https://webbeds.com).
    - Secure XML/JSON gateway endpoints, Client ID, and Authentication Hash.
@@ -72,7 +72,7 @@ Public Online Travel Agencies (OTAs like Expedia and Booking.com) mark up hotel 
 - **NEVER** expose raw wholesale supplier identifiers or unauthenticated direct booking links to public search engine scrapers.
 
 ### Operator Action Checklist:
-- [ ] Complete Hotelbeds APItude commercial agreement
+- [ ] Complete RateHawk WorldOTA API commercial agreement
 - [ ] Secure WebBeds API keys and whitelist server IP addresses
 - [ ] Store API tokens in Admin Console Wholesale Gateways tab
 - [ ] Verify rate comparison engine returns live wholesale spreads

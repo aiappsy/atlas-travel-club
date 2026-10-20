@@ -56,8 +56,8 @@ To connect real-time wholesale hotel inventories without individual property con
    TRAVEL_API_SECRET=your_amadeus_api_secret
    ```
 
-### B. Hotelbeds / APItude (Wholesale Bedbank)
-1. Go to [Hotelbeds Developer Portal](https://developer.hotelbeds.com/).
+### B. RateHawk / APItude (Wholesale Bedbank)
+1. Go to [RateHawk Developer Portal](https://docs.worldota.net/).
 2. Register for a partner developer sandbox.
 3. Apply for live B2B wholesale rates once testing is complete.
 
@@ -85,7 +85,7 @@ NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=hotel-club-production.appspot.com
 NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=...
 NEXT_PUBLIC_FIREBASE_APP_ID=...
 
-# Travel API Keys (Amadeus / Hotelbeds)
+# Travel API Keys (Amadeus / RateHawk)
 TRAVEL_API_KEY=...
 TRAVEL_API_SECRET=...
 

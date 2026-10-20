@@ -54,7 +54,7 @@ function generatePitchDeck() {
   doc.fillColor(dark).fontSize(10).font('Helvetica-Bold').text('SLIDE 3: The Asymmetric Solution & Regulatory Moat', 38, 295);
   doc.fillColor(slate).fontSize(8.5).font('Helvetica').text(
     '• The Antitrust Safe Harbor: Under US Sherman Antitrust Act (15 U.S.C. § 1) and the EU Digital Markets Act (Regulation EU 2022/1925), rate parity rules do NOT apply to password-gated, closed-loop private buyer syndicates.\n' +
-    '• Direct B2B Wholesale Plumbing: Sourcing directly from Tier-1 global bedbanks (Hotelbeds, WebBeds, Travco) at net clearing rates.\n' +
+    '• Direct B2B Wholesale Plumbing: Sourcing directly from Tier-1 global bedbanks (RateHawk, WebBeds, and Travco) at net clearing rates.\n' +
     '• Zero Markup Architecture: We pass 100% of wholesale net savings to verified members at 0% markup. Hoteliers quietly offload premium inventory without public rate degradation.',
     38, 310, { width: 519, lineGap: 2 }
   );
@@ -140,7 +140,7 @@ function generateProspectus() {
   doc.fillColor(dark).fontSize(9.5).font('Helvetica-Bold').text('1. EXECUTIVE SUMMARY & ASYMMETRIC THESIS', 38, 125);
   doc.fillColor(slate).fontSize(8).font('Helvetica').text(
     'ATLAS Travel Club LLC ("ATLAS" or the "Company") is an asset-light, closed-loop private travel clearinghouse and financial technology platform organized as a Manager-Managed Limited Liability Company under the laws of Delaware and Wyoming. The Company is built specifically for affluent vacationers, digital executives, and high-frequency business travelers. By operating as a password-protected, authenticated private membership network, ATLAS operates under established statutory exemptions under the US Sherman Antitrust Act (15 U.S.C. § 1) and the European Union Digital Markets Act (Regulation EU 2022/1925 / EC Case AT.40153). These legal precedents establish that public Online Travel Agency (OTA) "Rate Parity" restrictions do NOT apply to closed buyer syndicates.\n\n' +
-    'ATLAS procures institutional room allotments directly from global B2B bedbanks (Hotelbeds, WebBeds, Travco) and airline New Distribution Capability (NDC) feeds at raw wholesale net clearing costs, passing 100% of the discount directly to subscribers at 0% retail markup. The Company monetizes through four high-margin recurring engines: high-margin annual software subscriptions (96% gross margin), merchant card interchange (1.85% on luxury travel volume), autonomous price-drop arbitrage performance fees (30% share of savings), and institutional FX spreads (45 bps). Securities offered in this round are YC Post-Money SAFEs for LLCs at a $1,750,000 valuation cap, with corporate conversion optionality into a Delaware C-Corporation for institutional venture rounds.',
+    'ATLAS procures institutional room allotments directly from global B2B bedbanks (RateHawk, WebBeds, and Travco) and airline New Distribution Capability (NDC) feeds at raw wholesale net clearing costs, passing 100% of the discount directly to subscribers at 0% retail markup. The Company monetizes through four high-margin recurring engines: high-margin annual software subscriptions (96% gross margin), merchant card interchange (1.85% on luxury travel volume), autonomous price-drop arbitrage performance fees (30% share of savings), and institutional FX spreads (45 bps). Securities offered in this round are YC Post-Money SAFEs for LLCs at a $1,750,000 valuation cap, with corporate conversion optionality into a Delaware C-Corporation for institutional venture rounds.',
     38, 140, { width: 519, lineGap: 2 }
   );
 
@@ -261,13 +261,13 @@ function generateTechManual() {
 
   doc.fillColor(dark).fontSize(9.5).font('Helvetica-Bold').text('3. ARTIFICIAL INTELLIGENCE VIA VERTEX AI (GEMINI)', 38, 285);
   doc.fillColor(slate).fontSize(8).font('Helvetica').text(
-    'All AI inference is routed natively through Google Cloud Vertex AI using Gemini 1.5 Pro (deep itinerary reasoning, multi-supplier rate aggregation) and Gemini 2.0 Flash (instant conversational turns). The AI Concierge utilizes Vertex AI Function Calling to query RateHawk, Hotelbeds, and Duffel APIs in real-time, keeping live wholesale queries server-side behind authenticated sessions.',
+    'All AI inference is routed natively through Google Cloud Vertex AI using Gemini 1.5 Pro (deep itinerary reasoning, multi-supplier rate aggregation) and Gemini 2.0 Flash (instant conversational turns). The AI Concierge utilizes Vertex AI Function Calling to query RateHawk, RateHawk, and Duffel APIs in real-time, keeping live wholesale queries server-side behind authenticated sessions.',
     38, 300, { width: 519, lineGap: 2.5 }
   );
 
   doc.fillColor(dark).fontSize(9.5).font('Helvetica-Bold').text('4. SECRETS & ENVIRONMENT INTEGRATIONS', 38, 365);
   doc.fillColor(slate).fontSize(8).font('Helvetica').text(
-    'All credentials (HOTELBEDS_API_KEY, RATEHAWK_KEY_ID, DUFFEL_ACCESS_TOKEN, STRIPE_SECRET_KEY, AIRALO_CLIENT_SECRET) are stored in Google Secret Manager and mounted directly into the Cloud Run container environment at runtime. Secrets are never checked into version control, never logged, and rotated seamlessly via Secret Manager versioning.',
+    'All credentials (RATEHAWK_API_KEY, RATEHAWK_KEY_ID, DUFFEL_ACCESS_TOKEN, STRIPE_SECRET_KEY, AIRALO_CLIENT_SECRET) are stored in Google Secret Manager and mounted directly into the Cloud Run container environment at runtime. Secrets are never checked into version control, never logged, and rotated seamlessly via Secret Manager versioning.',
     38, 380, { width: 519, lineGap: 2.5 }
   );
 
@@ -285,7 +285,7 @@ function generateDueDiligenceFaq() {
 
   doc.fillColor(dark).fontSize(9.5).font('Helvetica-Bold').text('Q1: Can Booking.com or Expedia legally shut this down?', 38, 125);
   doc.fillColor(slate).fontSize(8).font('Helvetica').text(
-    'A: No. Rate Parity clauses apply exclusively to publicly accessible internet distribution (Google search, Trivago, public listings). Under the US Sherman Antitrust Act (15 U.S.C. § 1) and European Competition Law (EU Digital Markets Act / French Loi Macron), closed-loop buyer syndicates and password-protected membership clubs are strictly exempt. Furthermore, B2B Bedbanks (Hotelbeds, WebBeds) exist specifically to trade this wholesale inventory to closed groups.',
+    'A: No. Rate Parity clauses apply exclusively to publicly accessible internet distribution (Google search, Trivago, public listings). Under the US Sherman Antitrust Act (15 U.S.C. § 1) and European Competition Law (EU Digital Markets Act / French Loi Macron), closed-loop buyer syndicates and password-protected membership clubs are strictly exempt. Furthermore, B2B Bedbanks (RateHawk, WebBeds) exist specifically to trade this wholesale inventory to closed groups.',
     38, 140, { width: 519, lineGap: 2 }
   );
 

@@ -55,7 +55,7 @@ Rate parity is a pedagogical cornerstone of travel economics. It is defined as t
 
 ## 3. The Financial Anatomy of a Booking: Retail vs. Wholesale
 
-To understand the **"True Wholesale Cost,"** one must look toward **B2B Bedbanks** (Hotelbeds, WebBeds, Travco)—the private institutional exchanges where hotel rooms are traded at raw clearing costs before the public retail marketing layer is applied.
+To understand the **"True Wholesale Cost,"** one must look toward **B2B Bedbanks** (RateHawk, WebBeds, Travco)—the private institutional exchanges where hotel rooms are traded at raw clearing costs before the public retail marketing layer is applied.
 
 The gap between these wholesale rates and the "Public Retail Trap" represents a massive loss of traveler sovereignty.
 
@@ -172,7 +172,7 @@ This revolution is predicated on moving travel liquidity into **"dark pools"**�
 │ LIQUIDITY ACCESS │         │    ARBITRAGE     │           │     SENTINEL     │         │    CONCIERGE)    │
 ├──────────────────┤         ├──────────────────┤           ├──────────────────┤         ├──────────────────┤
 │ Direct B2B feeds │         │ 24/7 autonomous  │           │ Automated rolling│         │ Proactive temporal│
-│ (Hotelbeds/WebBeds)│       │ room re-hedging  │           │ 90/180-day visa  │         │ and financial ROI│
+│ (RateHawk/WebBeds) │       │ room re-hedging  │           │ 90/180-day visa  │         │ and financial ROI│
 │ at 0% retail ad  │         │ with cash refunds│           │ tracker for global│        │ optimizer for all│
 │ markup.          │         │ to member card.  │           │ nomads.          │         │ itineraries.     │
 └──────────────────┘         └──────────────────┘           └──────────────────┘         └──────────────────┘

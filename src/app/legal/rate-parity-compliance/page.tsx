@@ -81,7 +81,7 @@ export default function RateParityCompliancePage() {
           <section className="space-y-3">
             <h2 className="text-xl font-black text-slate-900">4. Supplier & Bedbank Compliance Certification</h2>
             <p>
-              All ATLAS hotel reservations are fulfilled through direct commercial contracts with licensed global B2B Bedbanks and wholesalers (including Hotelbeds Group, WebBeds, and Travco). These agreements explicitly authorize the display of net wholesale clearing rates behind authenticated user credentials.
+              All ATLAS hotel reservations are fulfilled through direct commercial contracts with licensed global B2B Bedbanks and wholesalers (including RateHawk, WebBeds, and Travco). These agreements explicitly authorize the display of net wholesale clearing rates behind authenticated user credentials.
             </p>
           </section>
 

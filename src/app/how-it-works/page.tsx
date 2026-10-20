@@ -117,7 +117,7 @@ export default function HowItWorksPage() {
               <p className="text-xs text-slate-300 leading-relaxed">
                 {locale === 'no'
                   ? 'Når hoteller vil fylle ledige rom, frigir de rom til globale grossister med betydelige rabatter. Vilkåret er at prisene kun kan tilbys medlemmer bak en innlogging.'
-                  : 'When hotels have unsold rooms, they quietly release them to B2B Wholesale Bedbanks (Hotelbeds, WebBeds) at 20% to 45% off under one legal rule: The price must only be shown behind a private password-protected membership wall.'}
+                  : 'When hotels have unsold rooms, they quietly release them to B2B Wholesale Bedbanks (RateHawk, WebBeds) at 20% to 45% off under one legal rule: The price must only be shown behind a private password-protected membership wall.'}
               </p>
               <div className="p-4 bg-white/10 rounded-2xl border border-white/10 text-xs text-emerald-300 font-semibold space-y-1">
                 <div>{locale === 'no' ? '✓ 100 % rene engrospriser rett til deg.' : '✓ 100% Net Wholesale Pricing passed straight to you.'}</div>

@@ -17,21 +17,21 @@ function generateVoucherPayload(params: {
   const defaultDates = getDefaultTripDates(14, 3);
 
   return {
-    voucherId: bookingId || `ATLAS-HB-${Math.floor(100000 + Math.random() * 900000)}`,
+    voucherId: bookingId || `ATLAS-RH-${Math.floor(100000 + Math.random() * 900000)}`,
     hotelName: hotelName || 'The Grand Hotel & Suites',
     guestName: guestName || 'Valued ATLAS VIP Member',
     checkIn: checkIn || defaultDates.checkIn,
     checkOut: checkOut || defaultDates.checkOut,
     nights: nights || '3',
     roomType: roomType || 'Superior Deluxe Room (Bed & Breakfast)',
-    supplier: 'Hotelbeds APItude & WebBeds Global B2B Clearing Feed',
-    supplierRef: supplierRef || `HB-${Math.floor(1000000 + Math.random() * 9000000)}`,
+    supplier: 'RateHawk & WebBeds Global B2B Clearing Feed',
+    supplierRef: supplierRef || `RH-${Math.floor(1000000 + Math.random() * 9000000)}`,
     hotelConfirmationCode: `HTL-CONF-${Math.floor(10000 + Math.random() * 90000)}`,
     rateType: 'Closed-Loop Wholesale Net Rate (100% Prepaid by ATLAS)',
     totalPaid: totalPaid ? `$${totalPaid}` : '$369.00',
     savings: savings ? `$${savings}` : '$225.00',
     disclaimer:
-      'Strict Closed-Loop Member Allotment. Rate Parity Non-Disclosure Clause: Net wholesale billing is settled directly via ATLAS Sovereign Banking Pool & Hotelbeds APItude B2B clearing. Hotel front desk should not collect room charges or taxes from guest, except personal incidentals.',
+      'Strict Closed-Loop Member Allotment. Rate Parity Non-Disclosure Clause: Net wholesale billing is settled directly via ATLAS Sovereign Banking Pool & RateHawk / WebBeds B2B clearing. Hotel front desk should not collect room charges or taxes from guest, except personal incidentals.',
     emergencyHotline: '+1 (800) 847-ATLAS / B2B Supplier Desk: +44 20 8123 4567',
     qrPayload: `https://atlastravel.club/verify/voucher/${bookingId || '994182'}`,
     issuedAt: new Date().toISOString(),
@@ -288,7 +288,7 @@ function renderVoucherHtml(v: ReturnType<typeof generateVoucherPayload>): string
 
       <div class="footer">
         <div>
-          <strong>Issued By:</strong> ATLAS Sovereign Travel Club LLC (Operated by Hard Rock Capital Ltd)<br>
+          <strong>Issued By:</strong> HARD ROCK CAPITAL LTD (Trading as ATLAS Travel Club)<br>
           24/7 VIP Concierge & B2B Resolution Desk: ${v.emergencyHotline}
         </div>
         <div style="text-align: right; font-family: monospace; font-size: 10px;">

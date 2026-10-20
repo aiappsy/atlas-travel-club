@@ -6,8 +6,8 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const {
-      provider = 'hotelbeds',
-      rateKey = 'HB-KEY-1',
+      provider = 'ratehawk',
+      rateKey = 'RH-KEY-1',
       manifest,
       nights = 3,
       hotelName,
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     if (!isMember && !memberId) {
       return NextResponse.json(
         {
-          error: 'Closed-Loop Rate Parity Violation: Direct wholesale booking through Hotelbeds/Bedbanks is strictly restricted to authenticated club members.',
+          error: 'Closed-Loop Rate Parity Violation: Direct wholesale booking through RateHawk/Bedbanks is strictly restricted to authenticated club members.',
           code: 'CLOSED_LOOP_MEMBERSHIP_REQUIRED',
           redirect: '/membership',
         },

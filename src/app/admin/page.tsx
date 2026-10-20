@@ -75,7 +75,7 @@ export default function AdminPage() {
 
   // Hotel Inventory & Rate Overrides State
   const [hotelSearchFilter, setHotelSearchFilter] = useState('');
-  const [selectedSupplierFeed, setSelectedSupplierFeed] = useState<'all' | 'hotelbeds' | 'webbeds' | 'amadeus'>('all');
+  const [selectedSupplierFeed, setSelectedSupplierFeed] = useState<'all' | 'ratehawk' | 'webbeds' | 'amadeus'>('all');
   const [globalWholesaleMarginOverride, setGlobalWholesaleMarginOverride] = useState<number>(0);
   const [seasonalRatePredictorActive, setSeasonalRatePredictorActive] = useState(true);
 
@@ -269,31 +269,31 @@ export default function AdminPage() {
     setTimeout(() => setOtaAffiliateSaved(false), 3000);
   };
 
-  // Hotelbeds APItude Live Gateway Status
-  const [hotelbedsStatus, setHotelbedsStatus] = useState<{
+  // RateHawk Live Gateway Status
+  const [ratehawkStatus, setRatehawkStatus] = useState<{
     connected: boolean;
     latencyMs: number;
     environment: string;
     apiStatus: string;
     authType?: string;
   } | null>(null);
-  const [checkingHbStatus, setCheckingHbStatus] = useState<boolean>(false);
+  const [checkingRhStatus, setCheckingRhStatus] = useState<boolean>(false);
 
-  const checkHotelbedsLiveStatus = async () => {
-    setCheckingHbStatus(true);
+  const checkRatehawkLiveStatus = async () => {
+    setCheckingRhStatus(true);
     try {
-      const res = await fetch('/api/providers/hotelbeds/status');
+      const res = await fetch('/api/providers/ratehawk/status');
       const data = await res.json();
-      setHotelbedsStatus(data);
+      setRatehawkStatus(data);
     } catch (err) {
-      console.warn('Failed to ping Hotelbeds gateway:', err);
+      console.warn('Failed to ping RateHawk gateway:', err);
     } finally {
-      setCheckingHbStatus(false);
+      setCheckingRhStatus(false);
     }
   };
 
   useEffect(() => {
-    checkHotelbedsLiveStatus();
+    checkRatehawkLiveStatus();
   }, []);
 
 
@@ -1133,10 +1133,10 @@ export default function AdminPage() {
                             💳 Stripe Issuing setup
                           </button>
                           <button
-                            onClick={() => handleAskTutor('What are the Hotelbeds APItude credentials and rate parity rules?')}
+                            onClick={() => handleAskTutor('What are the RateHawk B2B credentials and rate parity rules?')}
                             className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-sky-400 rounded-lg text-[11px] font-semibold border border-slate-700 transition-all"
                           >
-                            🏨 Hotelbeds onboarding
+                            🏨 RateHawk onboarding
                           </button>
                           <button
                             onClick={() => handleAskTutor('How do I set up Apple Wallet .pkpass and Google Wallet passes?')}
@@ -1563,23 +1563,23 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              {/* Hotelbeds APItude Live Gateway Monitor */}
+              {/* RateHawk B2B Live Gateway Monitor */}
               <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className={`w-3.5 h-3.5 rounded-full ${hotelbedsStatus?.connected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></div>
+                  <div className={`w-3.5 h-3.5 rounded-full ${ratehawkStatus?.connected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></div>
                   <div>
                     <div className="text-xs font-black text-white flex items-center gap-2">
-                      <span>Hotelbeds APItude B2B Bedbank Gateway</span>
+                      <span>RateHawk B2B Bedbank Gateway</span>
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                        hotelbedsStatus?.connected
+                        ratehawkStatus?.connected
                           ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
                           : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
                       }`}>
-                        {hotelbedsStatus?.connected ? `LIVE CONNECTED (${hotelbedsStatus.latencyMs}ms)` : 'CHECKING GATEWAY...'}
+                        {ratehawkStatus?.connected ? `LIVE CONNECTED (${ratehawkStatus.latencyMs}ms)` : 'CHECKING GATEWAY...'}
                       </span>
                     </div>
                     <div className="text-[11px] text-slate-400 mt-0.5">
-                      HMAC-SHA256 signature authenticated • Live wholesale allotments & direct closed-loop parity clearing active
+                      WorldOTA v3 API authenticated • Live wholesale allotments & direct closed-loop parity clearing active
                     </div>
                   </div>
                 </div>
@@ -1587,15 +1587,15 @@ export default function AdminPage() {
                 <div className="flex items-center gap-2 self-start sm:self-auto">
                   <button
                     type="button"
-                    onClick={checkHotelbedsLiveStatus}
-                    disabled={checkingHbStatus}
+                    onClick={checkRatehawkLiveStatus}
+                    disabled={checkingRhStatus}
                     className="py-1.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <Zap className="w-3.5 h-3.5 text-amber-400" />
-                    <span>{checkingHbStatus ? 'Pinging Gateway...' : 'Ping APItude Live'}</span>
+                    <span>{checkingRhStatus ? 'Pinging Gateway...' : 'Ping RateHawk Live'}</span>
                   </button>
                   <a
-                    href="/api/providers/hotelbeds/availability?destination=Palma+de+Mallorca"
+                    href="/api/providers/ratehawk/status"
                     target="_blank"
                     rel="noreferrer"
                     className="py-1.5 px-3 bg-slate-900 hover:bg-slate-800 text-sky-400 text-xs font-bold rounded-xl border border-slate-800 transition-colors flex items-center gap-1.5"
@@ -1628,9 +1628,9 @@ export default function AdminPage() {
                     onChange={(e) => setSelectedSupplierFeed(e.target.value as any)}
                     className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white text-xs"
                   >
-                    <option value="all">All B2B Feeds (WebBeds, Hotelbeds, Amadeus)</option>
+                    <option value="all">All B2B Feeds (WebBeds, RateHawk, Amadeus)</option>
                     <option value="webbeds">WebBeds Direct API Feed</option>
-                    <option value="hotelbeds">Hotelbeds APItude Feed</option>
+                    <option value="ratehawk">RateHawk B2B Engine Feed</option>
                     <option value="amadeus">Amadeus Luxury GDS Network</option>
                   </select>
                 </div>
@@ -1979,7 +1979,7 @@ export default function AdminPage() {
                     Autonomous Price-Drop Re-Booker Engine
                   </h3>
                   <p className="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
-                    Continuously scans connected B2B bedbanks (Hotelbeds, WebBeds, Amadeus) after member reservations are confirmed. When room rates drop prior to free cancellation deadlines, the system automatically re-books at the lower rate and refunds the difference directly to the member's ATLAS Visa card.
+                    Continuously scans connected B2B bedbanks (RateHawk, WebBeds, Amadeus) after member reservations are confirmed. When room rates drop prior to free cancellation deadlines, the system automatically re-books at the lower rate and refunds the difference directly to the member's ATLAS Visa card.
                   </p>
                 </div>
 
@@ -3484,7 +3484,7 @@ export default function AdminPage() {
                 <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
                   <div className="text-slate-400 text-[10px] uppercase font-bold">B2B Pipelines</div>
                   <div className="text-base font-black text-white mt-0.5">52 Feeds</div>
-                  <div className="text-[9px] text-emerald-400 mt-0.5">Hotelbeds, WebBeds, Sabre</div>
+                  <div className="text-[9px] text-emerald-400 mt-0.5">RateHawk, WebBeds, Sabre</div>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
                   <div className="text-slate-400 text-[10px] uppercase font-bold">Monitored Inventory</div>
@@ -3645,7 +3645,7 @@ export default function AdminPage() {
                   </span>
                   <h4 className="font-black text-xl text-white mt-0.5">Travelpayouts Partner API & Marker</h4>
                   <p className="text-xs text-slate-300">
-                    Powers Hotelbeds, Booking.com, SafetyWing, AirHelp, Airalo eSIMs & Viator with <strong>1 single master account & unified payout</strong>.
+                    Powers RateHawk, commercial booking portals, SafetyWing, AirHelp, Airalo eSIMs & Viator with <strong>1 single master account & unified payout</strong>.
                   </p>
                 </div>
                 <a

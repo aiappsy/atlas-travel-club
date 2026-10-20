@@ -75,13 +75,13 @@ const providers = [
   },
   {
     num: '2',
-    title: 'Wholesale Hotels: Hotelbeds & WebBeds',
-    url: 'hotelbeds.com/distribution | webbeds.com',
+    title: 'Wholesale Hotels: RateHawk and WebBeds',
+    url: 'worldota.net | webbeds.com',
     approval: '2 – 3 Business Days',
     revenue: '100% Net Wholesale Pass-Through (Monetized via monthly memberships)',
     adminSection: 'Admin > B2B Suppliers',
     steps: [
-      '1. Register as a "Closed-Loop Travel Club / B2B Agency" at hotelbeds.com/distribution.',
+      '1. Register as a "Closed-Loop Travel Club / B2B Agency" at worldota.net.',
       '2. Request APItude REST / XML Booking API credentials.',
       '3. In the Developer Portal, obtain your API Key, Secret, and Live Endpoint URL.',
       '4. Paste into Admin > B2B Suppliers and toggle Wholesale Hotel Engine in Switchboard.'

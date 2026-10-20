@@ -38,15 +38,15 @@ Here is your exact step-by-step implementation guide:
 
 💡 **Quick Quiz Question**: Why do we use real-time webhooks on \`issuing_authorization.request\` instead of asynchronous transaction events?
 *(Answer: To approve/decline spending authorization in under 1,500ms based on the member's live Sovereign Vault balance!)*`;
-      } else if (query.includes('hotelbeds') || query.includes('webbeds') || query.includes('bedbank') || query.includes('supplier') || query.includes('wholesale')) {
+      } else if (query.includes('ratehawk') || query.includes('webbeds') || query.includes('bedbank') || query.includes('supplier') || query.includes('wholesale')) {
         tutorResponse = `🏨 **AI Integrations Tutor: B2B Bedbank Onboarding & Wholesale Pipeline**
 
 Here is your deployment protocol:
 
-1. **Hotelbeds APItude Onboarding**:
-   - Portal: [developer.hotelbeds.com](https://developer.hotelbeds.com)
-   - Subscribe to **Hotel Booking API v1.0** and **Hotel Content API**.
-   - Note down: \`HOTELBEDS_API_KEY\` and \`HOTELBEDS_SECRET\` (SHA256 signature generated dynamically).
+1. **RateHawk (WorldOTA) Onboarding**:
+   - Portal: [ratehawk.com](https://ratehawk.com)
+   - Subscribe to **WorldOTA API v3** B2B hotel search and booking feeds.
+   - Note down: \`RATEHAWK_API_KEY\` and \`RATEHAWK_KEY_ID\` (HTTP Basic Auth).
 
 2. **WebBeds (Sunhotels / Totalstay)**:
    - Portal: [webbeds.com](https://webbeds.com)
@@ -56,9 +56,8 @@ Here is your deployment protocol:
    - **CRITICAL COMPLIANCE**: Never expose raw wholesale supplier net rates to public unauthenticated scrapers.
    - Always gate booking endpoints behind authenticated member JWT session tokens.
 
-💡 **Live APItude Endpoints**:
-- Health & Latency Monitor: \`/api/providers/hotelbeds/status\` (validates HMAC-SHA256 signature in real time).
-- Live Wholesale Availability: \`/api/providers/hotelbeds/availability?destination=Palma+de+Mallorca\` (returns live room allotments and authentic rateKeys).
+💡 **Live Bedbank Endpoints**:
+- Health & Latency Monitor: \`/api/providers/ratehawk/status\` (validates API connectivity in real time).
 - Interbank FX Engine: \`/api/fx\` (19 currencies synced live from European Central Bank).
 - Live Flight Claims Scanner: \`/api/flights/scan?flight=SK810\` (EU261 statutory claim evaluator).`;
       } else if (query.includes('apple') || query.includes('google') || query.includes('wallet') || query.includes('pass') || query.includes('.pkpass')) {
@@ -96,7 +95,7 @@ Here is the setup walkthrough:
 
 I am your dedicated technical integrations mentor for ATLAS. I can assist you with:
 - **Stripe Issuing & Banking**: Corporate KYC, API keys, Webhooks, Spend Controls.
-- **B2B Bedbanks**: Hotelbeds APItude, WebBeds, Travelpayouts, Rate Parity rules.
+- **B2B Bedbanks**: RateHawk (WorldOTA), WebBeds, Travelpayouts, Rate Parity rules.
 - **Digital Nomad Partners**: Sherpa Visa API, iVisa, Wise Business payouts, GigSky eSIM.
 - **Luxury Verticals**: LunaJets private aviation webhooks, Boatsetter yacht charter API, AirHelp claims.
 - **Mobile Wallets & Messaging**: Apple Wallet PassKit (.pkpass), Google Wallet, Telegram & WhatsApp VIP bridges.
@@ -232,7 +231,7 @@ Member Dividend = (Member Annual Spend / Total Club Member Spend) * 20% Net Annu
 
 2. **Hotel Check-In Front Desk Disputes**:
    - If hotel front desk cannot find a guest name:
-   - Instruct the receptionist to look under the **B2B Bedbank Master Allotment** (e.g., Hotelbeds / WebBeds reference code on the member's PDF voucher), rather than direct consumer retail.`;
+   - Instruct the receptionist to look under the **B2B Bedbank Master Allotment** (e.g., RateHawk / WebBeds reference code on the member's PDF voucher), rather than direct consumer retail.`;
       } else {
         tutorResponse = `🛡️ **AI Operations Mentor: Platform Management & Runbooks**
 
