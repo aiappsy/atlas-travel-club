@@ -68,3 +68,18 @@ This is a critical solvency rule:
   - Plus local utility surcharge transparency.
 * **Digital Cards**: Apple Wallet (`.pkpass` signed pass) + Google Wallet (JWT pass). Zero card-issuing bank fees or compliance blockers.
 * **Infrastructure**: Next.js 14 App Router, Firebase Hosting, Google Cloud Run (`europe-west1`), Google Firestore.
+
+---
+
+## 5. Wholesale Bedbank Rollout Strategy: WebBeds First, RateHawk Second
+
+* **Execution Status**: WebBeds Buyer Agreement officially signed on 20 October 2026 via Juro for **HARD ROCK CAPITAL LTD**.
+* **Phase 1: WebBeds as Primary Launch Feed (Zero Float Risk)**:
+  - **Payment Mechanism**: Real-time payment via corporate credit card upon purchase via booking system.
+  - **Capital Requirement**: **0 kr / £0 locked working capital float**. Member pays on Stripe $\rightarrow$ ATLAS pays net wholesale cost to WebBeds instantly via card.
+  - **Regional Advantage**: WebBeds (Sunhotels, Totalstay, JacTravel) is the market leader for Southern Europe, the Mediterranean, the Canary Islands, and the UK.
+* **Phase 2: RateHawk as Secondary Arbitrage Feed**:
+  - RateHawk operates on a prepaid top-up basis via bank wire (1–3 business day processing lag).
+  - Once live booking flow is established and membership subscription revenue is flowing, ATLAS will place a modest float (€500–€1,000) with RateHawk.
+  - The multi-provider router (`src/lib/providers/router.ts`) will query both WebBeds and RateHawk concurrently to deliver the lowest net wholesale rate to members.
+
