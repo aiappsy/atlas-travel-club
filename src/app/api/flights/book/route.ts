@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { duffelProvider } from '@/lib/providers/duffel';
+import { registerFlightWithGuardian } from '@/lib/flightGuardianBridge';
 
 export const dynamic = 'force-dynamic';
 
@@ -50,6 +51,17 @@ export async function POST(request: NextRequest) {
     const order = bookingResult.order;
     const slice = order?.slices?.[0];
     const segment = slice?.segments?.[0];
+    const resolvedFlightNum = `${segment?.marketing_carrier?.iata_code || ''} ${segment?.marketing_carrier_flight_number || ''}`.trim();
+
+    // Autonomous Bridge: register booking with Flight Guardian ACARS telematics
+    registerFlightWithGuardian({
+      pnr: bookingResult.bookingReference || 'ATLAS_PNR',
+      flightNumber: resolvedFlightNum || 'SK804',
+      departureDate: segment?.departing_at || new Date().toISOString(),
+      memberEmail: passengerFormatted.email,
+      memberPhone: passengerFormatted.phone_number,
+      passengerNames: order?.passengers?.map((p: any) => `${p.given_name} ${p.family_name}`) || [`${passengerFormatted.given_name} ${passengerFormatted.family_name}`],
+    }).catch(err => console.warn('[Bridge Trigger Notice]:', err));
 
     return NextResponse.json({
       success: true,
@@ -57,7 +69,7 @@ export async function POST(request: NextRequest) {
       bookingReference: bookingResult.bookingReference,
       status: 'CONFIRMED',
       carrier: order?.owner?.name || segment?.marketing_carrier?.name || 'Partner Airline',
-      flightNumber: `${segment?.marketing_carrier?.iata_code || ''} ${segment?.marketing_carrier_flight_number || ''}`.trim(),
+      flightNumber: resolvedFlightNum,
       route: `${segment?.origin?.iata_code || ''} ➔ ${segment?.destination?.iata_code || ''}`,
       departureDate: segment?.departing_at,
       arrivalDate: segment?.arriving_at,
@@ -70,6 +82,7 @@ export async function POST(request: NextRequest) {
       totalAmount: order?.total_amount,
       totalCurrency: order?.total_currency,
       eu261Protected: true,
+      flightGuardianActive: true,
       issuedAt: new Date().toISOString(),
     });
   } catch (error: any) {

@@ -221,6 +221,43 @@ export default function FlightClaimsPage() {
           {/* Left Column: Compensation Calculator & Claim Dossier Generator */}
           <div className="lg:col-span-7 space-y-6">
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+              {/* Mode Switcher: 3-Year Historical Reclaim vs Active Flight Tracking */}
+              <div className="p-1.5 bg-slate-100 rounded-2xl grid grid-cols-2 gap-2 text-xs font-bold">
+                <button
+                  type="button"
+                  onClick={() => setClaimReason('Flight Delayed 3+ Hours')}
+                  className="py-2.5 px-3 rounded-xl bg-white text-slate-900 shadow-sm flex items-center justify-center gap-1.5 border border-slate-200"
+                >
+                  <Clock className="w-3.5 h-3.5 text-amber-500" />
+                  <span>{locale === 'no' ? 'Sjekk Tidligere Fly (Siste 3 År)' : 'Reclaim Past Flight (Last 3 Yrs)'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setClaimReason('Flight Delayed 3+ Hours')}
+                  className="py-2.5 px-3 rounded-xl text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5"
+                >
+                  <Radio className="w-3.5 h-3.5 text-sky-500" />
+                  <span>{locale === 'no' ? 'Live In-Trip Concierge' : 'Live In-Trip Concierge'}</span>
+                </button>
+              </div>
+
+              {/* 3-Year Limitation Banner for New Members */}
+              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1">
+                <div className="font-black flex items-center gap-1.5 text-amber-900">
+                  <Scale className="w-4 h-4 text-amber-600" />
+                  <span>
+                    {locale === 'no'
+                      ? 'Uavhentet kompensasjon fra de siste 3 årene (Foreldelsesloven)'
+                      : 'Unclaimed compensation from the last 3 years (Statute of Limitations)'}
+                  </span>
+                </div>
+                <p className="text-amber-900/80 leading-relaxed">
+                  {locale === 'no'
+                    ? 'Var du rammet av en flyforsinkelse på 3+ timer i 2024, 2025 eller 2026? Du har fortsatt 100% rettmessig krav på €250–€600 per person. Tast inn din gamle reise nedenfor for umiddelbar skanning.'
+                    : 'Were you affected by a 3+ hour flight delay in 2024, 2025, or 2026? You still hold a 100% legally enforceable claim for €250–€600 per passenger. Enter your past flight details below to scan and claim.'}
+                </p>
+              </div>
+
               {step === 'calculator' && (
                 <div className="space-y-6">
                   <div className="flex items-center justify-between pb-4 border-b border-slate-100">
