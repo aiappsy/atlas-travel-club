@@ -250,6 +250,12 @@ export async function dispatchClaimToLegalPartner(
       statutory_claim_eur: entitlement.totalEur,
       statutory_claim_usd: entitlement.totalUsd,
       legal_regulation: 'EC 261/2004 & UK 261',
+      legal_precedents: {
+        arrival_definition: 'CJEU Case C-452/13 Henning v Germanwings (Cabin Door Opening)',
+        technical_defects: 'CJEU Case C-549/07 Wallentin-Hermann & Case C-257/14 van der Lans',
+        rotational_delays: 'CJEU Case C-83/10 Sousa Rodríguez & Case C-501/14 Germanwings v Burlan',
+        statutory_limitation: 'Foreldelsesloven §§ 2-3 (Norway 3yr) / UK Limitation Act 1980 s 9 (6yr) / CJEU Case C-139/11 Cuadrench Moré',
+      },
       metar_verification: {
         source: weather.source,
         category: weather.flightCategory,
