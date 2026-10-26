@@ -116,6 +116,7 @@ export async function GET(req: NextRequest) {
     const flightQuery = (searchParams.get('flight') || 'SK810').toUpperCase().replace(/\s+/g, '');
     const depParam = (searchParams.get('dep') || '').toUpperCase();
     const arrParam = (searchParams.get('arr') || '').toUpperCase();
+    const dateParam = searchParams.get('date') || '';
     const prefix = flightQuery.substring(0, 2);
 
     const carrier = CARRIER_NAMES[prefix] || {
@@ -127,11 +128,21 @@ export async function GET(req: NextRequest) {
     let depCode = AIRPORTS[depParam] ? depParam : carrier.defaultDep;
     let arrCode = AIRPORTS[arrParam] ? arrParam : carrier.defaultArr;
 
-    // 0. Query Live FlightAware AeroAPI
+    // 0. Query Live FlightAware AeroAPI (with optional historical/start-end range)
     const apiKey = process.env.FLIGHTAWARE_AEROAPI_KEY || 'CJl5ybGQaiu7cto3isgyrLOGLUOhBRwe';
     let liveAeroData: any = null;
     try {
-      const aeroRes = await fetch(`https://aeroapi.flightaware.com/aeroapi/flights/${flightQuery}`, {
+      let aeroUrl = `https://aeroapi.flightaware.com/aeroapi/flights/${flightQuery}`;
+      if (dateParam) {
+        const d = new Date(dateParam);
+        if (!isNaN(d.getTime())) {
+          const start = new Date(d.getTime() - 12 * 3600000).toISOString();
+          const end = new Date(d.getTime() + 24 * 3600000).toISOString();
+          aeroUrl += `?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`;
+        }
+      }
+
+      const aeroRes = await fetch(aeroUrl, {
         headers: { 'x-apikey': apiKey, 'Accept': 'application/json' },
       });
       if (aeroRes.ok) {
