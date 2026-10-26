@@ -145,8 +145,8 @@ export default function AITravelConcierge() {
       return {
         sender: 'ai',
         text: isNo
-          ? `👋 Velkommen ${name}! Jeg er **Aura**, din dedikerte Atlas VIP-concierge.\n\nJeg ser at du ser på **${hc.name}** i ${hc.city || 'din destinasjon'} for **${hc.dates || `${hc.checkIn} til ${hc.checkOut}`}** (${hc.nights || 3} netter).\n\n✨ **Sanntids prissjekk**:\n• **Offentlig markedspris**: $${hc.publicLowestPerNight || 0}/natt på ${hc.lowestOtaProvider || 'Booking.com'}\n• **Atlas medlemspris (netto)**: **$${hc.wholesalePerNight || 0}/natt**\n• **Din besparelse**: **Spar $${hc.savingsTotal || 0} (${hc.savingsPercent || 0} % rabatt)**\n\nAlle priser er 100 % åpne B2B-engrospriser med 0 kr i påslag. Hva kan jeg hjelpe deg med i dag?`
-          : `👋 Welcome ${name}! I am **Aura**, your dedicated Atlas Travel Club Concierge.\n\nI see you are viewing **${hc.name}** in ${hc.city || 'your destination'} for **${hc.dates || `${hc.checkIn} to ${hc.checkOut}`}** (${hc.nights || 3} nights).\n\n✨ **Live Rate Intelligence**:\n• **Public Benchmark**: $${hc.publicLowestPerNight || 0}/nt on ${hc.lowestOtaProvider || 'Booking.com'}\n• **Atlas Wholesale Member Net**: **$${hc.wholesalePerNight || 0}/nt**\n• **Your Instant Savings**: **Save $${hc.savingsTotal || 0} (${hc.savingsPercent || 0}% Off)**\n\nAll rates include 100% transparent wholesale clearing with 0% retail markup. How may I assist you with reservations or custom itineraries today?`,
+          ? `👋 Velkommen ${name}! Jeg er **Aura**, din dedikerte Atlas VIP-concierge.\n\nJeg ser at du ser på **${hc.name}** i ${hc.city || 'din destinasjon'} for **${hc.dates || `${hc.checkIn} til ${hc.checkOut}`}** (${hc.nights || 3} netter).\n\n✨ **Sanntids prissjekk**:\n• **Offentlig markedspris**: $${hc.publicLowestPerNight || 0}/natt på ${hc.lowestOtaProvider || 'Major Retail Portal'}\n• **Atlas medlemspris (netto)**: **$${hc.wholesalePerNight || 0}/natt**\n• **Din besparelse**: **Spar $${hc.savingsTotal || 0} (${hc.savingsPercent || 0} % rabatt)**\n\nAlle priser er 100 % åpne B2B-engrospriser med 0 kr i påslag. Hva kan jeg hjelpe deg med i dag?`
+          : `👋 Welcome ${name}! I am **Aura**, your dedicated Atlas Travel Club Concierge.\n\nI see you are viewing **${hc.name}** in ${hc.city || 'your destination'} for **${hc.dates || `${hc.checkIn} to ${hc.checkOut}`}** (${hc.nights || 3} nights).\n\n✨ **Live Rate Intelligence**:\n• **Public Benchmark**: $${hc.publicLowestPerNight || 0}/nt on ${hc.lowestOtaProvider || 'Major Retail Portal'}\n• **Atlas Wholesale Member Net**: **$${hc.wholesalePerNight || 0}/nt**\n• **Your Instant Savings**: **Save $${hc.savingsTotal || 0} (${hc.savingsPercent || 0}% Off)**\n\nAll rates include 100% transparent wholesale clearing with 0% retail markup. How may I assist you with reservations or custom itineraries today?`,
         time: isNo ? 'Akkurat nå' : 'Just now',
       };
     }
@@ -154,8 +154,8 @@ export default function AITravelConcierge() {
     return {
       sender: 'ai',
       text: isNo
-        ? `👋 Velkommen til Atlas Travel Club, ${name}! Jeg er **Aura**, din døgnåpne reiseconcierge.\n\nJeg overvåker lukkede grossistdatabaser, direkte NDC-flynettverk og eksklusive medlemsfordeler over hele verden:\n\n• **Hoteller & suiter**: Ekte B2B-engrospriser med 0 kr i påslag\n• **🏖️ Atlas Signature Resorts**: 7 netter ferieleilighet fra **3 890 NOK** (eller 3 900 poeng) for hele familien\n• **🏨 Atlas Hotel Breaks**: **0 kr i rompris** på 1 500 kvalitetshoteller i Alpene og Sør-Europa (betal kun lokal halvpensjon)\n\nHva kan jeg hjelpe deg med av reiseråd, ferieleiligheter eller hotellbestillinger i dag?`
-        : `👋 Welcome to Atlas Travel Club, ${name}! I am **Aura**, your private 24/7 Travel Concierge.\n\nI monitor confidential wholesale bedbanks, direct airline NDC networks, and member-exclusive distressed inventory worldwide:\n\n• **Hotels & Suites**: Raw B2B wholesale rates with 0% retail markup\n• **🏖️ Atlas Signature Resorts**: 7-night full condo stays from **3,890 NOK** ($359 USD / 3,900 pts) for up to 6 guests\n• **🏨 Atlas Hotel Breaks**: **$0 room rates** at 1,500 curated partner hotels across the Alps and Southern Europe (guests only pay published half-board)\n\nHow may I assist with your reservations, condo weeks, or travel itineraries today?`,
+        ? `👋 Velkommen til Atlas Travel Club, ${name}! Jeg er **Aura**, din døgnåpne reiseconcierge.\n\nJeg overvåker lukkede grossistdatabaser, direkte NDC-flynettverk og eksklusive medlemsfordeler over hele verden:\n\n• **Hoteller & suiter**: Ekte B2B-engrospriser med 0 kr i påslag\n• **🏖️ Atlas Signature Resorts**: 7 netter ferieleilighet fra **3 890 NOK** (eller 3 900 poeng) for hele familien\n• **🏨 Atlas Hotel Breaks**: **0 kr i rompris** på 1 500 kvalitetshoteller i Alpene og Sør-Europa (uten spiseplikt eller halvpensjonsfeller)\n\nHva kan jeg hjelpe deg med av reiseråd, ferieleiligheter eller hotellbestillinger i dag?`
+        : `👋 Welcome to Atlas Travel Club, ${name}! I am **Aura**, your private 24/7 Travel Concierge.\n\nI monitor confidential wholesale bedbanks, direct airline NDC networks, and member-exclusive distressed inventory worldwide:\n\n• **Hotels & Suites**: Raw B2B wholesale rates with 0% retail markup\n• **🏖️ Atlas Signature Resorts**: 7-night full condo stays from **3,890 NOK** ($359 USD / 3,900 pts) for up to 6 guests\n• **🏨 Atlas Hotel Breaks**: **$0 room rates** at 1,500 curated partner hotels across the Alps and Southern Europe (zero mandatory meal requirements)\n\nHow may I assist with your reservations, condo weeks, or travel itineraries today?`,
       time: isNo ? 'Akkurat nå' : 'Just now',
     };
   };
@@ -214,7 +214,7 @@ export default function AITravelConcierge() {
     if (isNo) {
       if (hotelContext && hotelContext.name) {
         return [
-          `Hvorfor er ${hotelContext.name.split(' ')[0]} rimeligere enn ${hotelContext.lowestOtaProvider || 'Booking.com'}?`,
+          `Hvorfor er ${hotelContext.name.split(' ')[0]} rimeligere enn ${hotelContext.lowestOtaProvider || 'Major Retail Portal'}?`,
           `Er skatter og avgifter inkludert for ${hotelContext.name.split(' ')[0]}?`,
           'Hvorfor varierer hotellprisene på nett?',
           'Hvordan sjekker jeg inn med Atlas-voucher?',
@@ -223,16 +223,16 @@ export default function AITravelConcierge() {
       }
       return [
         'Hvorfor varierer hotellpriser etter romtype?',
-        'Hvorfor er prisene hos Booking og Expedia ofte like?',
+        'Hvorfor er prisene hos store kommersielle bookingportaler ofte like?',
         'Forklar skatter og resort-gebyrer',
         'Hvordan fungerer Atlas sine engrospriser?',
-        'Forklar EU261-erstatning ved flyforsinkelse',
+        'ATLAS Flight Guardian: Sjekk forsinkelser & 3 års krav',
         'Hvor mange dager har jeg igjen i Schengen?',
       ];
     }
     if (hotelContext && hotelContext.name) {
       return [
-        `Why is ${hotelContext.name.split(' ')[0]} cheaper than ${hotelContext.lowestOtaProvider || 'Booking.com'}?`,
+        `Why is ${hotelContext.name.split(' ')[0]} cheaper than ${hotelContext.lowestOtaProvider || 'Major Retail Portal'}?`,
         `Are taxes & resort fees included for ${hotelContext.name.split(' ')[0]}?`,
         'Why do OTA room prices differ on click-through?',
         'How do I check in with my wholesale voucher?',
@@ -248,7 +248,7 @@ export default function AITravelConcierge() {
       'How does ATLAS wholesale pricing work?',
       'What are the best 0% tax Digital Nomad Visas?',
       'Check my Schengen 90-day remaining limit',
-      'Explain EU261 flight delay compensation',
+      'ATLAS Flight Guardian: Check flight delays & 3-year claims',
       ...(features.enableNomadHub ? ['Find Lisbon coliving with 500 Mbps Wi-Fi'] : []),
       ...(features.enablePrivateJets ? ['Check Private Jet Empty Legs'] : []),
     ];
@@ -344,7 +344,7 @@ export default function AITravelConcierge() {
           ...prev,
           {
             sender: 'ai',
-            text: `📡 **Real-Time Travel Market Scan Report** (${new Date().toLocaleTimeString()}):\n\n• **Bedbanks & GDS Polled**: ${data.report.totalFeedsScanned} Active Feeds (RateHawk, WebBeds, Amadeus, W2M, Travco, Sabre)\n• **Inventory Freshness**: ${data.report.propertiesEvaluated.toLocaleString()} properties evaluated with **${data.report.averageWholesaleSpread}%** average retail markup eliminated.\n• **Dynamic Price Drops**: ${data.report.activePruvoDropsDetected} active rate drops captured via Pruvo engine.\n• **EU261 Disruption Alerts**: ${data.report.activeDisruptionAlerts} flight delay claims monitored via AirHelp.\n• **Top Arbitrage Opportunity**: ${data.report.topArbitrageDeals[0]?.hotelName} (${data.report.topArbitrageDeals[0]?.city}) saving **${data.report.topArbitrageDeals[0]?.savingsPercent}%**.\n\nAura's recommendations are now 100% synchronized with the live wholesale travel market.`,
+            text: `📡 **Real-Time Travel Market Scan Report** (${new Date().toLocaleTimeString()}):\n\n• **Bedbanks & GDS Polled**: ${data.report.totalFeedsScanned} Active Feeds (institutional bedbanks, institutional bedbanks, Amadeus, W2M, Travco, Sabre)\n• **Inventory Freshness**: ${data.report.propertiesEvaluated.toLocaleString()} properties evaluated with **${data.report.averageWholesaleSpread}%** average retail markup eliminated.\n• **Dynamic Price Drops**: ${data.report.activePruvoDropsDetected} active rate drops captured via Pruvo engine.\n• **EU261 Disruption Alerts**: ${data.report.activeDisruptionAlerts} flight delay claims monitored via ATLAS Sentinel Engine.\n• **Top Arbitrage Opportunity**: ${data.report.topArbitrageDeals[0]?.hotelName} (${data.report.topArbitrageDeals[0]?.city}) saving **${data.report.topArbitrageDeals[0]?.savingsPercent}%**.\n\nAura's recommendations are now 100% synchronized with the live wholesale travel market.`,
             time: 'Just now',
           },
         ]);
@@ -610,7 +610,7 @@ export default function AITravelConcierge() {
                     </div>
 
                     <div className="text-[11px] text-slate-300 font-medium">
-                      Inspect our live cryptographically verified rate audits against Expedia and test any hotel URL with our Live Proof Engine.
+                      Inspect our live cryptographically verified rate audits against Commercial Portal and test any hotel URL with our Live Proof Engine.
                     </div>
 
                     <Link
@@ -634,7 +634,7 @@ export default function AITravelConcierge() {
                     </div>
 
                     <div className="text-[11px] text-slate-300 font-medium">
-                      Read our complete guide on why Expedia marks up prices, how Rate Parity works, and why our closed-loop club saves you 20%–45%.
+                      Read our complete guide on why Commercial Portal marks up prices, how Rate Parity works, and why our closed-loop club saves you 20%–45%.
                     </div>
 
                     <Link
