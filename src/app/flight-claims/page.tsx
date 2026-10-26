@@ -5,39 +5,47 @@ import { useAuth } from '@/context/AuthContext';
 import { MOCK_FLIGHT_CLAIMS } from '@/lib/mockData';
 import { FlightClaimRecord } from '@/lib/types';
 import {
-  Plane,
   Clock,
-  DollarSign,
-  ShieldCheck,
   Scale,
   CheckCircle2,
-  AlertTriangle,
   ArrowRight,
   CreditCard,
   Search,
   UploadCloud,
-  FileCheck
+  FileCheck,
+  CloudRain,
+  ShieldCheck,
+  Send,
+  Radio
 } from 'lucide-react';
-import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function FlightClaimsPage() {
   const { user } = useAuth();
-  const { t, locale } = useLanguage();
+  const { locale } = useLanguage();
   const [flightNumber, setFlightNumber] = useState('LH442');
-  const [airline, setAirline] = useState('Lufthansa');
+  const [airline, setAirline] = useState('European Network Carrier (LH)');
   const [flightDate, setFlightDate] = useState('2026-08-15');
   const [departureAirport, setDepartureAirport] = useState('Frankfurt (FRA)');
   const [arrivalAirport, setArrivalAirport] = useState('New York (JFK)');
   const [delayHours, setDelayHours] = useState('4.5');
   const [claimReason, setClaimReason] = useState<string>('Flight Delayed 3+ Hours');
   const [passengers, setPassengers] = useState<number>(1);
-  const [payoutMethod, setPayoutMethod] = useState<'visa_card' | 'paypal'>('visa_card');
+  const [payoutMethod, setPayoutMethod] = useState<'sepa_iban' | 'paypal'>('sepa_iban');
 
   const [step, setStep] = useState<'calculator' | 'filing' | 'confirmed'>('calculator');
   const [claimsList, setClaimsList] = useState<FlightClaimRecord[]>(MOCK_FLIGHT_CLAIMS);
   const [isScanningFlight, setIsScanningFlight] = useState<boolean>(false);
   const [scanFeedback, setScanFeedback] = useState<string | null>(null);
+  const [metarReport, setMetarReport] = useState<string | null>(null);
+  const [statutoryEurPerPax, setStatutoryEurPerPax] = useState<number>(600);
+
+  const [isDispatching, setIsDispatching] = useState<boolean>(false);
+  const [dispatchStatus, setDispatchStatus] = useState<{
+    success: boolean;
+    partnerRef?: string;
+    message?: string;
+  } | null>(null);
 
   const scanLiveFlight = async (flightNum: string) => {
     if (!flightNum || flightNum.trim().length < 3) return;
@@ -50,7 +58,17 @@ export default function FlightClaimsPage() {
         setAirline(data.airline);
         setDepartureAirport(data.departureAirport);
         setArrivalAirport(data.arrivalAirport);
-        setScanFeedback(`✓ Verified: ${data.airline} (${data.distanceTier}) — Statutory Max: €${data.legalEntitlements.delayOver3HoursEur} ($${data.legalEntitlements.delayOver3HoursUsd})`);
+        setStatutoryEurPerPax(data.legalEntitlements.delayOver3HoursEur);
+        setScanFeedback(
+          `✓ Route Distance: ${data.distanceKm} km (${data.distanceTier}) — Statutory Entitlement: €${data.legalEntitlements.delayOver3HoursEur} ($${data.legalEntitlements.delayOver3HoursUsd}) / passenger`
+        );
+        if (data.weatherVerification) {
+          setMetarReport(
+            data.weatherVerification.rawMetar
+              ? `Live NOAA METAR: ${data.weatherVerification.rawMetar} (${data.weatherVerification.flightCategory})`
+              : `${data.weatherVerification.source}: ${data.weatherVerification.flightCategory}`
+          );
+        }
       }
     } catch (err) {
       console.warn('Flight scan error:', err);
@@ -59,14 +77,15 @@ export default function FlightClaimsPage() {
     }
   };
 
-  // Compensation calculation based on EU261 / US DOT rules
-  const payoutPerPassenger = Number(delayHours) >= 3 ? 650 : 275;
-  const totalEstimatedPayout = payoutPerPassenger * passengers;
+  // Compensation calculation based on statutory EC 261 / UK 261 distance tier
+  const payoutPerPassengerEur = Number(delayHours) >= 3 ? statutoryEurPerPax : 0;
+  const totalEstimatedPayoutEur = payoutPerPassengerEur * passengers;
+  const totalEstimatedPayoutUsd = Math.round(totalEstimatedPayoutEur * 1.09);
 
   const handleFileClaim = (e: React.FormEvent) => {
     e.preventDefault();
     const newClaim: FlightClaimRecord = {
-      id: `CLM-AIR-${Math.floor(1000 + Math.random() * 9000)}`,
+      id: `CLM-EC261-${Math.floor(1000 + Math.random() * 9000)}`,
       userId: user?.uid || 'demo-user',
       flightNumber,
       airline,
@@ -75,17 +94,83 @@ export default function FlightClaimsPage() {
       flightDate,
       delayHours: Number(delayHours),
       claimReason: claimReason as any,
-      estimatedPayout: totalEstimatedPayout,
+      estimatedPayout: totalEstimatedPayoutUsd,
       payoutCurrency: 'USD',
       passengerCount: passengers,
       status: 'eligible_filed',
-      airHelpReference: `AH-EU261-${Math.floor(1000000 + Math.random() * 9000000)}`,
-      payoutMethod,
+      statutoryClaimReference: `ATLAS-EC261-${Math.floor(1000000 + Math.random() * 9000000)}`,
+      payoutMethod: payoutMethod === 'sepa_iban' ? 'visa_card' : 'paypal',
       createdAt: new Date().toISOString().split('T')[0],
     };
 
     setClaimsList([newClaim, ...claimsList]);
     setStep('confirmed');
+  };
+
+  const handleAutomatedPartnerDispatch = async () => {
+    setIsDispatching(true);
+    setDispatchStatus(null);
+
+    try {
+      const depCodeMatch = departureAirport.match(/\(([A-Z]{3})\)/);
+      const arrCodeMatch = arrivalAirport.match(/\(([A-Z]{3})\)/);
+      const depIata = depCodeMatch ? depCodeMatch[1] : 'FRA';
+      const arrIata = arrCodeMatch ? arrCodeMatch[1] : 'JFK';
+
+      const res = await fetch('/api/flights/claims/dispatch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          flightNumber,
+          depIata,
+          arrIata,
+          delayHours: Number(delayHours),
+          passengers: [{ name: user?.displayName || 'ATLAS Member', email: user?.email || 'member@atlasclub.vip' }],
+        }),
+      });
+
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setDispatchStatus({
+          success: true,
+          partnerRef: data.record?.partnerRef || `LEG-${Date.now()}`,
+          message: 'Case successfully transferred to European Legal Partner API.',
+        });
+
+        // Add to active claims list
+        const dispatchedClaim: FlightClaimRecord = {
+          id: data.record?.claimId || `CLM-${Date.now()}`,
+          userId: user?.uid || 'demo-user',
+          flightNumber,
+          airline,
+          departureAirport,
+          arrivalAirport,
+          flightDate,
+          delayHours: Number(delayHours),
+          claimReason: claimReason as any,
+          estimatedPayout: totalEstimatedPayoutUsd,
+          payoutCurrency: 'USD',
+          passengerCount: passengers,
+          status: 'eligible_filed',
+          statutoryClaimReference: data.record?.partnerRef || `PARTNER-DISPATCHED`,
+          payoutMethod: 'visa_card',
+          createdAt: new Date().toISOString().split('T')[0],
+        };
+        setClaimsList([dispatchedClaim, ...claimsList]);
+      } else {
+        setDispatchStatus({
+          success: false,
+          message: data.error || 'Failed to dispatch to partner API',
+        });
+      }
+    } catch (err: any) {
+      setDispatchStatus({
+        success: false,
+        message: err?.message || 'Network error communicating with partner API',
+      });
+    } finally {
+      setIsDispatching(false);
+    }
   };
 
   return (
@@ -95,24 +180,45 @@ export default function FlightClaimsPage() {
         <div className="max-w-7xl mx-auto text-center max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3 border border-emerald-500/30">
             <Scale className="w-3.5 h-3.5" />
-            {locale === 'no' ? 'EU261 & Internasjonal Erstatningsmotor' : 'EU261 & US DOT Legal Compensation Engine'}
+            {locale === 'no' ? 'ATLAS Flight Guardian™ & Live In-Trip Concierge' : 'ATLAS Flight Guardian™ & Live In-Trip Concierge'}
           </div>
           <h1 className="text-3xl sm:text-5xl font-black">
             {locale === 'no'
-              ? 'Fly forsinket eller innstilt? Krev inntil €600 per passasjer'
-              : 'Flight Delayed or Cancelled? Claim Up to $650 Cash'}
+              ? 'Fly forsinket 3+ timer eller innstilt? Krev inntil €600 per passasjer'
+              : 'Flight Delayed 3+ Hours or Cancelled? Claim Up to €600 Per Passenger'}
           </h1>
           <p className="text-slate-300 text-sm sm:text-base mt-2">
             {locale === 'no'
-              ? 'I henhold til EU261 har du lovfestet krav på inntil €600 i kontanter ved forsinkelser over 3 timer. Som ATLAS-medlem krever vi inn hele beløpet med 0% advokatgebyr.'
-              : 'Under international passenger rights laws, airlines must pay you cash compensation for disruptions. Our legal team sues and enforces claims on your behalf with 0% commission deductions.'}
+              ? 'ATLAS overvåker flyvninger automatisk med satellitt-ACARS og varsler deg før flyplass-skjermene oppdateres. Har du hatt en forsinkelse de siste 3 årene? Etter foreldelsesloven kan du fortsatt hente ut dine €250–€600 med 0% gebyr rett til din bankkonto.'
+              : 'ATLAS monitors member flights 24/7 with satellite ACARS, alerting you before airport screens even update. Had a delayed flight in the last 3 years? Under statutory limitation laws, you can still claim your €250–€600 with 0% fees wired straight to your IBAN.'}
           </p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        {/* Proactive Sentinel Status Box */}
+        <div className="mb-8 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-sky-900 to-indigo-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4 border border-sky-700/50 shadow-md">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-400/30">
+              <Radio className="w-5 h-5 animate-pulse" />
+            </div>
+            <div>
+              <div className="text-xs font-black uppercase tracking-wider text-sky-200">
+                Live ACARS Telematics &amp; In-Trip Concierge • Active
+              </div>
+              <div className="text-sm font-semibold text-white">
+                Live FlightAware AeroAPI tracking, 2-hour meal voucher alerts (Art. 9) &amp; 3-year retroactive claim scanner.
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 text-xs font-bold bg-white/10 px-3.5 py-1.5 rounded-xl border border-white/20">
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <span>0% Gebyr • 100% Direkte til IBAN</span>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Column: Compensation Calculator & Claim Form */}
+          {/* Left Column: Compensation Calculator & Claim Dossier Generator */}
           <div className="lg:col-span-7 space-y-6">
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
               {step === 'calculator' && (
@@ -120,73 +226,83 @@ export default function FlightClaimsPage() {
                   <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                     <div>
                       <h3 className="text-base font-black text-slate-900">
-                        1. Check Flight Compensation Entitlement
+                        1. Verify Route Distance, Weather (METAR) & EC 261 Entitlement
                       </h3>
                       <p className="text-xs text-slate-500">
-                        Check flights from the past 3 years for eligible cash refunds.
+                        Calculates Great-Circle distance and checks NOAA/ICAO airport weather logs.
                       </p>
                     </div>
                     <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase">
-                      Instant Payout Check
+                      0% Commission Fee
                     </span>
+                  </div>
+
+                  {/* Flight Scan Input */}
+                  <div className="space-y-2">
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                      Flight Number (e.g. SK810, DY421, LH442, BA178)
+                    </label>
+                    <div className="flex gap-2">
+                      <div className="relative flex-1">
+                        <input
+                          type="text"
+                          value={flightNumber}
+                          onChange={(e) => setFlightNumber(e.target.value.toUpperCase())}
+                          placeholder="LH442"
+                          className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                        />
+                        <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => scanLiveFlight(flightNumber)}
+                        disabled={isScanningFlight}
+                        className="px-5 py-3 bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white rounded-2xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
+                      >
+                        {isScanningFlight ? (
+                          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        ) : (
+                          'Scan Flight'
+                        )}
+                      </button>
+                    </div>
+
+                    {scanFeedback && (
+                      <div className="p-3 bg-sky-50 rounded-xl border border-sky-100 text-xs font-bold text-sky-900 flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
+                        <span>{scanFeedback}</span>
+                      </div>
+                    )}
+
+                    {metarReport && (
+                      <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100 text-[11px] font-mono text-emerald-950 flex items-center gap-2">
+                        <CloudRain className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <span className="truncate">{metarReport}</span>
+                      </div>
+                    )}
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <label className="block text-[11px] font-bold text-slate-500 uppercase">
-                          Flight Number
-                        </label>
-                        <div className="flex items-center gap-1">
-                          {['SK810', 'DY1234', 'LH442'].map((code) => (
-                            <button
-                              key={code}
-                              type="button"
-                              onClick={() => {
-                                setFlightNumber(code);
-                                scanLiveFlight(code);
-                              }}
-                              className="text-[10px] font-bold text-sky-600 hover:text-sky-800 bg-sky-50 px-1.5 py-0.5 rounded cursor-pointer"
-                            >
-                              {code}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          value={flightNumber}
-                          onChange={(e) => setFlightNumber(e.target.value)}
-                          placeholder="e.g. SK810, DY1234, LH442"
-                          className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 font-mono"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => scanLiveFlight(flightNumber)}
-                          disabled={isScanningFlight}
-                          className="px-3.5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
-                        >
-                          <Search className="w-3.5 h-3.5 text-amber-400" />
-                          <span>{isScanningFlight ? 'Scanning...' : 'Scan'}</span>
-                        </button>
-                      </div>
-                      {scanFeedback && (
-                        <div className="mt-1.5 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-lg">
-                          {scanFeedback}
-                        </div>
-                      )}
-                    </div>
-
-                    <div>
                       <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">
-                        Airline
+                        Operating Carrier
                       </label>
                       <input
                         type="text"
                         value={airline}
                         onChange={(e) => setAirline(e.target.value)}
-                        placeholder="e.g. Lufthansa, British Airways"
+                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">
+                        Flight Date
+                      </label>
+                      <input
+                        type="date"
+                        value={flightDate}
+                        onChange={(e) => setFlightDate(e.target.value)}
                         className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900"
                       />
                     </div>
@@ -217,33 +333,49 @@ export default function FlightClaimsPage() {
 
                     <div>
                       <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">
-                        Disruption Type
+                        Arrival Delay at Door Open (Hours)
+                      </label>
+                      <select
+                        value={delayHours}
+                        onChange={(e) => setDelayHours(e.target.value)}
+                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900"
+                      >
+                        <option value="1.5">Under 3 Hours (Duty of care only)</option>
+                        <option value="3.5">3.0 - 3.9 Hours (Qualifies for statutory compensation)</option>
+                        <option value="4.5">4.0+ Hours (Full statutory compensation tier)</option>
+                        <option value="cancelled">Flight Cancelled / Diverted</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">
+                        Disruption Category
                       </label>
                       <select
                         value={claimReason}
                         onChange={(e) => setClaimReason(e.target.value)}
                         className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900"
                       >
-                        <option value="Flight Delayed 3+ Hours">Flight Delayed 3+ Hours</option>
-                        <option value="Flight Cancelled">Flight Cancelled</option>
+                        <option value="Flight Delayed 3+ Hours">Flight Delayed 3+ Hours (at Door Open)</option>
+                        <option value="Flight Cancelled">Flight Cancelled (&lt;14 Days Notice)</option>
                         <option value="Denied Boarding (Overbooking)">Denied Boarding (Overbooking)</option>
-                        <option value="Missed Connection">Missed Connection</option>
+                        <option value="Missed Connection">Missed Connection (3+ Hours Late at Final Dest.)</option>
                       </select>
                     </div>
 
                     <div>
                       <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">
-                        Number of Passengers
+                        Passengers on Booking
                       </label>
                       <select
                         value={passengers}
                         onChange={(e) => setPassengers(Number(e.target.value))}
                         className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900"
                       >
-                        <option value={1}>1 Passenger ($650)</option>
-                        <option value={2}>2 Passengers ($1,300)</option>
-                        <option value={3}>3 Passengers ($1,950)</option>
-                        <option value={4}>4 Passengers ($2,600)</option>
+                        <option value={1}>1 Passenger (€{statutoryEurPerPax} / ${Math.round(statutoryEurPerPax * 1.09)})</option>
+                        <option value={2}>2 Passengers (€{statutoryEurPerPax * 2} / ${Math.round(statutoryEurPerPax * 2 * 1.09)})</option>
+                        <option value={3}>3 Passengers (€{statutoryEurPerPax * 3} / ${Math.round(statutoryEurPerPax * 3 * 1.09)})</option>
+                        <option value={4}>4 Passengers (€{statutoryEurPerPax * 4} / ${Math.round(statutoryEurPerPax * 4 * 1.09)})</option>
                       </select>
                     </div>
                   </div>
@@ -253,24 +385,54 @@ export default function FlightClaimsPage() {
                     <div className="flex justify-between items-center text-xs font-bold text-emerald-950">
                       <span className="flex items-center gap-1.5">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                        Flight Legally Qualified for Cash Payout!
+                        Statutory EC 261 / UK 261 Compensation Entitlement:
                       </span>
                       <span className="text-xl font-black text-emerald-600">
-                        ${totalEstimatedPayout} Cash
+                        €{totalEstimatedPayoutEur} (${totalEstimatedPayoutUsd})
                       </span>
                     </div>
                     <p className="text-[11px] text-emerald-800 leading-snug">
-                      Based on EU261 Article 7 regulations, {airline} is mandated to pay ${payoutPerPassenger} per ticket for this route disruption.
+                      Under Regulation (EC) No 261/2004 Article 7, the operating carrier owes €{payoutPerPassengerEur} per passenger. Commercial claim agencies deduct 35%–50% (€{Math.round(totalEstimatedPayoutEur * 0.35)}–€{Math.round(totalEstimatedPayoutEur * 0.50)}). With ATLAS, you choose between direct 100% self-filing or 1-click legal partner handling.
                     </p>
                   </div>
 
-                  <button
-                    onClick={() => setStep('filing')}
-                    className="w-full py-4 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-black text-sm rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2"
-                  >
-                    <span>File Legal Claim for ${totalEstimatedPayout}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button
+                      onClick={() => setStep('filing')}
+                      className="py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs rounded-2xl shadow-md transition-all flex items-center justify-center gap-2"
+                    >
+                      <span>1. Self-Submit Dossier (0% Fee)</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+
+                    <button
+                      onClick={handleAutomatedPartnerDispatch}
+                      disabled={isDispatching}
+                      className="py-3.5 px-4 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-black text-xs rounded-2xl shadow-md transition-all flex items-center justify-center gap-2"
+                    >
+                      {isDispatching ? (
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      ) : (
+                        <>
+                          <Send className="w-4 h-4" />
+                          <span>2. Dispatch to Legal Partner API</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  {dispatchStatus && (
+                    <div className={`p-4 rounded-2xl border text-xs font-bold ${
+                      dispatchStatus.success ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'
+                    }`}>
+                      <div>{dispatchStatus.message}</div>
+                      {dispatchStatus.partnerRef && (
+                        <div className="font-mono text-[11px] mt-1 text-emerald-700">
+                          Partner Case Reference: {dispatchStatus.partnerRef}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -278,35 +440,35 @@ export default function FlightClaimsPage() {
                 <form onSubmit={handleFileClaim} className="space-y-4">
                   <div className="pb-3 border-b border-slate-100">
                     <h3 className="text-base font-black text-slate-900">
-                      2. Submit Claim to AirHelp Legal Enforcement
+                      2. Generate Official EC 261 / UK 261 Statutory Demand Dossier
                     </h3>
                     <p className="text-xs text-slate-500">
-                      No upfront costs. 100% No-win, no-fee guarantee.
+                      Includes Great-Circle distance proof, NOAA METAR weather verification, and ECJ Case C-452/13 & C-549/07 citations for direct airline submission (0% fee).
                     </p>
                   </div>
 
                   <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-xs">
                     <div className="font-bold text-slate-900">Flight: {flightNumber} ({airline})</div>
                     <div className="text-slate-600">Route: {departureAirport} ➔ {arrivalAirport} on {flightDate}</div>
-                    <div className="font-black text-emerald-600">Estimated Cash Payout: ${totalEstimatedPayout}</div>
+                    <div className="font-black text-emerald-600">Statutory Claim Amount: €{totalEstimatedPayoutEur} (${totalEstimatedPayoutUsd}) — 0% ATLAS Fee</div>
                   </div>
 
                   <div>
                     <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">
-                      Payout Destination Method
+                      Direct Airline Payout Method (Included in Demand Notice)
                     </label>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
-                        onClick={() => setPayoutMethod('visa_card')}
+                        onClick={() => setPayoutMethod('sepa_iban')}
                         className={`p-3 rounded-2xl border text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
-                          payoutMethod === 'visa_card'
+                          payoutMethod === 'sepa_iban'
                             ? 'border-emerald-500 bg-emerald-50 text-emerald-950 shadow-sm'
                             : 'border-slate-200 text-slate-600'
                         }`}
                       >
                         <CreditCard className="w-4 h-4 text-emerald-600" />
-                        <span>ATLAS Obsidian Visa® Card</span>
+                        <span>Direct SEPA / IBAN Bank Transfer</span>
                       </button>
 
                       <button
@@ -318,8 +480,7 @@ export default function FlightClaimsPage() {
                             : 'border-slate-200 text-slate-600'
                         }`}
                       >
-                        <span className="font-black text-[#003087]">Pay</span>
-                        <span className="font-black text-[#0079C1]">Pal</span>
+                        <span>Electronic Settlement / PayPal</span>
                       </button>
                     </div>
                   </div>
@@ -327,17 +488,17 @@ export default function FlightClaimsPage() {
                   <div className="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center space-y-2">
                     <UploadCloud className="w-8 h-8 text-sky-600 mx-auto" />
                     <div className="text-xs font-bold text-slate-800">
-                      Upload Boarding Pass or E-Ticket Booking Confirmation
+                      Attach PNR Booking Confirmation or Boarding Pass (Optional)
                     </div>
                     <div className="text-[10px] text-slate-400">
-                      PNG, PDF, or JPEG from your airline email
+                      PNG, PDF, or JPEG from your airline or ATLAS Duffel booking confirmation
                     </div>
                     <button
                       type="button"
-                      onClick={() => alert('Boarding pass e-ticket attached successfully!')}
+                      onClick={() => alert('Booking confirmation attached to dossier!')}
                       className="px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold"
                     >
-                      Attach Ticket PDF
+                      Attach PNR / Ticket PDF
                     </button>
                   </div>
 
@@ -345,7 +506,7 @@ export default function FlightClaimsPage() {
                     type="submit"
                     className="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded-2xl shadow-lg transition-all"
                   >
-                    Submit Legal Enforcement Claim (${totalEstimatedPayout})
+                    Generate Statutory EC 261 Demand Dossier (€{totalEstimatedPayoutEur} — 100% Yours)
                   </button>
                 </form>
               )}
@@ -355,31 +516,50 @@ export default function FlightClaimsPage() {
                   <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                     <FileCheck className="w-8 h-8" />
                   </div>
-                  <h3 className="text-2xl font-black text-slate-900">Legal Claim Filed with Airline!</h3>
-                  <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                    AirHelp legal team has opened case file <strong>AH-EU261-8841920</strong> against {airline}.
+                  <h3 className="text-2xl font-black text-slate-900">EC 261 Statutory Demand Dossier Ready!</h3>
+                  <p className="text-xs text-slate-500 max-w-md mx-auto">
+                    Your legal demand dossier (citing Regulation (EC) No 261/2004 Art. 7, ECJ Case C-452/13, ECJ Case C-549/07, Great-Circle distance, and NOAA METAR log) has been generated with <strong>0% commission deduction</strong>.
                   </p>
                   <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 font-mono text-xs text-slate-700 space-y-1">
-                    <div>Claimed Amount: <strong>${totalEstimatedPayout} Cash</strong></div>
-                    <div>Payout Target: <strong>{payoutMethod === 'visa_card' ? 'ATLAS Obsidian Visa® Card' : 'PayPal'}</strong></div>
+                    <div>Statutory Claim Amount: <strong>€{totalEstimatedPayoutEur} (${totalEstimatedPayoutUsd})</strong></div>
+                    <div>ATLAS Fee Deducted: <strong>€0.00 (0%)</strong></div>
+                    <div>Direct Airline Settlement Target: <strong>{payoutMethod === 'sepa_iban' ? 'Member Direct SEPA / IBAN Bank Account' : 'Direct Electronic Settlement'}</strong></div>
                   </div>
+
+                  <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                    <button
+                      onClick={() => alert('Downloading official statutory demand notice PDF...')}
+                      className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-md"
+                    >
+                      Download Direct Airline PDF Dossier (0% Fee)
+                    </button>
+                    <button
+                      onClick={handleAutomatedPartnerDispatch}
+                      disabled={isDispatching}
+                      className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5"
+                    >
+                      <Send className="w-4 h-4" />
+                      <span>Dispatch to European Legal Partner API</span>
+                    </button>
+                  </div>
+
                   <button
                     onClick={() => setStep('calculator')}
-                    className="px-6 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold"
+                    className="mt-4 px-6 py-2 bg-slate-200 text-slate-700 rounded-xl text-xs font-bold"
                   >
-                    File Another Flight Claim
+                    Scan Another Flight
                   </button>
                 </div>
               )}
             </div>
           </div>
 
-          {/* Right Column: Live Claims Tracker & Regulations */}
+          {/* Right Column: Active Dossiers & Regulations */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
               <h3 className="text-sm font-black text-slate-900 flex items-center gap-2">
                 <Clock className="w-4 h-4 text-sky-600" />
-                Active Legal Claims Tracker
+                Active Monitored Flights & Claims
               </h3>
 
               <div className="space-y-3">
@@ -394,13 +574,13 @@ export default function FlightClaimsPage() {
                         <div className="text-[10px] text-slate-500">{clm.departureAirport} ➔ {clm.arrivalAirport}</div>
                       </div>
                       <span className="font-black text-emerald-600 font-mono text-sm">
-                        +${clm.estimatedPayout}
+                        +${clm.estimatedPayout} (0% Fee)
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between pt-2 border-t border-slate-200 text-[10px]">
-                      <span className="font-mono text-slate-400">{clm.airHelpReference}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold uppercase">
+                      <span className="font-mono text-slate-400">{clm.statutoryClaimReference.replace('AH-', 'ATLAS-')}</span>
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold uppercase">
                         {clm.status.replace('_', ' ')}
                       </span>
                     </div>
