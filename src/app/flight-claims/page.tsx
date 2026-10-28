@@ -19,6 +19,7 @@ import {
   Radio
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { LegalEscalationModal } from '@/components/LegalEscalationModal';
 
 export default function FlightClaimsPage() {
   const { user } = useAuth();
@@ -35,6 +36,7 @@ export default function FlightClaimsPage() {
 
   const [step, setStep] = useState<'calculator' | 'filing' | 'confirmed'>('calculator');
   const [claimsList, setClaimsList] = useState<FlightClaimRecord[]>(MOCK_FLIGHT_CLAIMS);
+  const [escalatingClaim, setEscalatingClaim] = useState<any | null>(null);
   const [isScanningFlight, setIsScanningFlight] = useState<boolean>(false);
   const [scanFeedback, setScanFeedback] = useState<string | null>(null);
   const [metarReport, setMetarReport] = useState<string | null>(null);
@@ -621,6 +623,28 @@ export default function FlightClaimsPage() {
                         {clm.status.replace('_', ' ')}
                       </span>
                     </div>
+
+                    {/* Member Decision Trigger for Disputed Claims */}
+                    <div className="pt-2 border-t border-slate-200 flex items-center justify-between">
+                      <span className="text-[10px] text-amber-700 font-semibold">
+                        {locale === 'no' ? 'Flyselskap krever rettslig eskalering' : 'Requires Member Legal Decision'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setEscalatingClaim({
+                          id: clm.id,
+                          flightNumber: clm.flightNumber,
+                          route: `${clm.departureAirport} ➔ ${clm.arrivalAirport}`,
+                          carrierName: 'European Network Carrier',
+                          amountEur: Math.round(clm.estimatedPayout * 0.92),
+                          airlineRejectionReason: locale === 'no' ? 'Påberoper ekstraordinære omstendigheter (vær/ATC)' : 'Claiming extraordinary weather / ATC circumstances'
+                        })}
+                        className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold text-[10px] uppercase tracking-wider transition cursor-pointer flex items-center gap-1 shadow-xs"
+                      >
+                        <Scale className="w-3 h-3" />
+                        <span>{locale === 'no' ? 'Vurder advokat (Du bestemmer)' : 'Review Legal Action'}</span>
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -628,6 +652,33 @@ export default function FlightClaimsPage() {
           </div>
         </div>
       </div>
+
+      {/* Member Courtroom Escalation Decision Modal */}
+      {escalatingClaim && (
+        <LegalEscalationModal
+          isOpen={!!escalatingClaim}
+          claim={escalatingClaim}
+          onClose={() => setEscalatingClaim(null)}
+          onConfirmDecision={(decision, signature) => {
+            setClaimsList(prev => prev.map(c => {
+              if (c.id === escalatingClaim.id) {
+                return {
+                  ...c,
+                  status: (decision === 'AUTHORIZE_LEGAL_PARTNER' ? 'LEGAL_PARTNER_AUTHORIZED' : 'CLOSED_BY_MEMBER') as any
+                };
+              }
+              return c;
+            }));
+            alert(locale === 'no'
+              ? (decision === 'AUTHORIZE_LEGAL_PARTNER'
+                  ? `Fullmakt registrert digitalt for ${signature}. Saken overføres til advokat på No Win, No Fee.`
+                  : 'Saken er lukket uten advokat. Bevispakken er klargjort for deg.')
+              : (decision === 'AUTHORIZE_LEGAL_PARTNER'
+                  ? `Mandate digitally signed by ${signature}. Case dispatched to legal partner on No Win, No Fee.`
+                  : 'Case closed with zero legal action. Evidence package prepared.'));
+          }}
+        />
+      )}
     </div>
   );
 }
