@@ -59,11 +59,13 @@ export async function POST(request: NextRequest) {
     const segment = slice?.segments?.[0];
     const resolvedFlightNum = `${segment?.marketing_carrier?.iata_code || ''} ${segment?.marketing_carrier_flight_number || ''}`.trim();
 
-    // Autonomous Bridge: register booking with Flight Guardian ACARS telematics
+    // Autonomous Bridge: register booking with Flight Guardian Firestore + ACARS monitor
     registerFlightWithGuardian({
       pnr: bookingResult.bookingReference || 'ATLAS_PNR',
       flightNumber: resolvedFlightNum || 'SK804',
       departureDate: segment?.departing_at || new Date().toISOString(),
+      depIata: segment?.origin?.iata_code || '',
+      arrIata: segment?.destination?.iata_code || '',
       memberEmail: passengerFormatted.email,
       memberPhone: passengerFormatted.phone_number,
       passengerNames: order?.passengers?.map((p: any) => `${p.given_name} ${p.family_name}`) || [`${passengerFormatted.given_name} ${passengerFormatted.family_name}`],

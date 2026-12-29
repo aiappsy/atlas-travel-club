@@ -1,11 +1,42 @@
+import { adminDb } from '@/lib/firebaseAdmin';
+
 /**
  * ATLAS Proactive Flight Sentinel & Legal Claim Automation Service
  * 
  * Automatically monitors member flights, verifies EC 261/2004 and UK 261
  * statutory eligibility (distance, 3+ hour delay, NOAA METAR weather cross-check),
- * alerts the member proactively, and dispatches the claim dossier directly to
- * our European passenger rights legal partner API (e.g., AirHelp Connect / MYFLYRIGHT / Compensair).
+ * persists claims to Firestore, alerts the member via Resend, and routes escalation
+ * to our European passenger rights legal partner (MYFLYRIGHT).
  */
+
+async function sendResendEmail(to: string, subject: string, text: string): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey || !to || to.endsWith('@atlasclub.vip')) {
+    console.info(`[ATLAS SENTINEL EMAIL - DRY RUN] To=${to} | Subject=${subject}`);
+    return false;
+  }
+  const from = process.env.RESEND_FROM_EMAIL || 'ATLAS Flight Guardian <onboarding@resend.dev>';
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ from, to: [to], subject, text }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      console.warn(`[ATLAS SENTINEL EMAIL] Resend HTTP ${res.status}:`, errText.slice(0, 200));
+      return false;
+    }
+    return true;
+  } catch (err: any) {
+    console.warn('[ATLAS SENTINEL EMAIL] Resend error:', err?.message);
+    return false;
+  }
+}
 
 export interface FlightDisruptionEvent {
   orderId: string;
@@ -55,47 +86,103 @@ export interface DispatchedClaimRecord {
   timestamp: string;
 }
 
-// Approximate airport coordinates for statutory Haversine calculation
+// Airport coordinates for statutory Great-Circle (Haversine) EC 261/2004 & UK 261 calculation
 const AIRPORT_COORDS: Record<string, { lat: number; lon: number; icao: string }> = {
+  // Norway & Nordics
   OSL: { lat: 60.1939, lon: 11.1004, icao: 'ENGM' },
+  TRF: { lat: 59.1867, lon: 10.2586, icao: 'ENTO' },
   BGO: { lat: 60.2934, lon: 5.2181, icao: 'ENBR' },
   TRD: { lat: 63.4578, lon: 10.9240, icao: 'ENVA' },
   SVG: { lat: 58.8767, lon: 5.6378, icao: 'ENZV' },
   TOS: { lat: 69.6833, lon: 18.9189, icao: 'ENTC' },
+  BOO: { lat: 67.2692, lon: 14.3653, icao: 'ENBO' },
+  AES: { lat: 62.5625, lon: 6.1197, icao: 'ENAL' },
+  KRS: { lat: 58.2042, lon: 8.0854, icao: 'ENCN' },
+  EVE: { lat: 68.4913, lon: 16.6781, icao: 'ENEV' },
   ARN: { lat: 59.6498, lon: 17.9238, icao: 'ESSA' },
+  GOT: { lat: 57.6628, lon: 12.2798, icao: 'ESGG' },
   CPH: { lat: 55.6180, lon: 12.6508, icao: 'EKCH' },
+  BLL: { lat: 55.7403, lon: 9.1518, icao: 'EKBI' },
+  HEL: { lat: 60.3172, lon: 24.9633, icao: 'EFHK' },
+  KEF: { lat: 63.9850, lon: -22.6056, icao: 'BIKF' },
+  // UK & Ireland
   LHR: { lat: 51.4700, lon: -0.4543, icao: 'EGLL' },
   LGW: { lat: 51.1537, lon: -0.1821, icao: 'EGKK' },
+  STN: { lat: 51.8850, lon: 0.2350, icao: 'EGSS' },
+  LTN: { lat: 51.8747, lon: -0.3683, icao: 'EGGW' },
+  MAN: { lat: 53.3537, lon: -2.2750, icao: 'EGCC' },
+  EDI: { lat: 55.9500, lon: -3.3725, icao: 'EGPH' },
+  DUB: { lat: 53.4213, lon: -6.2701, icao: 'EIDW' },
+  // Western & Central Europe
   FRA: { lat: 50.0379, lon: 8.5622, icao: 'EDDF' },
   MUC: { lat: 48.3537, lon: 11.7860, icao: 'EDDM' },
+  BER: { lat: 52.3667, lon: 13.5033, icao: 'EDDB' },
+  HAM: { lat: 53.6304, lon: 9.9882, icao: 'EDDH' },
+  DUS: { lat: 51.2895, lon: 6.7668, icao: 'EDDL' },
   CDG: { lat: 49.0097, lon: 2.5479, icao: 'LFPG' },
+  ORY: { lat: 48.7233, lon: 2.3794, icao: 'LFPO' },
+  NCE: { lat: 43.6584, lon: 7.2159, icao: 'LFMN' },
   AMS: { lat: 52.3105, lon: 4.7683, icao: 'EHAM' },
+  BRU: { lat: 50.9014, lon: 4.4844, icao: 'EBBR' },
+  ZRH: { lat: 47.4582, lon: 8.5555, icao: 'LSZH' },
+  GVA: { lat: 46.2381, lon: 6.1090, icao: 'LSGG' },
+  VIE: { lat: 48.1103, lon: 16.5697, icao: 'LOWW' },
+  PRG: { lat: 50.1008, lon: 14.2600, icao: 'LKPR' },
+  WAW: { lat: 52.1657, lon: 20.9671, icao: 'EPWA' },
+  BUD: { lat: 47.4369, lon: 19.2556, icao: 'LHBP' },
+  // Southern Europe & Mediterranean Holiday Hubs
   MAD: { lat: 40.4983, lon: -3.5676, icao: 'LEMD' },
   BCN: { lat: 41.2974, lon: 2.0833, icao: 'LEBL' },
   PMI: { lat: 39.5517, lon: 2.7388, icao: 'LEPA' },
   AGP: { lat: 36.6749, lon: -4.4991, icao: 'LEMG' },
   ALC: { lat: 38.2822, lon: -0.5582, icao: 'LEAL' },
+  LPA: { lat: 27.9319, lon: -15.3866, icao: 'GCLP' },
+  TFS: { lat: 28.0445, lon: -16.5725, icao: 'GCTS' },
+  IBZ: { lat: 38.8729, lon: 1.3731, icao: 'LEIB' },
+  LIS: { lat: 38.7813, lon: -9.1359, icao: 'LPPT' },
+  FAO: { lat: 37.0144, lon: -7.9659, icao: 'LPFR' },
   FCO: { lat: 41.8003, lon: 12.2389, icao: 'LIRF' },
-  ZRH: { lat: 47.4582, lon: 8.5555, icao: 'LSZH' },
-  VIE: { lat: 48.1103, lon: 16.5697, icao: 'LOWW' },
+  MXP: { lat: 45.6306, lon: 8.7281, icao: 'LIMC' },
+  VCE: { lat: 45.5053, lon: 12.3519, icao: 'LIPZ' },
+  NAP: { lat: 40.8860, lon: 14.2908, icao: 'LIRN' },
+  ATH: { lat: 37.9364, lon: 23.9445, icao: 'LGAV' },
+  CHQ: { lat: 35.5317, lon: 24.1497, icao: 'LGSA' },
+  HER: { lat: 35.3397, lon: 25.1803, icao: 'LGIR' },
+  RHO: { lat: 36.4054, lon: 28.0862, icao: 'LGRP' },
+  SPU: { lat: 43.5389, lon: 16.2980, icao: 'LDSP' },
+  DBV: { lat: 42.5614, lon: 18.2682, icao: 'LDDU' },
+  IST: { lat: 41.2753, lon: 28.7519, icao: 'LTFM' },
+  AYT: { lat: 36.8987, lon: 30.8005, icao: 'LTAI' },
+  LCA: { lat: 34.8751, lon: 33.6249, icao: 'LCLK' },
+  // Long-Haul (North America, Middle East, Asia)
   JFK: { lat: 40.6413, lon: -73.7781, icao: 'KJFK' },
   EWR: { lat: 40.6895, lon: -74.1745, icao: 'KEWR' },
   BOS: { lat: 42.3656, lon: -71.0096, icao: 'KBOS' },
   MIA: { lat: 25.7959, lon: -80.2870, icao: 'KMIA' },
+  ORD: { lat: 41.9742, lon: -87.9073, icao: 'KORD' },
   LAX: { lat: 33.9416, lon: -118.4085, icao: 'KLAX' },
   SFO: { lat: 37.6213, lon: -122.3790, icao: 'KSFO' },
+  YYZ: { lat: 43.6777, lon: -79.6248, icao: 'CYYZ' },
   DXB: { lat: 25.2532, lon: 55.3657, icao: 'OMDB' },
   DOH: { lat: 25.2731, lon: 51.6081, icao: 'OTHH' },
+  AUH: { lat: 24.4330, lon: 54.6511, icao: 'OMAA' },
   BKK: { lat: 13.6900, lon: 100.7501, icao: 'VTBS' },
+  HKT: { lat: 8.1132, lon: 98.3169, icao: 'VTSP' },
   SIN: { lat: 1.3644, lon: 103.9915, icao: 'WSSS' },
+  HND: { lat: 35.5494, lon: 139.7798, icao: 'RJTT' },
+  NRT: { lat: 35.7647, lon: 140.3864, icao: 'RJAA' },
 };
 
 /**
- * Calculates Great-Circle distance in km according to official EC 261/2004 standards
+ * Calculates Great-Circle distance in km according to official EC 261/2004 standards.
+ * Falls back conservatively to 1200 km (Short-Haul €250 tier) if either airport is unknown.
  */
 export function calculateRouteKm(depIata: string, arrIata: string): number {
-  const dep = AIRPORT_COORDS[depIata.toUpperCase()] || { lat: 51.47, lon: -0.45, icao: 'EGLL' };
-  const arr = AIRPORT_COORDS[arrIata.toUpperCase()] || { lat: 40.64, lon: -73.78, icao: 'KJFK' };
+  const dep = AIRPORT_COORDS[depIata.toUpperCase()];
+  const arr = AIRPORT_COORDS[arrIata.toUpperCase()];
+  if (!dep || !arr) {
+    return 1200;
+  }
 
   const R = 6371; // Earth radius in km
   const dLat = ((arr.lat - dep.lat) * Math.PI) / 180;
@@ -194,28 +281,29 @@ export async function sendMemberClaimAlert(
   weather: MetarCheckResult
 ): Promise<boolean> {
   const primaryPax = event.passengers[0];
-  const memberEmail = primaryPax?.email || 'member@atlasclub.vip';
+  const memberEmail = primaryPax?.email || '';
+  const claimsPortalUrl = 'https://atlasclub.web.app/flight-claims';
+  const partnerWidgetUrl = process.env.NEXT_PUBLIC_MYFLYRIGHT_WIDGET_URL || '';
 
-  const notification = {
-    to: memberEmail,
-    subject: `⚡ Verified €${entitlement.totalEur} ($${entitlement.totalUsd}) Statutory Claim: Flight ${event.flightNumber}`,
-    message: `Dear ${primaryPax?.name || 'Member'},
+  const subject = `⚡ Verified €${entitlement.totalEur} Statutory Claim Detected: Flight ${event.flightNumber}`;
+  const message = `Dear ${primaryPax?.name || 'ATLAS Member'},
 
-Our ATLAS Flight Sentinel has detected that your flight ${event.flightNumber} (${event.depIata} ➔ ${event.arrIata}) experienced a delay of ${event.delayHours.toFixed(1)} hours.
+Our ATLAS Flight Guardian detected that your flight ${event.flightNumber} (${event.depIata} → ${event.arrIata}, PNR: ${event.pnr}) experienced ${event.isCancelled ? 'a cancellation' : `a delay of ${event.delayHours.toFixed(1)} hours`}.
 
-Under European Regulation EC 261/2004, this flight qualifies as a verified statutory cash claim:
+Under European Regulation EC 261/2004 & UK 261, this flight qualifies for statutory cash compensation:
 • Route Distance: ${entitlement.distanceKm} km (${entitlement.distanceTier})
-• Total Entitlement: €${entitlement.totalEur} ($${entitlement.totalUsd}) for ${event.passengers.length} passenger(s)
-• Weather Cross-Check: Verified standard operating conditions via ${weather.source}.
+• Estimated Entitlement: €${entitlement.totalEur} for ${event.passengers.length} passenger(s)
+• Weather Cross-Check: ${weather.severeWeatherDetected ? 'Severe weather flagged — manual review recommended' : 'Standard operating conditions verified'} (${weather.source})
 
-Action Taken:
-Your flight disruption dossier has been automatically prepared and registered with our European passenger rights legal clearinghouse for airline compensation enforcement.
+Next Step (100% Member Control):
+Review your verified flight dossier and decide whether to file directly or escalate via our licensed European passenger rights partner (No Win, No Fee):
+• Member Claims Portal: ${claimsPortalUrl}${partnerWidgetUrl ? `\n• Direct Legal Partner Escalation: ${partnerWidgetUrl}` : ''}
 
-You can monitor your claim status and payout directly inside your ATLAS member dashboard.`,
-  };
+Best regards,
+ATLAS Flight Guardian Team
+HARD ROCK CAPITAL LTD (UK Company No. 16833237)`;
 
-  console.info('[ATLAS SENTINEL ALERT] Proactive notification dispatched to member:', notification.subject);
-  return true;
+  return sendResendEmail(memberEmail, subject, message);
 }
 
 /**
@@ -312,13 +400,13 @@ export async function processDisruptionClaim(
   const entitlement = calculateStatutoryEntitlement(routeKm, event.passengers.length);
   const weather = await verifyWeatherConditions(event.depIata);
 
-  // 1. Proactively alert member
+  // 1. Proactively alert member via Resend
   const alertSent = await sendMemberClaimAlert(event, entitlement, weather);
 
-  // 2. Dispatch to Legal Partner API
+  // 2. Dispatch to Legal Partner API (or queue for MYFLYRIGHT widget handoff)
   const dispatchResult = await dispatchClaimToLegalPartner(event, entitlement, weather);
 
-  return {
+  const record: DispatchedClaimRecord = {
     claimId: `CLM-${Date.now()}`,
     pnr: event.pnr,
     flightNumber: event.flightNumber,
@@ -330,6 +418,28 @@ export async function processDisruptionClaim(
     memberAlertSent: alertSent,
     timestamp: new Date().toISOString(),
   };
+
+  // 3. Persist claim dossier to Firestore `flight_claims`
+  if (adminDb) {
+    try {
+      await adminDb.collection('flight_claims').doc(record.claimId).set({
+        ...record,
+        orderId: event.orderId,
+        carrierCode: event.carrierCode,
+        depIata: event.depIata,
+        arrIata: event.arrIata,
+        isCancelled: event.isCancelled,
+        scheduledArrival: event.scheduledArrival,
+        actualArrival: event.actualArrival,
+        passengers: event.passengers,
+        memberEmail: event.passengers[0]?.email || null,
+      });
+    } catch (err) {
+      console.warn('[processDisruptionClaim] Firestore save failed:', err);
+    }
+  }
+
+  return record;
 }
 
 export type ClaimMilestoneStatus =
@@ -360,8 +470,19 @@ export async function sendMemberClaimStatusUpdate(params: {
   };
 
   const subject = subjects[params.status] || `Update on Flight Claim ${params.claimRef}`;
-  console.info(`[FLIGHT GUARDIAN NOTIFICATION] Dispatched to ${params.memberEmail}: ${subject}`);
-  return true;
+  const body = `Dear ${params.memberName},
+
+Status update for your flight compensation claim (${params.flightNumber}, Ref: ${params.claimRef}):
+• Current Stage: ${params.status}
+• Estimated Entitlement: €${params.amountEur}
+${params.customNotes ? `• Notes: ${params.customNotes}\n` : ''}
+View your claim status in your ATLAS Member Portal: https://atlasclub.web.app/flight-claims
+
+Best regards,
+ATLAS Flight Guardian Team
+HARD ROCK CAPITAL LTD`;
+
+  return sendResendEmail(params.memberEmail, subject, body);
 }
 
 export interface LegalEscalationEmailParams {

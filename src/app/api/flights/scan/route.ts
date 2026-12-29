@@ -129,9 +129,9 @@ export async function GET(req: NextRequest) {
     let arrCode = AIRPORTS[arrParam] ? arrParam : carrier.defaultArr;
 
     // 0. Query Live FlightAware AeroAPI (with optional historical/start-end range)
-    const apiKey = process.env.FLIGHTAWARE_AEROAPI_KEY || 'CJl5ybGQaiu7cto3isgyrLOGLUOhBRwe';
+    const apiKey = process.env.FLIGHTAWARE_AEROAPI_KEY || '';
     let liveAeroData: any = null;
-    try {
+    if (apiKey) try {
       let aeroUrl = `https://aeroapi.flightaware.com/aeroapi/flights/${flightQuery}`;
       if (dateParam) {
         const d = new Date(dateParam);
