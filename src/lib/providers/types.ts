@@ -1,4 +1,4 @@
-export type ProviderName = 'amadeus' | 'webbeds' | 'ratehawk' | 'priceline' | 'expedia' | 'direct';
+export type ProviderName = 'amadeus' | 'webbeds' | 'ratehawk' | 'liteapi' | 'hyperguest' | 'hotelbeds' | 'priceline' | 'expedia' | 'direct';
 
 export interface ProviderHotelRate {
   provider: ProviderName;

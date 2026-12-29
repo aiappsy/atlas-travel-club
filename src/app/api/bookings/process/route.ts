@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     if (!isMember && !memberId) {
       return NextResponse.json(
         {
-          error: 'Closed-Loop Rate Parity Violation: Direct wholesale booking through RateHawk/Bedbanks is strictly restricted to authenticated club members.',
+          error: 'Closed-Loop Rate Parity Violation: Direct wholesale booking through institutional bedbanks/Bedbanks is strictly restricted to authenticated club members.',
           code: 'CLOSED_LOOP_MEMBERSHIP_REQUIRED',
           redirect: '/membership',
         },

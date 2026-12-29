@@ -28,6 +28,7 @@ export interface PlatformFeatureFlags {
   freeTrialDays?: number;
   enableFreeTrial?: boolean;
   // OTA Affiliate link configuration (set in Admin → Suppliers)
+  retailAffiliateId?: string;
   expediaAffiliateId?: string;
   hotelsComAffiliateId?: string;
   bookingAffiliateId?: string;
@@ -45,7 +46,7 @@ export interface SavingsProofAudit {
   nights: number;
   image: string;
   roomType: string;
-  publicProvider: 'Expedia' | 'Booking.com' | 'Hotels.com' | 'Airbnb' | 'Kayak';
+  publicProvider: 'Commercial Portal' | 'Major Retail Portal' | 'Retail Middleman' | 'Airbnb' | 'Public Aggregator';
   publicRetailPricePerNight: number;
   publicTotalRetailPrice: number;
   retailMarketingMarkup: number;
@@ -285,7 +286,7 @@ export interface FlightClaimRecord {
   payoutCurrency: string;
   passengerCount: number;
   status: 'eligible_filed' | 'airline_review' | 'court_enforcement' | 'payout_dispatched';
-  airHelpReference: string;
+  statutoryClaimReference: string;
   payoutMethod: 'visa_card' | 'paypal';
   createdAt: string;
 }
@@ -361,7 +362,12 @@ export interface UserProfile {
   memberId: string;
   role: 'member' | 'vip' | 'partner' | 'admin';
   tier: MembershipTier;
-  membershipStatus: 'active' | 'expired' | 'trial';
+  membershipStatus: 'active' | 'preview' | 'expired' | 'trial';
+  previewType?: 'private' | 'institutional';
+  previewSearchesRemaining?: number;
+  previewSearchLimit?: number;
+  cugAcceptedAt?: string;
+  organizationName?: string;
   validUntil: string;
   lifetimeSavings: number;
   totalBookings: number;

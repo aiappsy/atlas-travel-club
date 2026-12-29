@@ -335,8 +335,8 @@ export default function ResortsPage() {
 
           <p className="mt-5 text-base sm:text-lg text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
             {isNo
-              ? 'Atlas har forhandlet frem offisielle B2B-engrosavtaler med RCI / Resort Vacation Certificates (over 4 000 resorter globalt). Velg mellom spontane Last-Minute uker (innen 30 dager) eller helårsplanlegging (opptil 365 dager i forveien).'
-              : 'Atlas unlocks negotiated B2B wholesale allotments via RCI / Resort Vacation Certificates across 4,000+ luxury resorts worldwide. Choose between spontaneous Last-Minute weeks (within 30 days) or full 365-day advance booking.'}
+              ? 'Atlas har forhandlet frem offisielle B2B-engrosavtaler med institutional Resort Vacation Certificates (over 4 000 resorter globalt). Velg mellom spontane Last-Minute uker (innen 30 dager) eller helårsplanlegging (opptil 365 dager i forveien).'
+              : 'Atlas unlocks negotiated B2B wholesale allotments via institutional Resort Vacation Certificates across 4,000+ luxury resorts worldwide. Choose between spontaneous Last-Minute weeks (within 30 days) or full 365-day advance booking.'}
           </p>
 
           {/* 3 CORE PILLARS */}
@@ -828,7 +828,7 @@ export default function ResortsPage() {
               <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 flex items-center justify-between text-xs">
                 <div>
                   <div className="text-[10px] uppercase font-bold text-slate-500">
-                    {isNo ? 'Offisiell Booking.com / Retail' : 'Public Booking.com / Retail'}
+                    {isNo ? 'Offisiell Nettpris / Retail' : 'Public Commercial Retail'}
                   </div>
                   <div className="line-through font-bold text-slate-500 text-sm">
                     {isNo ? `${selectedResort.normalWeeklyRetailNo.toLocaleString()} kr` : `$${selectedResort.normalWeeklyRetailEn.toLocaleString()}`}

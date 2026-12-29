@@ -57,8 +57,8 @@ export function runLiveMarketScan(): LiveMarketScanReport {
       wholesaleNetPrice: 268,
       savingsPerNight: 121,
       savingsPercent: 31,
-      otaProvider: 'Expedia',
-      bedbankSource: 'RateHawk B2B Feed #4',
+      otaProvider: 'Commercial Portal',
+      bedbankSource: 'institutional bedbanks B2B Feed #4',
       lastAuditedSecondsAgo: Math.floor(Math.random() * 20) + 4,
     },
     {
@@ -70,8 +70,8 @@ export function runLiveMarketScan(): LiveMarketScanReport {
       wholesaleNetPrice: 1180,
       savingsPerNight: 670,
       savingsPercent: 36,
-      otaProvider: 'Booking.com',
-      bedbankSource: 'WebBeds Premium Luxury',
+      otaProvider: 'Major Retail Portal',
+      bedbankSource: 'institutional bedbanks Premium Luxury',
       lastAuditedSecondsAgo: Math.floor(Math.random() * 35) + 6,
     },
     {
@@ -83,8 +83,8 @@ export function runLiveMarketScan(): LiveMarketScanReport {
       wholesaleNetPrice: 267,
       savingsPerNight: 103,
       savingsPercent: 28,
-      otaProvider: 'Hotels.com',
-      bedbankSource: 'Amadeus B2B Nordic Clearing',
+      otaProvider: 'Retail Middleman',
+      bedbankSource: 'Institutional B2B Nordic Clearing',
       lastAuditedSecondsAgo: Math.floor(Math.random() * 15) + 2,
     },
     {
@@ -96,8 +96,8 @@ export function runLiveMarketScan(): LiveMarketScanReport {
       wholesaleNetPrice: 1420,
       savingsPerNight: 680,
       savingsPercent: 32,
-      otaProvider: 'Agoda',
-      bedbankSource: 'RateHawk Middle East Direct',
+      otaProvider: 'Public Retail Portal',
+      bedbankSource: 'institutional bedbanks Middle East Direct',
       lastAuditedSecondsAgo: Math.floor(Math.random() * 25) + 8,
     },
   ];
@@ -133,7 +133,7 @@ export function buildMarketGroundingContext(report: LiveMarketScanReport): strin
 - Current Average Arbitrage Spread: ${report.averageWholesaleMarginEliminated}% eliminated retail markup
 - Top Live Opportunities:
 ${report.topOpportunities.map((o) => `  * ${o.hotelName} (${o.city}): Public ${o.otaProvider} $${o.publicOtaPrice}/nt vs ATLAS Wholesale $${o.wholesaleNetPrice}/nt (-$${o.savingsPerNight}/nt, ${o.savingsPercent}% OFF)`).join('\n')}
-- Price Drop Sentinel (Pruvo): ${report.activePriceDropsDetected} active rate drops being audited for auto-refund to Visa.
+- Price Drop Sentinel (Price-Drop Sentinel): ${report.activePriceDropsDetected} active rate drops being audited for auto-refund to Visa.
 - Flight Disruption Sentinel (EU 261): ${report.activeDisruptionClaimsPending} automated €600 compensation claims filed.
 - Empty Leg Private Jets: ${report.macroIndicators.emptyLegJetAvailabilityCount} aircraft ready for booking up to 80% off.
 - Schengen 90/180 Sentinel: Active with non-Schengen exit routing (London, Cyprus, Albania, Montenegro).`;

@@ -37,7 +37,7 @@ export const MOCK_PROOF_AUDITS: SavingsProofAudit[] = [
     nights: 3,
     image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80',
     roomType: 'Deluxe Fountain View King Suite',
-    publicProvider: 'Expedia',
+    publicProvider: 'Commercial Portal',
     publicRetailPricePerNight: 389,
     publicTotalRetailPrice: 1167,
     retailMarketingMarkup: 573,
@@ -64,7 +64,7 @@ export const MOCK_PROOF_AUDITS: SavingsProofAudit[] = [
     nights: 4,
     image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80',
     roomType: 'Edwardian Fifth Avenue Park Suite',
-    publicProvider: 'Booking.com',
+    publicProvider: 'Major Retail Portal',
     publicRetailPricePerNight: 740,
     publicTotalRetailPrice: 2960,
     retailMarketingMarkup: 1480,
@@ -91,7 +91,7 @@ export const MOCK_PROOF_AUDITS: SavingsProofAudit[] = [
     nights: 3,
     image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=80',
     roomType: 'Prestige Deluxe Junior Suite',
-    publicProvider: 'Hotels.com',
+    publicProvider: 'Retail Middleman',
     publicRetailPricePerNight: 1650,
     publicTotalRetailPrice: 4950,
     retailMarketingMarkup: 2250,
@@ -1968,7 +1968,7 @@ export const MOCK_FLIGHT_CLAIMS: FlightClaimRecord[] = [
     payoutCurrency: 'USD',
     passengerCount: 1,
     status: 'court_enforcement',
-    airHelpReference: 'AH-EU261-8841920',
+    statutoryClaimReference: 'ATLAS-EC261-8841920',
     payoutMethod: 'visa_card',
     createdAt: '2026-08-16',
   }
@@ -2144,7 +2144,7 @@ export const PROVIDER_INSTRUCTION_GUIDES: ProviderInstructionGuide[] = [
   },
   {
     id: 'pruvo-autorebook',
-    providerName: 'Pruvo For Business / Hotelmize (Auto-Rebook API)',
+    providerName: 'Price-Drop Sentinel For Business / Hotelmize (Auto-Rebook API)',
     category: 'Post-Booking Price Drop Tracking & Autonomous Re-Hedging',
     estimatedApprovalTime: '1 Business Day',
     typicalCommissionOrSavings: 'Members save an extra $70 – $240 per reservation after booking • Platform keeps split',
@@ -2179,22 +2179,22 @@ export const PROVIDER_INSTRUCTION_GUIDES: ProviderInstructionGuide[] = [
     ]
   },
   {
-    id: 'airhelp-claims',
-    providerName: 'AirHelp API (Flight Delay Legal Claims)',
+    id: 'sentinel-claims',
+    providerName: 'ATLAS Sentinel API (Flight Delay Legal Claims)',
     category: 'Flight Delay Legal Compensation (EU261 / US DOT)',
     estimatedApprovalTime: '1 Business Day',
     typicalCommissionOrSavings: 'Passengers win up to $650 cash • Platform earns $25–$45 affiliate bounty per claim',
-    portalUrl: 'https://www.airhelp.com/en/affiliates/',
+    portalUrl: '/flight-claims',
     requirements: [
       'Affiliate or B2B Partner registration',
       'Passenger Flight details (Flight #, Date, Delay length, Boarding pass)'
     ],
     stepByStepGuide: [
-      '1. Register at airhelp.com/en/affiliates or apply for AirHelp Connect B2B API access.',
+      '1. Register at sentinel.com/en/affiliates or apply for ATLAS Sentinel Connect B2B API access.',
       '2. Copy your Affiliate Campaign ID or REST API Token.',
       '3. Paste it in Admin > Flight Delay Claims and click Save.',
       '4. When a member experiences a flight delay of 3+ hours, they enter their flight number in your Member Claim Center.',
-      '5. AirHelp legal attorneys automatically sue or negotiate with the airline on a no-win no-fee basis.',
+      '5. ATLAS Sentinel legal attorneys automatically sue or negotiate with the airline on a no-win no-fee basis.',
       '6. When the airline pays out, cash is deposited into the member\'s Visa card or PayPal, and your platform receives the referral commission.'
     ]
   },
@@ -2286,10 +2286,10 @@ export const MEMBERSHIP_TIERS: TierPlan[] = [
     perksIncluded: [
       'Tilgang til 1 000 000+ hemmelige B2B-engroshoteller (0 kr i bookinggebyr)',
       '100% ren abonnementsmodell: Betal nøyaktig engrospris uten påslag',
-      'Leiebil via Duffel med 0 kr påslag (Atlas tjener provisjon direkte fra leverandør)',
+      'Leiebil via Direct Airline NDC med 0 kr påslag (Atlas tjener provisjon direkte fra leverandør)',
       'Direkte flyclearing (IATA NDC) uten billettpåslag eller gebyrer',
       'EU261-overvåking: Automatisk bistand til opptil 600 € erstatning ved forsinkelser',
-      'DragonPass VIP Airport Suite: 1 400+ lounger, Fast Track, Dining & eSIM til B2B nettopris',
+      'Atlas VIP Airport Suite: 1 400+ lounger, Fast Track, Dining & eSIM til B2B nettopris',
       'Garantert ingen skjulte gebyrer, provisjonspåslag eller transaksjonsgebyr',
       'Digitalt VIP-medlemsbevis med IATA-paritetsfritak'
     ]

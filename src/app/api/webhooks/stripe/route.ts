@@ -50,24 +50,36 @@ export async function POST(req: NextRequest) {
               membershipStatus: 'active',
               tier: tierId,
               role: 'vip',
-              validUntil: 'Dec 31, 2026',
+              validUntil: 'Dec 31, 2027',
               stripePaymentId: session.payment_intent || session.id,
               upgradedAt: new Date().toISOString(),
+              // Founding Member perk: €50 Travel Credit credited to Vault ONLY upon verified payment
+              travelCreditBalance: 50,
+              travelCreditCurrency: 'EUR',
+              travelCreditStatus: 'cleared',
+              travelCreditUnlockedAt: new Date().toISOString(),
+              membershipPaidAt: new Date().toISOString(),
             });
           } else {
             await setDoc(userRef, {
               uid: userId,
               email: customerEmail || '',
               displayName: customerName,
-              memberId: `HC-${Math.floor(1000 + Math.random() * 9000)}-VIP`,
+              memberId: `ATLAS-${Math.floor(1000 + Math.random() * 9000)}-VIP`,
               role: 'vip',
               tier: tierId,
               membershipStatus: 'active',
-              validUntil: 'Dec 31, 2026',
+              validUntil: 'Dec 31, 2027',
               lifetimeSavings: 0,
               totalBookings: 0,
               createdAt: new Date().toISOString().split('T')[0],
               stripePaymentId: session.payment_intent || session.id,
+              // Founding Member perk: €50 Travel Credit credited to Vault ONLY upon verified payment
+              travelCreditBalance: 50,
+              travelCreditCurrency: 'EUR',
+              travelCreditStatus: 'cleared',
+              travelCreditUnlockedAt: new Date().toISOString(),
+              membershipPaidAt: new Date().toISOString(),
             });
           }
         } catch (dbErr) {

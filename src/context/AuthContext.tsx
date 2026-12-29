@@ -13,16 +13,29 @@ import {
 } from 'firebase/auth';
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 
+export const PRIVATE_PREVIEW_SEARCH_LIMIT = 20;
+export const INSTITUTIONAL_PREVIEW_SEARCH_LIMIT = 100;
+
 interface AuthContextType {
   user: UserProfile | null;
   firebaseUser: FirebaseUser | null;
   loading: boolean;
   isMember: boolean;
+  isPreview: boolean;
+  canViewWholesaleRates: boolean;
+  previewSearchesRemaining: number;
   isDemoMode: boolean;
   toggleDemoMode: () => void;
   signInWithGoogle: () => Promise<void>;
   signInWithEmail: (e: string, p: string) => Promise<void>;
-  signUpWithEmail: (e: string, p: string, name: string) => Promise<void>;
+  signUpWithEmail: (
+    e: string,
+    p: string,
+    name: string,
+    options?: { previewType?: 'private' | 'institutional'; organizationName?: string }
+  ) => Promise<void>;
+  acceptCugTerms: () => Promise<void>;
+  consumePreviewSearch: () => Promise<boolean>;
   logout: () => Promise<void>;
   upgradeTier: (tier: MembershipTier) => Promise<void>;
   addBooking: (booking: Omit<BookingRecord, 'id' | 'createdAt'>) => Promise<void>;
@@ -66,7 +79,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isDemoMode, setIsDemoMode] = useState<boolean>(false);
-  const [user, setUser] = useState<UserProfile | null>(DEFAULT_USER);
+  const [user, setUser] = useState<UserProfile | null>(null);
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [bookings, setBookings] = useState<BookingRecord[]>(() => {
@@ -102,17 +115,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           if (userDoc.exists()) {
             setUser(userDoc.data() as UserProfile);
           } else {
-            // New user registration
+            // New user registration defaults to No-Expiry Free Preview Account (CUG-compliant)
             const newUser: UserProfile = {
               uid: fbUser.uid,
               email: fbUser.email || '',
-              displayName: fbUser.displayName || 'Member',
+              displayName: fbUser.displayName || 'Preview Member',
               photoURL: fbUser.photoURL || undefined,
-              memberId: `HC-${Math.floor(1000 + Math.random() * 9000)}-MEM`,
+              memberId: `ATLAS-${Math.floor(1000 + Math.random() * 9000)}-PRV`,
               role: 'member',
-              tier: 'silver',
-              membershipStatus: 'active',
-              validUntil: 'Dec 31, 2026',
+              tier: 'free',
+              membershipStatus: 'preview',
+              previewType: 'private',
+              previewSearchesRemaining: PRIVATE_PREVIEW_SEARCH_LIMIT,
+              previewSearchLimit: PRIVATE_PREVIEW_SEARCH_LIMIT,
+              validUntil: 'No Expiry (Preview)',
               lifetimeSavings: 0,
               totalBookings: 0,
               createdAt: new Date().toISOString().split('T')[0],
@@ -161,39 +177,90 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const signUpWithEmail = async (email: string, pass: string, name: string) => {
+  const signUpWithEmail = async (
+    email: string,
+    pass: string,
+    name: string,
+    options?: { previewType?: 'private' | 'institutional'; organizationName?: string }
+  ) => {
+    const previewType = options?.previewType || 'private';
+    const searchLimit =
+      previewType === 'institutional'
+        ? INSTITUTIONAL_PREVIEW_SEARCH_LIMIT
+        : PRIVATE_PREVIEW_SEARCH_LIMIT;
+    const nowIso = new Date().toISOString();
+
+    const buildPreviewProfile = (uid: string): UserProfile => ({
+      uid,
+      email,
+      displayName: name,
+      memberId: `ATLAS-${Math.floor(1000 + Math.random() * 9000)}-${previewType === 'institutional' ? 'B2B' : 'PRV'}`,
+      role: previewType === 'institutional' ? 'partner' : 'member',
+      tier: 'free',
+      membershipStatus: 'preview',
+      previewType,
+      previewSearchesRemaining: searchLimit,
+      previewSearchLimit: searchLimit,
+      cugAcceptedAt: nowIso,
+      organizationName: options?.organizationName?.trim() || undefined,
+      validUntil: 'No Expiry (Preview)',
+      lifetimeSavings: 0,
+      totalBookings: 0,
+      createdAt: nowIso.split('T')[0],
+    });
+
     try {
       setLoading(true);
       const res = await createUserWithEmailAndPassword(auth, email, pass);
-      const newUser: UserProfile = {
-        uid: res.user.uid,
-        email,
-        displayName: name,
-        memberId: `HC-${Math.floor(1000 + Math.random() * 9000)}-MEM`,
-        role: 'member',
-        tier: 'gold',
-        membershipStatus: 'active',
-        validUntil: 'Dec 31, 2026',
-        lifetimeSavings: 0,
-        totalBookings: 0,
-        createdAt: new Date().toISOString().split('T')[0],
-      };
+      const newUser = buildPreviewProfile(res.user.uid);
       try {
         await setDoc(doc(db, 'users', res.user.uid), newUser);
       } catch (e) {
-        // ignore
+        // ignore firestore offline write error
       }
       setUser(newUser);
     } catch (err) {
-      console.warn('Sign up fallback to local state:', err);
-      setUser({
-        ...DEFAULT_USER,
-        email,
-        displayName: name,
-      });
+      console.warn('Sign up fallback to local preview state:', err);
+      setUser(buildPreviewProfile(`local-preview-${Date.now()}`));
     } finally {
       setLoading(false);
     }
+  };
+
+  const acceptCugTerms = async () => {
+    if (!user) return;
+    const nowIso = new Date().toISOString();
+    const updated: UserProfile = { ...user, cugAcceptedAt: nowIso };
+    setUser(updated);
+    if (firebaseUser) {
+      try {
+        await updateDoc(doc(db, 'users', firebaseUser.uid), { cugAcceptedAt: nowIso });
+      } catch (e) {
+        // ignore
+      }
+    }
+  };
+
+  const consumePreviewSearch = async (): Promise<boolean> => {
+    if (!user) return false;
+    if (user.membershipStatus === 'active') return true;
+    if (user.membershipStatus !== 'preview') return false;
+
+    const current = user.previewSearchesRemaining ?? PRIVATE_PREVIEW_SEARCH_LIMIT;
+    if (current <= 0) return false;
+
+    const nextRemaining = current - 1;
+    setUser({ ...user, previewSearchesRemaining: nextRemaining });
+    if (firebaseUser) {
+      try {
+        await updateDoc(doc(db, 'users', firebaseUser.uid), {
+          previewSearchesRemaining: nextRemaining,
+        });
+      } catch (e) {
+        // ignore
+      }
+    }
+    return true;
   };
 
   const logout = async () => {
@@ -256,6 +323,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const isMember = user !== null && user.membershipStatus === 'active';
+  const isPreview = user !== null && user.membershipStatus === 'preview';
+  const canViewWholesaleRates = isMember || isPreview;
+  const previewSearchesRemaining =
+    user?.membershipStatus === 'preview'
+      ? (user.previewSearchesRemaining ?? PRIVATE_PREVIEW_SEARCH_LIMIT)
+      : 0;
 
   return (
     <AuthContext.Provider
@@ -264,11 +337,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         firebaseUser,
         loading,
         isMember,
+        isPreview,
+        canViewWholesaleRates,
+        previewSearchesRemaining,
         isDemoMode,
         toggleDemoMode,
         signInWithGoogle,
         signInWithEmail,
         signUpWithEmail,
+        acceptCugTerms,
+        consumePreviewSearch,
         logout,
         upgradeTier,
         addBooking,

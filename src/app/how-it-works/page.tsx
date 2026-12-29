@@ -55,7 +55,7 @@ export default function HowItWorksPage() {
           <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             {locale === 'no'
               ? 'Hvorfor åpne reisesider legger på store provisjoner, hvordan Atlas henter B2B-engrospriser direkte fra grossister, og hvordan medlemskapet gir deg garanterte nettopriser.'
-              : 'Why public websites like Expedia charge retail markups, how ATLAS accesses confidential B2B Bedbank wholesale rates, and how your ATLAS Visa® Card deposits real cash back in your pocket.'}
+              : 'Why major commercial booking portals charge retail markups, how ATLAS accesses confidential B2B Bedbank wholesale rates, and how your ATLAS Visa® Card deposits real cash back in your pocket.'}
           </p>
 
           <div className="pt-4 flex flex-wrap justify-center gap-3 text-xs text-slate-400">
@@ -76,7 +76,7 @@ export default function HowItWorksPage() {
               {locale === 'no' ? 'Bak kulissene' : 'The Industry Secret'}
             </div>
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900">
-              {locale === 'no' ? 'Hvorfor koster det mer på vanlige reisesider?' : 'Why Is Expedia Always More Expensive?'}
+              {locale === 'no' ? 'Hvorfor koster det mer på vanlige reisesider?' : 'Why Are Commercial Portals More Expensive?'}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">
               {locale === 'no'
@@ -89,7 +89,7 @@ export default function HowItWorksPage() {
             {/* Box 1: Public OTAs */}
             <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4 relative">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">
-                {locale === 'no' ? 'Åpne nettsteder (Expedia, Booking.com)' : 'Public Websites (Expedia, Booking.com)'}
+                {locale === 'no' ? 'Åpne nettsteder (major commercial booking portals)' : 'Public Websites (major commercial booking portals)'}
               </div>
               <h3 className="text-xl font-black text-slate-900">
                 {locale === 'no' ? 'Bundet av prisparitet' : 'Bound by "Rate Parity" Contracts'}
@@ -117,7 +117,7 @@ export default function HowItWorksPage() {
               <p className="text-xs text-slate-300 leading-relaxed">
                 {locale === 'no'
                   ? 'Når hoteller vil fylle ledige rom, frigir de rom til globale grossister med betydelige rabatter. Vilkåret er at prisene kun kan tilbys medlemmer bak en innlogging.'
-                  : 'When hotels have unsold rooms, they quietly release them to B2B Wholesale Bedbanks (RateHawk, WebBeds) at 20% to 45% off under one legal rule: The price must only be shown behind a private password-protected membership wall.'}
+                  : 'When hotels have unsold rooms, they quietly release them to B2B Wholesale Bedbanks  at 20% to 45% off under one legal rule: The price must only be shown behind a private password-protected membership wall.'}
               </p>
               <div className="p-4 bg-white/10 rounded-2xl border border-white/10 text-xs text-emerald-300 font-semibold space-y-1">
                 <div>{locale === 'no' ? '✓ 100 % rene engrospriser rett til deg.' : '✓ 100% Net Wholesale Pricing passed straight to you.'}</div>
@@ -146,7 +146,7 @@ export default function HowItWorksPage() {
               <thead>
                 <tr className="border-b border-slate-200 text-slate-400 font-bold uppercase text-[10px]">
                   <th className="py-3 px-4">{locale === 'no' ? 'Hotell og opphold' : 'Luxury Property & Dates'}</th>
-                  <th className="py-3 px-4">{locale === 'no' ? 'Offentlig nettpris' : 'Expedia / Public Retail'}</th>
+                  <th className="py-3 px-4">{locale === 'no' ? 'Offentlig nettpris' : 'Commercial Portals / Public Retail'}</th>
                   <th className="py-3 px-4">{locale === 'no' ? 'Atlas-medlemspris' : 'ATLAS Wholesale'}</th>
                   <th className="py-3 px-4 text-emerald-600">{locale === 'no' ? 'Din besparelse' : 'Your Upfront Savings'}</th>
                 </tr>
@@ -206,15 +206,15 @@ export default function HowItWorksPage() {
                 </tr>
                 <tr className="hover:bg-slate-50 bg-emerald-50/40">
                   <td className="py-4 px-4 font-bold text-slate-900">
-                    Atlas Hotel Breaks (Dolomittene / Syd-Tirol) <br />
+                    5-Star Luxury Resort (Mediterranean / Alps) <br />
                     <span className="text-[10px] text-slate-500 font-normal">
-                      {locale === 'no' ? '3 netter • 0 kr i rompris for 2 pers (betal kun lokal halvpensjon)' : '3 Nights • $0 Room Rate for 2 Guests (Pay Local Half-Board Only)'}
+                      {locale === 'no' ? '3 netter • Dobbeltrom inkl. frokost via lukket B2B-grossistpris' : '3 Nights • Double Room incl. Breakfast via CUG Wholesale Feed'}
                     </span>
                   </td>
                   <td className="py-4 px-4 line-through text-slate-400">9 800 kr</td>
-                  <td className="py-4 px-4 font-black text-rose-700 text-sm">3 100 kr</td>
+                  <td className="py-4 px-4 font-black text-rose-700 text-sm">6 450 kr</td>
                   <td className="py-4 px-4 font-black text-emerald-600">
-                    {locale === 'no' ? 'Du sparer 6 700 kr (68 %)' : 'SAVE 6,700 NOK (68% Off)'}
+                    {locale === 'no' ? 'Du sparer 3 350 kr (34 %)' : 'SAVE 3,350 NOK (34% Off)'}
                   </td>
                 </tr>
               </tbody>
@@ -236,8 +236,8 @@ export default function HowItWorksPage() {
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
               {locale === 'no'
-                ? 'Reisebransjen har en iboende svakhet: et tomt hotellrom eller en tom ferieleilighet er tapt omsetning som aldri kan hentes inn igjen. Åpen dumping på Booking.com eller Hotels.com er forbudt av prisparitetsavtaler. Gjennom Atlas løses dette diskret:'
-                : 'Hospitality inventory is perishable: an empty condo or hotel bed produces zero revenue. Dumping rates publicly on Expedia violates chain covenants. Atlas solves this via two sovereign closed-loop mechanisms:'}
+                ? 'Reisebransjen har en iboende svakhet: et tomt hotellrom eller en tom ferieleilighet er tapt omsetning som aldri kan hentes inn igjen. Åpen prisdumping på kommersielle bestillingsportaler er forbudt av prisparitetsavtaler. Gjennom Atlas løses dette diskret:'
+                : 'Hospitality inventory is perishable: an empty condo or hotel bed produces zero revenue. Dumping rates publicly on commercial retail portals violates chain covenants. Atlas solves this via two sovereign closed-loop mechanisms:'}
             </p>
           </div>
 
@@ -257,12 +257,12 @@ export default function HowItWorksPage() {
             <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
               <div className="text-emerald-400 font-bold text-sm flex items-center gap-2">
                 <span>🏨</span>
-                <span>{locale === 'no' ? 'Europeiske Hotellopphold (0 kr Rom)' : 'European Hotel Breaks (€0 Room)'}</span>
+                <span>{locale === 'no' ? 'Lukkede Grossistpriser (CUG)' : 'Closed User Group (CUG) Bedbanks'}</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
                 {locale === 'no'
-                  ? 'Kvalitetshoteller og boutique-resorter tilbyr overnatting til 0 kr rompris for 2 personer fordi de vet at gjestene spiser i restauranten. Du betaler kun hotellets faste, rimelige halvpensjonspris ved utsjekk, og hotellet fyller kapasitet uten å bryte offentlige rompriser.'
-                  : 'Curated partner hotels offer complimentary rooms ($0 room rate) for 2 guests because they generate restaurant and beverage revenue. You pay only the published fixed half-board rate at checkout, filling empty capacity without triggering public rate parity alarms.'}
+                  ? 'Fordi Atlas er en lukket medlemsklubb bak innlogging, gjelder ikke offentlige prisparitetsklausuler. Medlemmer får direkte tilgang til institusjonelle B2B-engrospriser på over 1,2 millioner hoteller med 0 % påslag.'
+                  : 'Because Atlas operates behind a private member login wall, public rate parity covenants do not apply. Members access raw institutional B2B bedbank net rates across over 1.2 million hotels with 0% retail markup.'}
               </p>
             </div>
           </div>
@@ -321,7 +321,7 @@ export default function HowItWorksPage() {
               <p className="text-xs text-slate-600 leading-relaxed">
                 {locale === 'no'
                   ? 'Automatisk oppfølging av flyforsinkelser (EU261 opptil 600 €) og rask kreditering av kickbacks rett til din konto.'
-                  : 'Pruvo auto-refunds price drops to your Visa card, AirHelp wins $650 delay payouts, and the club pays you an annual profit dividend on Dec 31.'}
+                  : 'Automated Price-Drop Sentinel refunds rate drops to your Visa card, Flight Guardian recovers up to €600 delay payouts, and the club pays you an annual profit dividend on Dec 31.'}
               </p>
             </div>
           </div>

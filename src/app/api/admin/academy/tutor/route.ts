@@ -43,12 +43,12 @@ Here is your exact step-by-step implementation guide:
 
 Here is your deployment protocol:
 
-1. **RateHawk (WorldOTA) Onboarding**:
+1. **institutional bedbanks (WorldOTA) Onboarding**:
    - Portal: [ratehawk.com](https://ratehawk.com)
    - Subscribe to **WorldOTA API v3** B2B hotel search and booking feeds.
    - Note down: \`RATEHAWK_API_KEY\` and \`RATEHAWK_KEY_ID\` (HTTP Basic Auth).
 
-2. **WebBeds (Sunhotels / Totalstay)**:
+2. **institutional bedbanks (Sunhotels / Totalstay)**:
    - Portal: [webbeds.com](https://webbeds.com)
    - Secure XML/JSON gateway endpoints and request server IP whitelisting.
 
@@ -95,7 +95,7 @@ Here is the setup walkthrough:
 
 I am your dedicated technical integrations mentor for ATLAS. I can assist you with:
 - **Stripe Issuing & Banking**: Corporate KYC, API keys, Webhooks, Spend Controls.
-- **B2B Bedbanks**: RateHawk (WorldOTA), WebBeds, Travelpayouts, Rate Parity rules.
+- **B2B Bedbanks**: institutional bedbanks (WorldOTA), institutional bedbanks, Travelpayouts, Rate Parity rules.
 - **Digital Nomad Partners**: Sherpa Visa API, iVisa, Wise Business payouts, GigSky eSIM.
 - **Luxury Verticals**: LunaJets private aviation webhooks, Boatsetter yacht charter API, AirHelp claims.
 - **Mobile Wallets & Messaging**: Apple Wallet PassKit (.pkpass), Google Wallet, Telegram & WhatsApp VIP bridges.
@@ -231,7 +231,7 @@ Member Dividend = (Member Annual Spend / Total Club Member Spend) * 20% Net Annu
 
 2. **Hotel Check-In Front Desk Disputes**:
    - If hotel front desk cannot find a guest name:
-   - Instruct the receptionist to look under the **B2B Bedbank Master Allotment** (e.g., RateHawk / WebBeds reference code on the member's PDF voucher), rather than direct consumer retail.`;
+   - Instruct the receptionist to look under the **B2B Bedbank Master Allotment** (e.g., institutional bedbanks / institutional bedbanks reference code on the member's PDF voucher), rather than direct consumer retail.`;
       } else {
         tutorResponse = `🛡️ **AI Operations Mentor: Platform Management & Runbooks**
 

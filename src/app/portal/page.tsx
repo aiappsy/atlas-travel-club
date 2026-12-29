@@ -116,7 +116,7 @@ export default function PortalPage() {
             badge: isNo ? '1M+ Grossistpriser' : '1M+ Wholesale Inventory',
             badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
             desc: isNo
-              ? 'Hotellsøkemotor med prissammenligninger mot Booking.com/Expedia og eksklusive medlemspriser.'
+              ? 'Hotellsøkemotor med prissammenligninger mot Commercial Booking Portals og eksklusive medlemspriser.'
               : 'Proprietary rate-parity comparison engine auditing OTA prices against wholesale bedbank rates.',
             url: 'https://atlasclub.web.app/hotels',
             path: '/hotels',
@@ -134,18 +134,7 @@ export default function PortalPage() {
             icon: '🏖️',
             primary: true,
           },
-          {
-            title: isNo ? 'Atlas Hotellopphold (Hotel Breaks)' : 'Atlas Hotel Breaks',
-            badge: isNo ? '0 kr Rompris / On-Site Booking' : '$0 Room Rate / On-Site Booking',
-            badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300 font-bold',
-            desc: isNo
-              ? 'Atlas Hotel Breaks-Pass: 0 kr rompris for 2 personer på 1 500 kvalitetshoteller i Alpene, Italia, Tyskland og Frankrike. Betal kun hotellets faste halvpensjon ved utsjekk. Fullverdig on-site reservasjonsmodal og offisielt innsjekkingssertifikat.'
-              : 'Atlas Hotel Breaks Pass: $0 complimentary double room lodging for 2 guests across 1,500 curated partner hotels in the Alps, Italy, Germany, and France. Guests pay only published half-board dining at checkout. Fully on-site.',
-            url: 'https://atlasclub.web.app/hotel-breaks',
-            path: '/hotel-breaks',
-            icon: '🏨',
-            primary: true,
-          },
+
           {
             title: isNo ? 'Fly & Ruter' : 'Flights & Air Mobility',
             badge: isNo ? 'NDC Netto Fares' : 'NDC Net Wholesale Fares',
@@ -158,11 +147,11 @@ export default function PortalPage() {
             icon: '✈️',
           },
           {
-            title: isNo ? 'DragonPass Lounger' : 'DragonPass Global Lounges',
+            title: isNo ? 'VIP-flyplasslounger' : 'Global Airport Lounges',
             badge: isNo ? '1 300+ VIP Lounger' : '1,300+ Airport Lounges',
             badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
             desc: isNo
-              ? 'Global loungetilgang og Fast-Track via DragonPass. Søk etter flyplass og generer digitale QR-pass.'
+              ? 'Global loungetilgang og Fast-Track via VIP Lounge Network. Søk etter flyplass og generer digitale QR-pass.'
               : 'Global airport hospitality and security fast-track network with instant digital QR pass issuance.',
             url: 'https://atlasclub.web.app/lounges',
             path: '/lounges',
@@ -302,11 +291,11 @@ export default function PortalPage() {
             icon: '🤝',
           },
           {
-            title: isNo ? 'Tekna B2B Organisasjonsportal' : 'Tekna Organization Portal',
+            title: isNo ? 'B2B Organisasjonsportal (Demo)' : 'Enterprise Association Portal (Demo)',
             badge: isNo ? '105 000 Medlemmer' : '105,000 Engineers',
             badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
             desc: isNo
-              ? 'Eksempel på storskala foreningsfordel for Tekna-ingeniører med 40 % engrosrabatt og EU261-passasjersikring.'
+              ? 'Eksempel på storskala foreningsfordel for organisasjonsmedlemmer med 40 % engrosrabatt og EU261-passasjersikring.'
               : 'Large-scale union and association benefit model with 40% wholesale hotel discounts and EU261 flight protection.',
             url: 'https://atlasclub.web.app/b2b/portal/tekna',
             path: '/b2b/portal/tekna',
@@ -339,7 +328,7 @@ export default function PortalPage() {
             badge: isNo ? 'Leverandørøkosystem' : 'Wholesale Consortium',
             badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
             desc: isNo
-              ? 'Oversikt over våre leverandører og integrasjoner: WebBeds, Duffel NDC, DragonPass og Stripe Enterprise.'
+              ? 'Oversikt over våre leverandører og integrasjoner: institutional bedbanks, Direct Airline NDC, VIP Lounge Network og Stripe Enterprise.'
               : 'Comprehensive directory of direct bedbanks, airline aggregators, and global lounge infrastructure partners.',
             url: 'https://atlasclub.web.app/partners',
             path: '/partners',

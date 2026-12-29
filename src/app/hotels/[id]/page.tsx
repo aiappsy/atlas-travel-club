@@ -224,10 +224,11 @@ export default function HotelDetailPage() {
   const tierCost = activeTierPlan.priceAnnual > 0 ? activeTierPlan.priceAnnual : GOLD_VIP_ANNUAL_FEE;
   const paybackPercent = Math.round((totalSavings / tierCost) * 100);
 
-  // Dynamic Discount Voucher Calculation & Handlers
+  // Dynamic Clearing Fee & Discount Voucher Calculation
+  const clearingFee = currency === 'NOK' ? 59 : currency === 'USD' ? 5.00 : 4.90;
   const voucherDiscount = appliedVoucher ? appliedVoucher.discountAmount : 0;
-  const finalMemberPrice = Math.max(0, totalWholesale - voucherDiscount);
-  const combinedTotalSavings = totalSavings + voucherDiscount;
+  const finalMemberPrice = Math.max(0, totalWholesale + clearingFee - voucherDiscount);
+  const combinedTotalSavings = Math.max(0, totalRetail - finalMemberPrice);
 
   const handleApplyVoucher = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -657,60 +658,60 @@ export default function HotelDetailPage() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-            {/* Booking.com */}
+            {/* Portal B */}
             <button
               type="button"
               onClick={() => setIsMarketAuditOpen(true)}
               className="p-3 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-all text-center group cursor-pointer"
-              title="Click to audit Booking.com price vs ATLAS Wholesale"
+              title="Click to audit Public retail price vs ATLAS Wholesale"
             >
               <div className="font-bold text-sky-700 text-xs flex items-center justify-center gap-1">
-                <span>Booking.com</span>
+                <span>Portal A (Åpen)</span>
                 <Maximize2 className="w-3 h-3 text-slate-400 group-hover:text-sky-600" />
               </div>
               <div className="text-base font-bold text-slate-400 line-through mt-1">{formatPrice(bookingPerNight)}</div>
               <div className="text-[10px] text-sky-700 font-semibold mt-0.5">{showAllInclusive ? 'Taxes Included' : 'Base Rate'} ↗</div>
             </button>
 
-            {/* Hotels.com */}
+            {/* Portal C */}
             <button
               type="button"
               onClick={() => setIsMarketAuditOpen(true)}
               className="p-3 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-all text-center group cursor-pointer"
-              title="Click to audit Hotels.com price vs ATLAS Wholesale"
+              title="Click to audit Public retail price vs ATLAS Wholesale"
             >
               <div className="font-bold text-rose-700 text-xs flex items-center justify-center gap-1">
-                <span>Hotels.com</span>
+                <span>Portal B (Åpen)</span>
                 <Maximize2 className="w-3 h-3 text-slate-400 group-hover:text-rose-600" />
               </div>
               <div className="text-base font-bold text-slate-400 line-through mt-1">{formatPrice(hotelsComPerNight)}</div>
               <div className="text-[10px] text-rose-700 font-semibold mt-0.5">Retail Rate ↗</div>
             </button>
 
-            {/* Agoda */}
+            {/* Portal D */}
             <button
               type="button"
               onClick={() => setIsMarketAuditOpen(true)}
               className="p-3 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-all text-center group cursor-pointer"
-              title="Click to audit Agoda price vs ATLAS Wholesale"
+              title="Click to audit Public retail price vs ATLAS Wholesale"
             >
               <div className="font-bold text-purple-700 text-xs flex items-center justify-center gap-1">
-                <span>Agoda</span>
+                <span>Portal C (Åpen)</span>
                 <Maximize2 className="w-3 h-3 text-slate-400 group-hover:text-purple-600" />
               </div>
               <div className="text-base font-bold text-slate-400 line-through mt-1">{formatPrice(agodaPerNight)}</div>
               <div className="text-[10px] text-purple-700 font-semibold mt-0.5">Retail Rate ↗</div>
             </button>
 
-            {/* Expedia */}
+            {/* Portal A */}
             <button
               type="button"
               onClick={() => setIsMarketAuditOpen(true)}
               className="p-3 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-all text-center group cursor-pointer"
-              title="Click to audit Expedia price vs ATLAS Wholesale"
+              title="Click to audit Public retail price vs ATLAS Wholesale"
             >
               <div className="font-bold text-blue-700 text-xs flex items-center justify-center gap-1">
-                <span>Expedia</span>
+                <span>Portal D (Åpen)</span>
                 <Maximize2 className="w-3 h-3 text-slate-400 group-hover:text-blue-600" />
               </div>
               <div className="text-base font-bold text-slate-400 line-through mt-1">{formatPrice(expediaPerNight)}</div>

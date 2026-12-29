@@ -8,7 +8,7 @@ import { DuffelCarsProvider, DuffelCarSearchParams } from '@/lib/providers/duffe
  * Policy:
  * - 0 kr Club Markup: Member pays the raw wholesale/direct B2B price with 0 kr fee.
  * - Atlas earns 8% - 12% cash commission directly from Duffel.
- * - Outperforms Expedia retail pricing by ~15-20%.
+ * - Outperforms commercial retail pricing by ~15-20%.
  */
 export async function GET(req: NextRequest) {
   try {

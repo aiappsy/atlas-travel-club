@@ -2,6 +2,7 @@ import { ProviderHotelRate, GuestManifest, BookingResponse, ProviderName } from 
 import { amadeusProvider } from './amadeus';
 import { webbedsProvider } from './webbeds';
 import { ratehawkProvider } from './ratehawk';
+import { liteapiProvider } from './liteapi';
 
 export class UnifiedTravelRouter {
   /**
@@ -9,13 +10,14 @@ export class UnifiedTravelRouter {
    */
   async getBestWholesaleRate(city: string, checkIn: string, checkOut: string): Promise<ProviderHotelRate[]> {
     try {
-      const [amadeusRates, webbedsRates, ratehawkRates] = await Promise.all([
+      const [amadeusRates, webbedsRates, ratehawkRates, liteapiRates] = await Promise.all([
         amadeusProvider.searchHotelRates(city, checkIn, checkOut).catch(() => []),
         webbedsProvider.searchWholesaleRates(city, checkIn, checkOut).catch(() => []),
         ratehawkProvider.searchWholesaleRates(city, checkIn, checkOut).catch(() => []),
+        liteapiProvider.searchWholesaleRates(city, checkIn, checkOut).catch(() => []),
       ]);
 
-      const allRates = [...amadeusRates, ...webbedsRates, ...ratehawkRates];
+      const allRates = [...amadeusRates, ...webbedsRates, ...ratehawkRates, ...liteapiRates];
 
       // Sort by lowest wholesale net cost
       return allRates.sort((a, b) => a.rawWholesaleNetPrice - b.rawWholesaleNetPrice);

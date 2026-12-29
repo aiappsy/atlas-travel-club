@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       connected: status.success,
       provider: 'ratehawk',
-      gateway: isSandbox ? 'RateHawk B2B Sandbox (api.worldota.net/api/b2b/v3)' : 'RateHawk Production Gateway',
+      gateway: isSandbox ? 'institutional bedbanks B2B Sandbox (api.worldota.net/api/b2b/v3)' : 'institutional bedbanks Production Gateway',
       environment: isSandbox ? 'test' : 'production',
       apiStatus: status.status,
       latencyMs: status.latencyMs,
@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
       {
         connected: false,
         provider: 'ratehawk',
-        error: error?.message || 'Failed to ping RateHawk',
+        error: error?.message || 'Failed to ping institutional bedbanks',
       },
       { status: 500 }
     );

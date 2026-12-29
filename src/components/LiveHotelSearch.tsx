@@ -63,7 +63,15 @@ export default function LiveHotelSearch({
   // Hotel search rates from the API are already in the requested currency (matching Google Travel live rates).
   const formatPrice = (amt: number, hotelCurrency?: string, options?: { showCode?: boolean; roundWhole?: boolean }) =>
     formatHotelPrice(amt, hotelCurrency || currency, options);
-  const { isMember } = useAuth();
+  const {
+    user,
+    isMember,
+    isPreview,
+    canViewWholesaleRates,
+    previewSearchesRemaining,
+    consumePreviewSearch,
+  } = useAuth();
+  const [previewLimitReached, setPreviewLimitReached] = useState(false);
   const [destination, setDestination] = useState(initialDestination);
   const [checkIn, setCheckIn] = useState(() => {
     if (initialCheckIn) return initialCheckIn;
@@ -94,7 +102,7 @@ export default function LiveHotelSearch({
   const [auditingHotel, setAuditingHotel] = useState<ComparedHotel | null>(null);
   const [showAllInclusive, setShowAllInclusive] = useState<boolean>(true);
 
-  // RateHawk-style filters & Map View Mode
+  // institutional bedbanks-style filters & Map View Mode
   const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
   const [filterBreakfast, setFilterBreakfast] = useState<boolean>(false);
   const [filterFreeCancel, setFilterFreeCancel] = useState<boolean>(false);
@@ -224,8 +232,16 @@ export default function LiveHotelSearch({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
+  const handleSearchSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isPreview) {
+      const allowed = await consumePreviewSearch();
+      if (!allowed) {
+        setPreviewLimitReached(true);
+        return;
+      }
+      setPreviewLimitReached(false);
+    }
     performSearch(destination, checkIn, checkOut);
   };
 
@@ -445,15 +461,15 @@ export default function LiveHotelSearch({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs pt-2">
             <div className={`p-3 rounded-xl border flex items-center gap-2 transition-all ${scanStep >= 1 ? 'bg-emerald-50 border-emerald-300 text-emerald-800 font-medium' : 'bg-slate-50 border-slate-200 text-slate-400'}`}>
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              <span>Expedia Rapid API Feed</span>
+              <span>Public Retail Portal Benchmark</span>
             </div>
             <div className={`p-3 rounded-xl border flex items-center gap-2 transition-all ${scanStep >= 2 ? 'bg-emerald-50 border-emerald-300 text-emerald-800 font-medium' : 'bg-slate-50 border-slate-200 text-slate-400'}`}>
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              <span>{isNo ? 'Hotels.com referanse' : 'Hotels.com Benchmark'}</span>
+              <span>{isNo ? 'Offentlig portal referanse' : 'Public Retail Benchmark'}</span>
             </div>
             <div className={`p-3 rounded-xl border flex items-center gap-2 transition-all ${scanStep >= 3 ? 'bg-emerald-50 border-emerald-300 text-emerald-800 font-medium' : 'bg-slate-50 border-slate-200 text-slate-400'}`}>
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              <span>{isNo ? 'Booking.com sanntidsrom' : 'Booking.com Live Inventory'}</span>
+              <span>{isNo ? 'Offentlig rompris referanse' : 'Public Retail Comparison'}</span>
             </div>
             <div className={`p-3 rounded-xl border flex items-center gap-2 transition-all ${scanStep >= 4 ? 'bg-amber-50 border-amber-300 text-amber-900 font-bold' : 'bg-slate-50 border-slate-200 text-slate-400'}`}>
               <Zap className="w-4 h-4 text-amber-600" />
@@ -492,7 +508,7 @@ export default function LiveHotelSearch({
             </div>
           </div>
 
-          {/* RateHawk-Style B2B Controls Bar */}
+          {/* institutional bedbanks-Style B2B Controls Bar */}
           <div className="space-y-3 pb-3 border-b border-slate-200">
             {/* Top Row: Category Tiers & View Mode Switcher (List vs Map) */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -518,7 +534,7 @@ export default function LiveHotelSearch({
                 ))}
               </div>
 
-              {/* View Switcher: List vs Map (RateHawk style) */}
+              {/* View Switcher: List vs Map (institutional bedbanks style) */}
               <div className="flex items-center gap-2 shrink-0 self-start lg:self-auto">
                 <div className="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 shadow-inner">
                   <button
@@ -549,7 +565,7 @@ export default function LiveHotelSearch({
               </div>
             </div>
 
-            {/* Bottom Row: RateHawk Quick Feature Filters & Sorting */}
+            {/* Bottom Row: institutional bedbanks Quick Feature Filters & Sorting */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
               {/* Feature Pills: Breakfast, Free Cancellation, Star Rating */}
               <div className="flex flex-wrap items-center gap-2">
@@ -676,7 +692,7 @@ export default function LiveHotelSearch({
           {/* View Mode: Map View Split-Screen vs Standard List View */}
           {viewMode === 'map' ? (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-              {/* Left Column: Interactive RateHawk-style Map Frame */}
+              {/* Left Column: Interactive institutional bedbanks-style Map Frame */}
               <div className="lg:col-span-7 sticky top-20 bg-white rounded-3xl border border-slate-200 p-4 shadow-xl overflow-hidden space-y-3">
                 <div className="flex items-center justify-between px-2">
                   <div className="flex items-center gap-2">
@@ -743,7 +759,7 @@ export default function LiveHotelSearch({
                     })}
                   </div>
 
-                  {/* Selected Map Hotel Popover Detail Card (RateHawk style) */}
+                  {/* Selected Map Hotel Popover Detail Card (institutional bedbanks style) */}
                   {activeMapHotel ? (
                     <div className="relative z-20 p-4 rounded-2xl bg-white/98 border border-slate-200 shadow-2xl backdrop-blur-xl flex flex-col sm:flex-row items-center justify-between gap-3 animate-fade-in text-slate-900">
                       <div className="flex items-center gap-3 w-full sm:w-auto">
@@ -980,7 +996,7 @@ export default function LiveHotelSearch({
                           onClick={() => setAuditingHotel(hotel)}
                           className="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 cursor-pointer transition-colors"
                         >
-                          <div className="text-[10px] font-semibold text-slate-500">Booking.com</div>
+                          <div className="text-[10px] font-semibold text-slate-500">Retail Portal A</div>
                           <div className="text-sm font-bold text-slate-400 line-through font-mono mt-0.5">
                             {formatPrice(bookingPerNight)}
                           </div>
@@ -990,7 +1006,7 @@ export default function LiveHotelSearch({
                           onClick={() => setAuditingHotel(hotel)}
                           className="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 cursor-pointer transition-colors"
                         >
-                          <div className="text-[10px] font-semibold text-slate-500">Expedia</div>
+                          <div className="text-[10px] font-semibold text-slate-500">Retail Portal B</div>
                           <div className="text-sm font-bold text-slate-400 line-through font-mono mt-0.5">
                             {formatPrice(expediaPerNight)}
                           </div>
@@ -1000,7 +1016,7 @@ export default function LiveHotelSearch({
                           onClick={() => setAuditingHotel(hotel)}
                           className="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 cursor-pointer transition-colors"
                         >
-                          <div className="text-[10px] font-semibold text-slate-500">Agoda</div>
+                          <div className="text-[10px] font-semibold text-slate-500">Retail Portal C</div>
                           <div className="text-sm font-bold text-slate-400 line-through font-mono mt-0.5">
                             {formatPrice(agodaPerNight)}
                           </div>
@@ -1010,7 +1026,7 @@ export default function LiveHotelSearch({
                           onClick={() => setAuditingHotel(hotel)}
                           className="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 cursor-pointer transition-colors"
                         >
-                          <div className="text-[10px] font-semibold text-slate-500">Hotels.com</div>
+                          <div className="text-[10px] font-semibold text-slate-500">Retail Portal D</div>
                           <div className="text-sm font-bold text-slate-400 line-through font-mono mt-0.5">
                             {formatPrice(hotelsComPerNight)}
                           </div>
@@ -1019,47 +1035,86 @@ export default function LiveHotelSearch({
                     </div>
                   </div>
 
-                  {/* Clean ATLAS Member Wholesale Rate Bar */}
+                  {/* Clean ATLAS Member Wholesale Rate Bar (CUG-Gated behind Login) */}
                   <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="space-y-0.5">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
-                          {isNo ? 'Atlas-klubbpris' : 'Atlas Wholesale'}
-                        </span>
-                        <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
-                          {t.common.save} {formatPrice(savingsPerNight)}/{isNo ? 'natt' : 'nt'} ({savingsPercent}% {isNo ? 'rabatt' : 'Off'})
-                        </span>
+                    {canViewWholesaleRates && !previewLimitReached ? (
+                      <div className="space-y-0.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
+                            {isNo ? 'Atlas-klubbpris' : 'Atlas Wholesale'}
+                          </span>
+                          <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+                            {t.common.save} {formatPrice(savingsPerNight)}/{isNo ? 'natt' : 'nt'} ({savingsPercent}% {isNo ? 'rabatt' : 'Off'})
+                          </span>
+                        </div>
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-2xl sm:text-3xl font-extrabold text-emerald-600 font-mono">
+                            {formatPrice(wholesalePerNight)}
+                          </span>
+                          <span className="text-xs text-slate-500">{isNo ? '/ natt' : '/ night'}</span>
+                          <span className="text-xs text-slate-400 ml-2">
+                            • {formatPrice(wholesaleTotal)} total ({nights} {nights === 1 ? (isNo ? 'natt' : 'night') : (isNo ? 'netter' : 'nights')})
+                          </span>
+                        </div>
+                        {user?.email && (
+                          <div className="text-[10px] text-slate-400 flex items-center gap-1 pt-0.5">
+                            <ShieldCheck className="w-3 h-3 text-slate-400" />
+                            <span>
+                              CUG Confidential Rate • {user.email}
+                              {isPreview ? ` (${previewSearchesRemaining} preview searches left)` : ''}
+                            </span>
+                          </div>
+                        )}
                       </div>
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-2xl sm:text-3xl font-extrabold text-emerald-600 font-mono">
-                          {formatPrice(wholesalePerNight)}
-                        </span>
-                        <span className="text-xs text-slate-500">{isNo ? '/ natt' : '/ night'}</span>
-                        <span className="text-xs text-slate-400 ml-2">
-                          • {formatPrice(wholesaleTotal)} total ({nights} {nights === 1 ? (isNo ? 'natt' : 'night') : (isNo ? 'netter' : 'nights')})
-                        </span>
+                    ) : (
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <span className="inline-flex items-center gap-1 text-[10px] uppercase font-bold tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
+                            <Lock className="w-3 h-3" />
+                            <span>{isNo ? 'Lukket klubbpris (CUG)' : 'Closed User Group Rate'}</span>
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm font-semibold text-slate-700">
+                          {previewLimitReached
+                            ? (isNo
+                                ? 'Du har brukt opp dine gratis forhåndssøk — aktiver medlemskap for ubegrenset tilgang.'
+                                : 'Free preview search limit reached — activate membership for unlimited live rates.')
+                            : (isNo
+                                ? 'Logg inn med gratis verifiseringskonto (ingen kort, ingen utløpsdato) for å se eksakt nettopris.'
+                                : 'Sign in with a free Preview Account (no card, no expiry) to verify exact wholesale net rate.')}
+                        </p>
                       </div>
-                    </div>
+                    )}
 
                     <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => setAuditingHotel(hotel)}
-                        className="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
-                        title={isNo ? 'Verifiser markedspris i sanntid' : 'Audit live market rate'}
-                      >
-                        {isNo ? 'Verifiser' : 'Audit'}
-                      </button>
+                      {canViewWholesaleRates && !previewLimitReached && (
+                        <button
+                          type="button"
+                          onClick={() => setAuditingHotel(hotel)}
+                          className="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                          title={isNo ? 'Verifiser markedspris i sanntid' : 'Audit live market rate'}
+                        >
+                          {isNo ? 'Verifiser' : 'Audit'}
+                        </button>
+                      )}
 
                       <Link
                         href={
                           isMember
                             ? getHotelUrl(hotel.id)
-                            : `/login?redirect=${encodeURIComponent(getHotelUrl(hotel.id))}&hotelId=${hotel.id}&hotelName=${encodeURIComponent(hotel.name)}`
+                            : isPreview
+                              ? `/membership?hotelId=${encodeURIComponent(hotel.id)}&hotelName=${encodeURIComponent(hotel.name)}`
+                              : `/login?redirect=${encodeURIComponent(getHotelUrl(hotel.id))}&hotelId=${hotel.id}&hotelName=${encodeURIComponent(hotel.name)}`
                         }
                         className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                       >
-                        <span>{t.hotels.viewSuiteBtn}</span>
+                        <span>
+                          {isMember
+                            ? t.hotels.viewSuiteBtn
+                            : isPreview
+                              ? (isNo ? 'Aktiver for å booke' : 'Activate to Book')
+                              : (isNo ? 'Verifiser pris gratis' : 'Verify Rate Free')}
+                        </span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>

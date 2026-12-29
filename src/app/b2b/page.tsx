@@ -431,7 +431,7 @@ export default function B2BLandingPage() {
                     required
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
-                    placeholder={locale === 'no' ? 'F.eks. DNB ASA, Tekna, Norsk Industri' : 'e.g. Acme Corp, Global Union'}
+                    placeholder={locale === 'no' ? 'F.eks. Bedrift AS, Forening, Organisasjon' : 'e.g. Acme Corp, Global Union'}
                     className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white outline-none focus:border-amber-400"
                   />
                 </div>

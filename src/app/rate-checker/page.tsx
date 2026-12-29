@@ -21,8 +21,8 @@ export default function RateCheckerPage() {
 
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight">
             {locale === 'no'
-              ? 'Sjekk hotellpriser mot Expedia, Agoda & Hotels.com'
-              : 'Check Any Hotel Rate vs. Expedia, Agoda & Hotels.com'}
+              ? 'Sjekk hotellpriser mot Major Commercial Booking Portals'
+              : 'Check Any Hotel Rate vs. Major Commercial Booking Portals'}
           </h1>
 
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">

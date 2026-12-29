@@ -5,8 +5,8 @@
 > 2. **Founder & Managing Director**: **Pål Juritzen** (`paljuritzen@gmail.com`, `+47 40059493`).
 > 3. **Business Objective**: Flawless, verified credibility to drive signups, delight members with authentic wholesale rates (0 kr markup), and rebate 100% of commissions as Rewards Vault points.
 > 4. **Membership Model**: Private annual subscription travel club (€110 / 1 290 NOK per year). Never use "Costco" in member-facing copy or audio scripts.
-> 5. **Welcome Perk Ground Truth**: Founding Members receive a **Complimentary European Weekend Break for 2** (value up to 4 500 NOK / €400) — flexible boutique accommodation with NO meal requirements and NO half-board traps.
-> 6. 5. **100% Money-Back Value Guarantee (Requires Active Booking & Travel)**: The guarantee is strictly tied to completed travel. A member must actually book and travel through ATLAS. If the verified wholesale savings on their completed bookings do not exceed their annual membership fee, ATLAS refunds 100% of their dues. Inactive members who do not book travel cannot claim the guarantee.
+> 5. **Core Model**: 0 kr Retail Markup on wholesale net hotels, flights, and cars. 100% Commission Rebate on luxury cruises and resorts.
+> 6. **100% Money-Back Value Guarantee (Tied to Completed Travel Over the Year)**: Save more than your annual membership fee (€110 / 1 290 NOK) across completed travel throughout the 12-month membership year, or receive a 100% refund. The guarantee is cumulative across the entire year, strictly tied to completed bookings.
 > 7. **Strict Points Liquidity Guard**: Points earned from travel bookings are `🟡 Pending (In Escrow)` until partner commissions physically clear in our bank account (30–60 days). Only cleared points can be redeemed.
 > 8. **FORBIDDEN**: NEVER use "Atlas Global AS" or "ATLAS VIP Platform Inc." under any circumstances.
 > 9. **FORBIDDEN TRADEMARKS**: NEVER mention "Connex", "Holiday Plus", "Awardit", or specific unpartnered resort/hotel brand names anywhere in code, copy, or customer comms.

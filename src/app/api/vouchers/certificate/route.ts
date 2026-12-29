@@ -553,8 +553,8 @@ export async function GET(req: NextRequest) {
           </td>
         </tr>
         <tr>
-          <td class="label" id="txt-row-meals">${initialLang === 'no' ? 'Måltidsordning (Halvpensjon):' : 'Mandatory Meal Plan at Hotel:'}</td>
-          <td class="value" id="txt-val-meals">${halfBoard} (${initialLang === 'no' ? 'oppgjøres direkte på hotellet ved utsjekk' : 'settled directly at hotel checkout'})</td>
+          <td class="label" id="txt-row-meals">${initialLang === 'no' ? 'Måltidsbetingelser:' : 'Dining Policy:'}</td>
+          <td class="value" id="txt-val-meals">${initialLang === 'no' ? 'Ingen tvungen halvpensjon — fleksibel bespisning etter eget ønske' : 'Zero Mandatory Half-Board — Flexible dining at guest discretion'}</td>
         </tr>
       </table>
 
@@ -562,13 +562,13 @@ export async function GET(req: NextRequest) {
       <div class="clearing-box">
         <div class="clearing-info">
           <div class="label" id="txt-clearing-title">
-            ${initialLang === 'no' ? 'Offisiell Oppgjørsnøkkel (European Hotel Allotment Clearing Network)' : 'Official Clearing Key (European Hotel Allotment Clearing Network)'}
+            ${initialLang === 'no' ? 'Offisiell Oppgjørsnøkkel (ATLAS Wholesale Boutique Allocation)' : 'Official Clearing Key (ATLAS Wholesale Boutique Allocation)'}
           </div>
           <div class="code">${voucherCode}</div>
           <div class="subtext" id="txt-clearing-sub">
             ${initialLang === 'no'
-              ? 'Denne autoriserte koden bekrefter at romprisen er fullt oppgjort gjennom det europeiske hotellkvotenettverket.'
-              : 'This authorized voucher code clears the room rate in full through the European Hotel Allotment Clearing Network.'}
+              ? 'Denne autoriserte koden bekrefter at romprisen er fullt oppgjort gjennom ATLAS sitt europeiske engrosnettverk uten spiseplikt.'
+              : 'This authorized voucher code clears the room accommodation in full through the ATLAS European wholesale allocation network with zero mandatory meal requirements.'}
           </div>
         </div>
         <div class="qr-container">
@@ -580,10 +580,10 @@ export async function GET(req: NextRequest) {
       <div class="hotel-instructions">
         <h4 id="txt-inst-title">Front Desk Instructions / Rezeptionshinweise</h4>
         <p>
-          <strong>English:</strong> Please present this credential upon check-in. The lodging charge is covered in full via the European Hotel Allotment Clearing Network. Only published hotel half-board dining is to be billed directly to the guest upon checkout.
+          <strong>English:</strong> Please present this credential upon check-in. The lodging charge is covered in full via the ATLAS Wholesale Boutique Allocation Network (HARD ROCK CAPITAL LTD). There is NO mandatory half-board requirement; only optional incidentals or local municipal tourist taxes apply at checkout.
         </p>
         <p class="german">
-          <strong>Deutsch:</strong> Gültiger Hotel-Voucher. Die Übernachtungskosten sind über das Europäische Hotel-Allotment-Verrechnungssystem vollständig abgedeckt. Der Gast begleicht lediglich die vereinbarte Halbpension bei Abreise vor Ort im Hotel.
+          <strong>Deutsch:</strong> Gültiger Hotel-Voucher. Die Übernachtungskosten sind über das ATLAS Wholesale-Kontingent vollständig abgedeckt. Es besteht KEINE Verpflichtung zur Halbpension; lediglich optionale Zusatzleistungen oder lokale Kurtaxen werden vor Ort beglichen.
         </p>
       </div>
 

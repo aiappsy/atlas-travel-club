@@ -16,12 +16,13 @@ import {
 } from 'lucide-react';
 
 export default function Navbar() {
-  const { user, isMember, logout } = useAuth();
+  const { user, isMember, isPreview, previewSearchesRemaining, logout } = useAuth();
   const { currency, setCurrency, currencies } = useCurrency();
   const { locale, setLocale, t } = useLanguage();
   const { toggleMobile } = useSidebar();
   const { features } = usePlatform();
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [authDefaultMode, setAuthDefaultMode] = useState<'login' | 'signup'>('login');
   const [isCurrencyOpen, setIsCurrencyOpen] = useState(false);
 
   const trialDays = features.freeTrialDays ?? 14;
@@ -117,8 +118,8 @@ export default function Navbar() {
                 )}
               </div>
 
-              {/* User Account / Trial Membership CTA */}
-              {isMember && user ? (
+              {/* User Account / Free Preview / Membership CTA */}
+              {(isMember || isPreview) && user ? (
                 <div className="flex items-center gap-2">
                   <Link
                     href="/membership"
@@ -130,9 +131,15 @@ export default function Navbar() {
                     <span className="text-xs font-bold text-slate-800 hidden sm:inline">
                       {user.displayName.split(' ')[0]}
                     </span>
-                    <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
-                      Member
-                    </span>
+                    {isMember ? (
+                      <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
+                        Member
+                      </span>
+                    ) : (
+                      <span className="text-[10px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">
+                        {locale === 'no' ? `Forhåndsvisning (${previewSearchesRemaining})` : `Preview (${previewSearchesRemaining})`}
+                      </span>
+                    )}
                   </Link>
                   <button
                     onClick={logout}
@@ -145,17 +152,23 @@ export default function Navbar() {
               ) : (
                 <div className="flex items-center gap-2.5">
                   <button
-                    onClick={() => setIsAuthOpen(true)}
+                    onClick={() => {
+                      setAuthDefaultMode('login');
+                      setIsAuthOpen(true);
+                    }}
                     className="hidden sm:inline-block px-4 py-2 text-slate-700 hover:text-slate-950 hover:bg-slate-100 text-xs font-bold rounded-full transition-all cursor-pointer"
                   >
                     {t.common.signIn}
                   </button>
                   <button
-                    onClick={() => setIsAuthOpen(true)}
+                    onClick={() => {
+                      setAuthDefaultMode('signup');
+                      setIsAuthOpen(true);
+                    }}
                     className="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black text-xs rounded-full shadow-md transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap transform hover:scale-[1.02]"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>{isTrialActive ? t.common.startTrialNow : (locale === 'no' ? 'Bli medlem i Atlas' : 'Join Atlas Club')}</span>
+                    <span>{locale === 'no' ? 'Verifiser priser gratis' : 'Verify Rates Free'}</span>
                   </button>
                 </div>
               )}
@@ -166,10 +179,10 @@ export default function Navbar() {
 
       {/* Auth Modal with Clean Google and Email Login */}
       <AuthModal
+        key={authDefaultMode}
         isOpen={isAuthOpen}
         onClose={() => setIsAuthOpen(false)}
-        customTitle={isTrialActive ? `Start Your ${trialDays}-Day Trial Membership` : undefined}
-        customSubtitle={isTrialActive ? '$0 due today. Instant wholesale access across all hotels, flights & lounges.' : undefined}
+        defaultMode={authDefaultMode}
       />
     </>
   );

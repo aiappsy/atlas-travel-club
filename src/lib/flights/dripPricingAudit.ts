@@ -2,7 +2,7 @@
  * Atlas Travel Club - Standalone Drip-Pricing & Add-on Audit Engine
  * 
  * Compares True All-In Flight Costs:
- * Public OTAs (Expedia, eDreams, Gotogate) use multi-step "drip pricing"
+ * Public OTAs and commercial retail portals use multi-step "drip pricing"
  * tacking on hidden surcharges for baggage, seat assignment, booking fees,
  * and high-margin delay insurance.
  * 
@@ -116,7 +116,7 @@ export function calculateDripPricingAudit(
   // 4. OTA Checkout Convenience / Payment Markup Fee
   // OTAs regularly tack on $18 - $35 "handling/booking/card" fees at step 4
   const otaBookingFee = 28 * pax;
-  // Atlas only passes through the exact Duffel IATA digital PNR issuance fee ($3.00)
+  // Atlas only passes through the exact Direct Airline NDC IATA digital PNR issuance fee ($3.00)
   const atlasPnrFee = 3.0 * pax;
 
   // Compile line items
@@ -180,7 +180,7 @@ export function calculateDripPricingAudit(
   items.push({
     id: 'booking-fee',
     label: 'Platform Booking & Payment Fee',
-    description: 'OTA processing markup vs Duffel IATA digital PNR fee',
+    description: 'OTA processing markup vs Direct IATA digital PNR fee',
     publicOtaRate: otaBookingFee,
     atlasAtCostRate: atlasPnrFee,
     savings: Math.max(0, otaBookingFee - atlasPnrFee),

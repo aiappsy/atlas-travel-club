@@ -110,8 +110,8 @@ export default function CruiseAudioDeepDive() {
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
                 {isNo
-                  ? 'Hvorfor koster Silversea, Regent og Ritz-Carlton nøyaktig det samme på Expedia, Cruises.com og rederiets egen side? Hør den 40-minutters dybdeanalysen som avdekker cruiseindustriens skjulte 10–16 % provisjoner og hvordan ATLAS tilbakefører verdien til medlemmene.'
-                  : 'Why do Silversea, Regent, and Ritz-Carlton cost the exact same cent on Expedia, Cruises.com, and the direct line? Listen to the 40-minute deep dive exposing the industry’s hidden 10–16% commissions and how ATLAS returns that capital to members.'}
+                  ? 'Hvorfor koster Silversea, Regent og Ritz-Carlton nøyaktig det samme på Commercial Portal, Cruises.com og rederiets egen side? Hør den 40-minutters dybdeanalysen som avdekker cruiseindustriens skjulte 10–16 % provisjoner og hvordan ATLAS tilbakefører verdien til medlemmene.'
+                  : 'Why do Silversea, Regent, and Ritz-Carlton cost the exact same cent on Commercial Portal, Cruises.com, and the direct line? Listen to the 40-minute deep dive exposing the industry’s hidden 10–16% commissions and how ATLAS returns that capital to members.'}
               </p>
             </div>
 
@@ -217,8 +217,8 @@ export default function CruiseAudioDeepDive() {
                 </div>
                 <p className="text-slate-400">
                   {isNo
-                    ? 'Rederiene forbyr offentlige rabatter. Expedia og rederiet må vise nøyaktig samme pris.'
-                    : 'Cruise lines legally ban public discounting. Expedia and direct lines must match to the cent.'}
+                    ? 'Rederiene forbyr offentlige rabatter. Commercial Portal og rederiet må vise nøyaktig samme pris.'
+                    : 'Cruise lines legally ban public discounting. Commercial Portal and direct lines must match to the cent.'}
                 </p>
               </div>
 

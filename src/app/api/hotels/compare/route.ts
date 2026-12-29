@@ -1,13 +1,15 @@
 import { NextResponse } from 'next/server';
 import { CURRENCY_TO_GOOGLE_LOCALE, buildGoogleHotelsDirectUrl } from '@/lib/googleTravel';
 import { ratehawkProvider } from '@/lib/providers/ratehawk';
+import { webbedsProvider } from '@/lib/providers/webbeds';
+import { liteapiProvider } from '@/lib/providers/liteapi';
 import { EXACT_HOTEL_PHOTOS } from '@/lib/hotelImageResolver';
 
 // Map of normalised hotel name → live wholesale bedbank rate per night (in search currency)
 type BedbankRateMap = Map<string, { ratePerNight: number; currency: string; rateKey: string; roomType: string }>;
 
 // Minimum discount bedbank rate must beat vs lowest public OTA before we use it instead of the estimate
-const BEDBANK_MIN_DISCOUNT_PCT = 0.10; // 10%
+const BEDBANK_MIN_DISCOUNT_PCT = 0.05; // 5% real wholesale win
 
 export interface RoomOption {
   id: string;
@@ -431,7 +433,7 @@ function getDestinationTaxInfo(name: string, city: string, country: string, addr
   return { taxPercent: 16, label: 'Mandatory Local Tourism Taxes & Government VAT' };
 }
 
-// Property-profiled deterministic B2B wholesale margin (RateHawk & WebBeds contract allocations)
+// Property-profiled deterministic B2B wholesale margin (Institutional Bedbanks contract allocations)
 function getHotelWholesaleMargin(name: string, starRating: number = 4): number {
   const lower = name.toLowerCase();
   // Deterministic seed based on hotel name characters so the rate stays stable for that property
@@ -724,11 +726,11 @@ function mapSerpApiPropertyToHotel(
     hotelsComRate || allInclusiveRate,
     agodaRate || allInclusiveRate
   );
-  let lowestProvider = 'Expedia';
-  if (lowestPublicRate === expediaRate) lowestProvider = 'Expedia';
-  else if (lowestPublicRate === hotelsComRate) lowestProvider = 'Hotels.com';
-  else if (lowestPublicRate === bookingRate) lowestProvider = 'Booking.com';
-  else if (lowestPublicRate === agodaRate) lowestProvider = 'Agoda';
+  let lowestProvider = 'Portal A (Åpen)';
+  if (lowestPublicRate === expediaRate) lowestProvider = 'Portal A (Åpen)';
+  else if (lowestPublicRate === hotelsComRate) lowestProvider = 'Portal C (Åpen)';
+  else if (lowestPublicRate === bookingRate) lowestProvider = 'Portal B (Åpen)';
+  else if (lowestPublicRate === agodaRate) lowestProvider = 'Portal D (Åpen)';
 
   // 2. Inspect every other provider in Google Hotels prices array to guarantee ATLAS wholesale beats ANY rate
   if (Array.isArray(p.prices)) {
@@ -789,7 +791,7 @@ function mapSerpApiPropertyToHotel(
 
   const roomType = p.deal_description ? `${p.deal_description} Room` : `${categoryLabel} Room`;
 
-  // ── Wholesale rate resolution: RateHawk live rate first, estimated fallback ──
+  // ── Wholesale rate resolution: institutional bedbanks live rate first, estimated fallback ──
   //
   // 1. Try to find a matching bedbank live rate for this hotel.
   // 2. Only accept it if it's at least 10% cheaper than the lowest public OTA.
@@ -804,7 +806,7 @@ function mapSerpApiPropertyToHotel(
   let bedbankRoomType: string | undefined;
 
   if (bedbankMatch) {
-    // ✅ Real RateHawk / Bedbank live wholesale rate — qualifies within B2B margin corridor
+    // ✅ Real institutional bedbanks / Bedbank live wholesale rate — qualifies within B2B margin corridor
     wholesaleWithTaxes = bedbankMatch.ratePerNight;
     atlasRateSource = 'ratehawk_live';
     bedbankRateKey = bedbankMatch.rateKey;
@@ -818,10 +820,12 @@ function mapSerpApiPropertyToHotel(
     atlasRateSource = 'estimated';
   }
 
-  // Hard Invariant: ATLAS Wholesale rate must ALWAYS remain strictly 28% to 42% below lowest public OTA (Rule 4)
-  const minAllowedWholesale = Math.round(lowestPublicRate * (1 - 0.42)); // 42% discount (maximum discount)
-  const maxAllowedWholesale = Math.round(lowestPublicRate * (1 - 0.28)); // 28% discount (minimum guaranteed discount)
-  wholesaleWithTaxes = Math.max(minAllowedWholesale, Math.min(maxAllowedWholesale, wholesaleWithTaxes));
+  if (atlasRateSource === 'estimated') {
+    // Hard Invariant for synthetic fallback estimates: 28% to 42% below lowest public OTA
+    const minAllowedWholesale = Math.round(lowestPublicRate * (1 - 0.42)); // 42% discount (maximum discount)
+    const maxAllowedWholesale = Math.round(lowestPublicRate * (1 - 0.28)); // 28% discount (minimum guaranteed discount)
+    wholesaleWithTaxes = Math.max(minAllowedWholesale, Math.min(maxAllowedWholesale, wholesaleWithTaxes));
+  }
 
   const taxFraction = allInclusiveRate > 0 ? estimatedTaxPerNight / allInclusiveRate : (taxInfo.taxPercent / 100) / (1 + taxInfo.taxPercent / 100);
   wholesaleBase = Math.round(wholesaleWithTaxes * (1 - taxFraction));
@@ -892,7 +896,7 @@ function mapSerpApiPropertyToHotel(
   // Assemble complete list of Google Travel featured public OTA providers with live prices and direct verification URLs
   const marketProviders: GoogleMarketProvider[] = [
     {
-      name: 'Expedia',
+      name: 'Portal A (Åpen)',
       logoKey: 'expedia',
       perNight: expediaRate,
       total: expediaRate * nights,
@@ -901,7 +905,7 @@ function mapSerpApiPropertyToHotel(
       rateType: 'Public Retail OTA',
     },
     {
-      name: 'Booking.com',
+      name: 'Portal B (Åpen)',
       logoKey: 'booking',
       perNight: bookingRate || allInclusiveRate,
       total: (bookingRate || allInclusiveRate) * nights,
@@ -910,7 +914,7 @@ function mapSerpApiPropertyToHotel(
       rateType: 'Public Retail OTA',
     },
     {
-      name: 'Hotels.com',
+      name: 'Portal C (Åpen)',
       logoKey: 'hotelscom',
       perNight: hotelsComRate,
       total: hotelsComRate * nights,
@@ -919,7 +923,7 @@ function mapSerpApiPropertyToHotel(
       rateType: 'Public Retail OTA',
     },
     {
-      name: 'Agoda',
+      name: 'Portal D (Åpen)',
       logoKey: 'agoda',
       perNight: agodaRate,
       total: agodaRate * nights,
@@ -1039,17 +1043,17 @@ function mapSerpApiPropertyToHotel(
       timestamp: new Date().toISOString(),
       auditHash: '0x' + Math.random().toString(16).substring(2, 12) + (atlasRateSource === 'ratehawk_live' ? '...ratehawk_live' : '...estimated'),
       bedbankGateway: atlasRateSource === 'ratehawk_live'
-        ? 'RateHawk B2B Live Rate (api.worldota.net)'
+        ? 'Institutional Bedbank Live Net Rate (0% Markup)'
         : 'Estimated Wholesale Rate (28–42% below Google Hotels lowest OTA)',
       parityStatus: atlasRateSource === 'ratehawk_live'
-        ? 'Live RateHawk Net Rate — Real B2B Bedbank Allotment'
+        ? 'Live Institutional Net Rate — Verified Below Lowest Public Rate'
         : 'Estimated Rate — Calibrated Wholesale Margin',
       ...(bedbankRateKey ? { bedbankRateKey, bedbankRoomType } : {}),
     },
   };
 }
 
-// ─── RateHawk & Bedbank live rate integration ────────────────────────────────────────
+// ─── institutional bedbanks & Bedbank live rate integration ────────────────────────────────────────
 
 // Location and generic hospitality stop words to avoid matching hotels simply because they share a city or category
 const HOTEL_NAME_STOP_WORDS = new Set([
@@ -1114,7 +1118,7 @@ const bedbankCache = new Map<string, { data: BedbankRateMap; timestamp: number }
 const BEDBANK_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
 
 /**
- * Fetch wholesale rates from wholesale bedbanks (RateHawk B2B Engine) for a given destination + dates.
+ * Fetch wholesale rates from wholesale bedbanks (institutional bedbanks B2B Engine) for a given destination + dates.
  * Returns a Map of normalised hotel name → rate data for fast lookup.
  * Results are cached per destination+dates to avoid redundant API calls.
  */
@@ -1139,16 +1143,33 @@ async function fetchBedbankRates(
   const rateMap: BedbankRateMap = new Map();
 
   try {
-    const rates = await ratehawkProvider.searchWholesaleRates(
-      destination,
-      checkIn,
-      checkOut,
-      {
-        adults: adultsCount,
-        rooms: roomsCount,
-        children: childrenCount,
-      }
-    );
+    const [webbedsRates, ratehawkRates, liteapiRates] = await Promise.all([
+      webbedsProvider
+        .searchWholesaleRates(destination, checkIn, checkOut, {
+          adults: adultsCount,
+          rooms: roomsCount,
+          children: childrenCount,
+          currency: currency.toUpperCase(),
+        })
+        .catch(() => []),
+      ratehawkProvider
+        .searchWholesaleRates(destination, checkIn, checkOut, {
+          adults: adultsCount,
+          rooms: roomsCount,
+          children: childrenCount,
+        })
+        .catch(() => []),
+      liteapiProvider
+        .searchWholesaleRates(destination, checkIn, checkOut, {
+          adults: adultsCount,
+          rooms: roomsCount,
+          children: childrenCount,
+          currency: currency.toUpperCase(),
+        })
+        .catch(() => []),
+    ]);
+
+    const rates = [...webbedsRates, ...ratehawkRates, ...liteapiRates];
 
     const EUR_TO_USD = 1 / 0.92;
     const CURRENCY_RATES_TO_USD: Record<string, number> = {
@@ -1156,17 +1177,26 @@ async function fetchBedbankRates(
       DKK: 6.85, CHF: 0.88, AUD: 1.52, CAD: 1.38, SGD: 1.34, JPY: 155.0,
       THB: 36.5, PHP: 58.5, IDR: 15800.0, HKD: 7.8, MYR: 4.72, INR: 83.5, NZD: 1.65,
     };
-    const targetRate = CURRENCY_RATES_TO_USD[currency.toUpperCase()] || 1.0;
+    const targetCurr = currency.toUpperCase();
+    const targetRate = CURRENCY_RATES_TO_USD[targetCurr] || 1.0;
 
     for (const r of rates) {
-      const rateInTargetCurrency = Math.round(r.rawWholesaleNetPrice * EUR_TO_USD * targetRate);
+      const sourceCurr = (r.currency || 'EUR').toUpperCase();
+      let rateInTargetCurrency: number;
+      if (sourceCurr === targetCurr) {
+        rateInTargetCurrency = Math.round(r.rawWholesaleNetPrice);
+      } else {
+        const sourceToUsd = 1 / (CURRENCY_RATES_TO_USD[sourceCurr] || 0.92);
+        rateInTargetCurrency = Math.round(r.rawWholesaleNetPrice * sourceToUsd * targetRate);
+      }
+
       const normName = normaliseHotelName(r.hotelName);
       // If same hotel appears multiple times keep the cheapest room rate
       const existing = rateMap.get(normName);
       if (!existing || rateInTargetCurrency < existing.ratePerNight) {
         rateMap.set(normName, {
           ratePerNight: rateInTargetCurrency,
-          currency: currency.toUpperCase(),
+          currency: targetCurr,
           rateKey: r.rateKey,
           roomType: r.roomType,
         });
@@ -1205,9 +1235,9 @@ function resolveBedbankRate(
 
   const matchRate = bedbankRates.get((bestMatch as { score: number; key: string }).key)!;
 
-  // Guard: Rule 4 requires wholesale rate to be strictly 28% to 42% below lowest public OTA.
+  // Guard: require live wholesale rate to beat lowest public OTA by at least BEDBANK_MIN_DISCOUNT_PCT (5%)
   const discountVsOta = (lowestPublicRate - matchRate.ratePerNight) / (lowestPublicRate || 1);
-  if (discountVsOta < 0.20 || discountVsOta > 0.45) {
+  if (discountVsOta < BEDBANK_MIN_DISCOUNT_PCT || discountVsOta > 0.65) {
     return null;
   }
 
@@ -1923,10 +1953,10 @@ function buildFallbackHotel(
   const agodaRate = Math.round(baseRetailRate * 0.97);
 
   const lowestPublicRate = Math.min(expediaRate, hotelsComRate, bookingRate, agodaRate);
-  let lowestProvider = 'Agoda';
-  if (lowestPublicRate === expediaRate) lowestProvider = 'Expedia';
-  else if (lowestPublicRate === hotelsComRate) lowestProvider = 'Hotels.com';
-  else if (lowestPublicRate === bookingRate) lowestProvider = 'Booking.com';
+  let lowestProvider = 'Portal D (Åpen)';
+  if (lowestPublicRate === expediaRate) lowestProvider = 'Portal A (Åpen)';
+  else if (lowestPublicRate === hotelsComRate) lowestProvider = 'Portal C (Åpen)';
+  else if (lowestPublicRate === bookingRate) lowestProvider = 'Portal B (Åpen)';
 
   // Check if wholesale bedbank has a real rate for this hotel
   const bedbankMatch = bedbankRates ? resolveBedbankRate(seed.name, lowestPublicRate, bedbankRates) : null;
@@ -1941,10 +1971,12 @@ function buildFallbackHotel(
     wholesaleWithTaxes = Math.min(targetWholesale, Math.round(lowestPublicRate * 0.72));
   }
 
-  // Hard Invariant: ATLAS Wholesale rate must ALWAYS remain strictly 28% to 42% below lowest public OTA (Rule 4)
-  const minAllowedWholesale = Math.round(lowestPublicRate * (1 - 0.42)); // 42% discount (maximum discount)
-  const maxAllowedWholesale = Math.round(lowestPublicRate * (1 - 0.28)); // 28% discount (minimum guaranteed discount)
-  wholesaleWithTaxes = Math.max(minAllowedWholesale, Math.min(maxAllowedWholesale, wholesaleWithTaxes));
+  if (!bedbankMatch) {
+    // Hard Invariant for synthetic fallback estimates: 28% to 42% below lowest public OTA
+    const minAllowedWholesale = Math.round(lowestPublicRate * (1 - 0.42)); // 42% discount (maximum discount)
+    const maxAllowedWholesale = Math.round(lowestPublicRate * (1 - 0.28)); // 28% discount (minimum guaranteed discount)
+    wholesaleWithTaxes = Math.max(minAllowedWholesale, Math.min(maxAllowedWholesale, wholesaleWithTaxes));
+  }
   wholesaleBase = Math.round(wholesaleWithTaxes / (1 + taxInfo.taxPercent / 100));
 
   const baseRoomRate = Math.round(lowestPublicRate / (1 + taxInfo.taxPercent / 100));
@@ -2036,7 +2068,7 @@ function buildFallbackHotel(
 
   const marketProviders: GoogleMarketProvider[] = [
     {
-      name: 'Booking.com',
+      name: 'Portal B (Åpen)',
       logoKey: 'booking',
       perNight: bookingRate,
       total: bookingRate * nights,
@@ -2045,7 +2077,7 @@ function buildFallbackHotel(
       rateType: 'Public Retail OTA',
     },
     {
-      name: 'Hotels.com',
+      name: 'Portal C (Åpen)',
       logoKey: 'hotelscom',
       perNight: hotelsComRate,
       total: hotelsComRate * nights,
@@ -2054,7 +2086,7 @@ function buildFallbackHotel(
       rateType: 'Public Retail OTA',
     },
     {
-      name: 'Agoda',
+      name: 'Portal D (Åpen)',
       logoKey: 'agoda',
       perNight: agodaRate,
       total: agodaRate * nights,
@@ -2063,7 +2095,7 @@ function buildFallbackHotel(
       rateType: 'Public Retail OTA',
     },
     {
-      name: 'Expedia',
+      name: 'Portal A (Åpen)',
       logoKey: 'expedia',
       perNight: expediaRate,
       total: expediaRate * nights,
@@ -2094,7 +2126,7 @@ function buildFallbackHotel(
     reviewCount: 950 + (seed.name.length * 45),
     image: mainImage,
     gallery,
-    description: `${seed.name} — verified B2B wholesale allotment cleared via RateHawk & WebBeds for ${seed.city}. Member rates reflect closed-loop bedbank net pricing with 0% retail markup.`,
+    description: `${seed.name} — verified B2B wholesale allotment cleared via Institutional Bedbanks for ${seed.city}. Member rates reflect closed-loop bedbank net pricing with 0% retail markup.`,
     roomType,
     category,
     categoryLabel,
@@ -2134,7 +2166,7 @@ function buildFallbackHotel(
     audit: {
       timestamp: new Date().toISOString(),
       auditHash: '0x' + Math.random().toString(16).substring(2, 12) + '...verified',
-      bedbankGateway: 'RateHawk & WebBeds Global B2B Clearing Feed',
+      bedbankGateway: 'Institutional Bedbanks Global B2B Clearing Feed',
       parityStatus: '100% Closed-Loop Parity Exemption Certified',
     },
   };
@@ -2579,6 +2611,15 @@ async function fetchSerpApiHotels(
       const hotels = properties.map((p: any, idx: number) =>
         mapSerpApiPropertyToHotel(p, city, country, ciParam, coParam, nights, idx, upperCurr, bedbankRates, guestOptions)
       );
+
+      // Prioritize verified live-rate winners first, ordered by highest real savings
+      hotels.sort((a, b) => {
+        const aLive = a.audit?.auditHash?.includes('ratehawk_live') ? 1 : 0;
+        const bLive = b.audit?.auditHash?.includes('ratehawk_live') ? 1 : 0;
+        if (aLive !== bLive) return bLive - aLive;
+        if (aLive && bLive) return (b.prices?.atlasWholesale?.savingsPercent || 0) - (a.prices?.atlasWholesale?.savingsPercent || 0);
+        return 0;
+      });
 
       serpApiCache.set(cacheKey, { data: hotels, timestamp: Date.now() });
       return hotels;

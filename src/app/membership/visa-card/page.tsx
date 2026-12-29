@@ -69,7 +69,7 @@ export default function VisaCardPage() {
     {
       id: 'tx-price-drop-1',
       merchant: 'Autonomous Price-Drop Refund (Bellagio Las Vegas)',
-      category: 'Pruvo Sentinel Re-Booker',
+      category: 'Price-Drop Sentinel Sentinel Re-Booker',
       date: '2026-08-24',
       amount: +168.00,
       cashbackEarned: 0,
@@ -337,7 +337,7 @@ export default function VisaCardPage() {
                       168.00,
                       'Autonomous Price-Drop Refund (Bellagio Las Vegas)',
                       '🛡️ $168.00 Price-Drop Refund',
-                      'Pruvo Sentinel Re-Booker'
+                      'Price-Drop Sentinel Sentinel Re-Booker'
                     )
                   }
                   className="w-full text-left p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-all flex items-center justify-between text-xs"
@@ -355,7 +355,7 @@ export default function VisaCardPage() {
                       650.00,
                       'EU261 Flight Delay Legal Payout (LH442 Lufthansa)',
                       '⚖️ $650.00 Flight Delay Claim Payout',
-                      'AirHelp Legal Enforcement'
+                      'ATLAS Flight Guardian Enforcement'
                     )
                   }
                   className="w-full text-left p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-all flex items-center justify-between text-xs"

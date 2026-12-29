@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireActiveMemberForBooking } from '@/lib/cugGuard';
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
+    const guard = await requireActiveMemberForBooking(req, body);
+    if (!guard.allowed && guard.response) {
+      return guard.response;
+    }
+
     const { userId, hotelId, roomId, nights, guests } = body;
 
     if (!userId || !hotelId || !roomId) {

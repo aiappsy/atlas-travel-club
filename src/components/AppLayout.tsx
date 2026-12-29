@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Navbar from '@/components/Navbar';
+import PreviewBanner from '@/components/PreviewBanner';
 import Sidebar from '@/components/Sidebar';
 import Footer from '@/components/Footer';
 import AITravelConcierge from '@/components/AITravelConcierge';
@@ -31,6 +32,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       >
         {/* Top Navbar */}
         <Navbar />
+
+        {/* CUG Free Preview Status Bar */}
+        <PreviewBanner />
 
         {/* Main Content */}
         <main className="flex-1 w-full min-w-0">

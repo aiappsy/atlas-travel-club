@@ -90,8 +90,8 @@ export default function PrivacyPolicyPage() {
             <ul className="list-disc pl-5 space-y-1 text-slate-600">
               <li>
                 {locale === 'no'
-                  ? 'B2B Bedbanks & GDS-nettverk: Overføring av gjestenavn til hotellets resepsjon (RateHawk, WebBeds, Amadeus).'
-                  : 'B2B Bedbanks & GDS Networks: Transmitting guest names to hotel front desks for voucher redemption (RateHawk, WebBeds, Amadeus).'}
+                  ? 'B2B Bedbanks & GDS-nettverk: Overføring av gjestenavn til hotellets resepsjon (institutional bedbanks, institutional bedbanks, Global GDS).'
+                  : 'B2B Bedbanks & GDS Networks: Transmitting guest names to hotel front desks for voucher redemption (institutional bedbanks, institutional bedbanks, Global GDS).'}
               </li>
               <li>
                 {locale === 'no'
@@ -101,7 +101,7 @@ export default function PrivacyPolicyPage() {
               <li>
                 {locale === 'no'
                   ? 'Kravsadministratorer: Behandling av flyforsinkelser for EU261-utbetalinger.'
-                  : 'Legal Claims Administrators: Flight delay routing for EU261 compensation (AirHelp).'}
+                  : 'Legal Claims Administrators: Flight delay routing for EU261 compensation (Statutory EU261 Concierge).'}
               </li>
             </ul>
           </section>

@@ -229,7 +229,7 @@ export default function MyTripsPage() {
                     <div className="font-mono text-base font-black text-emerald-700 mt-1">
                       +{formatPrice(booking.totalSaved)}
                     </div>
-                    <div className="text-[11px] text-emerald-800 mt-0.5">vs. Booking.com / Expedia</div>
+                    <div className="text-[11px] text-emerald-800 mt-0.5">vs. Major Commercial Portals</div>
                   </div>
                 </div>
 
@@ -296,6 +296,108 @@ export default function MyTripsPage() {
             </div>
           </div>
         )}
+
+        {/* Door-to-Door Trip Hub (0% Setup Partner & Concierge Tools) */}
+        <div className="mt-12 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div>
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600">
+                {locale === 'no' ? 'Sømløs reise fra dør til dør' : 'Door-to-Door Trip Hub'}
+              </span>
+              <h2 className="text-xl font-black text-slate-900">
+                {locale === 'no' ? 'Reiseassistanse & tilleggstjenester' : 'Trip Protection & Arrival Services'}
+              </h2>
+            </div>
+            <span className="text-xs text-slate-500 font-medium">
+              {locale === 'no' ? 'Ingen påslag • Alt samlet på ett sted' : 'Zero club markup • Managed in one hub'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="text-xs font-black uppercase tracking-wider text-sky-700">
+                  {locale === 'no' ? 'Flyplasstransfer (370+ byer)' : 'Airport Meet & Greet (370+ Cities)'}
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {locale === 'no'
+                    ? 'Fastpris på henting i ankomsthallen med flyovervåkning og engelsktalende sjåfør.'
+                    : 'Fixed-price arrival pickup with live flight monitoring and vetted English-speaking drivers.'}
+                </p>
+              </div>
+              {process.env.NEXT_PUBLIC_WELCOME_PICKUPS_WIDGET_URL ? (
+                <a
+                  href={process.env.NEXT_PUBLIC_WELCOME_PICKUPS_WIDGET_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all"
+                >
+                  <span>{locale === 'no' ? 'Bestill flyplasstransfer' : 'Book Airport Transfer'}</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
+                </a>
+              ) : (
+                <button
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent('open-concierge', {
+                        detail: {
+                          prompt:
+                            locale === 'no'
+                              ? 'Jeg ønsker fastpris på flyplasstransfer (Meet & Greet) til hotellet mitt.'
+                              : 'I need a fixed-price airport Meet & Greet transfer to my hotel.',
+                        },
+                      })
+                    )
+                  }
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all cursor-pointer"
+                >
+                  <span>{locale === 'no' ? 'Be om flyplasstransfer' : 'Request Arrival Transfer'}</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
+                </button>
+              )}
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="text-xs font-black uppercase tracking-wider text-emerald-700">
+                  {locale === 'no' ? 'EU261 Flykompensasjon (0 % gebyr)' : 'EC 261 Flight Claims (0% Fee)'}
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {locale === 'no'
+                    ? 'Sjekk forsinkede fly (siste 3 år), generer ferdig kravbrev med værbevis eller eskaler med ett klikk.'
+                    : 'Verify delayed flights (3 yrs retroactive), download demand + rebuttal letters, or escalate in 1 click.'}
+                </p>
+              </div>
+              <Link
+                href="/flight-claims"
+                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all"
+              >
+                <span>{locale === 'no' ? 'Åpne EU261-assistent' : 'Open Flight Claims Hub'}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="text-xs font-black uppercase tracking-wider text-indigo-700">
+                  {locale === 'no' ? 'Global eSIM & mobildata' : 'Global Travel eSIM'}
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {locale === 'no'
+                    ? 'Unngå dyre roamingkostnader — aktiver lokal mobildata før du lander.'
+                    : 'Avoid expensive roaming charges — activate local 5G data before landing.'}
+                </p>
+              </div>
+              <Link
+                href="/esim"
+                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all"
+              >
+                <span>{locale === 'no' ? 'Se eSIM-pakker' : 'View eSIM Options'}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Member Travel DNA Profile Modal */}

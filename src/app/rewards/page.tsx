@@ -242,23 +242,23 @@ export default function RewardsPage() {
                 </div>
                 <div>
                   <div className="text-sm font-bold text-slate-900">
-                    {isNo ? 'Atlas Hotellopphold' : 'Atlas Hotel Breaks'}
+                    {isNo ? 'Globale Engroshoteller' : 'Global Wholesale Hotels'}
                   </div>
                   <div className="text-xs text-slate-500 mt-1">
                     {isNo
-                      ? 'Bo gratis på 1 500 kvalitetshoteller for 2 personer. Dere betaler kun for maten på hotellet.'
-                      : 'Complimentary double room stays for 2 at 1,500 curated partner hotels. Pay only for on-site dining.'}
+                      ? 'Bruk opptjente og klarerte poeng direkte mot over 1,2 millioner hoteller til ren engrospris.'
+                      : 'Redeem cleared Vault points directly toward over 1.2 million global hotels at net wholesale rates.'}
                   </div>
                 </div>
               </div>
 
               <div className="pt-2 border-t border-purple-200/50 flex items-center justify-between">
-                <span className="text-xs font-black text-purple-900">0 kr rompris</span>
+                <span className="text-xs font-black text-purple-900">0 % påslag</span>
                 <Link
-                  href="/hotel-breaks"
+                  href="/hotels"
                   className="inline-flex items-center gap-1 text-xs font-bold text-purple-700 hover:text-purple-900"
                 >
-                  <span>{isNo ? 'Hent pass' : 'Claim'}</span>
+                  <span>{isNo ? 'Søk hotell' : 'Search Hotels'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -272,7 +272,7 @@ export default function RewardsPage() {
                 </div>
                 <div>
                   <div className="text-sm font-bold text-slate-900">
-                    {isNo ? 'DragonPass Lounger' : 'DragonPass Lounges'}
+                    {isNo ? 'VIP-flyplasslounger' : 'VIP Airport Lounges'}
                   </div>
                   <div className="text-xs text-slate-500 mt-1">
                     {isNo

@@ -102,7 +102,7 @@ export default function GoogleMarketAuditModal({
         }
         if (matched.prices?.lowestOta) {
           setLiveLowestAllIn(matched.prices.lowestOta.perNight);
-          setLiveLowestProvider(matched.prices.lowestOta.provider || 'Booking.com');
+          setLiveLowestProvider(matched.prices.lowestOta.provider || 'Public Retail Portal');
         }
         if (matched.prices?.atlasWholesale) {
           setLiveAtlasWholesale(matched.prices.atlasWholesale);
@@ -153,7 +153,7 @@ export default function GoogleMarketAuditModal({
 
   // Public Benchmark Rate (All-Inclusive of taxes from Google Hotels / Live OTA)
   const publicAllInPerNight = liveLowestAllIn ?? hotel.prices.lowestOta?.perNight ?? hotel.prices.expedia?.perNight ?? 350;
-  const lowestProvider      = liveLowestProvider ?? hotel.prices.lowestOta?.provider ?? 'Booking.com';
+  const lowestProvider      = liveLowestProvider ?? hotel.prices.lowestOta?.provider ?? 'Public Retail Portal';
   const publicAllInTotal    = publicAllInPerNight * stayNights;
 
   // Base Room Rate & Taxes: Always derived directly from active publicAllInPerNight to guarantee taxes are strictly positive
@@ -203,16 +203,16 @@ export default function GoogleMarketAuditModal({
     (hotel.marketProviders && hotel.marketProviders.length > 0
       ? hotel.marketProviders
       : [
-          { name: 'Expedia',      logoKey: 'expedia',   perNight: Math.round(publicAllInPerNight * 0.97), total: Math.round(publicAllInPerNight * 0.97) * stayNights, verifyUrl: hotel.prices.expedia.verifyUrl,    isLowest: false },
-          { name: 'Booking.com',  logoKey: 'booking',   perNight: publicAllInPerNight,                    total: publicAllInTotal,                                     verifyUrl: hotel.prices.booking.verifyUrl,    isLowest: true },
-          { name: 'Hotels.com',   logoKey: 'hotelscom', perNight: Math.round(publicAllInPerNight * 0.99), total: Math.round(publicAllInPerNight * 0.99) * stayNights, verifyUrl: hotel.prices.hotelsCom.verifyUrl,  isLowest: false },
-          { name: 'Agoda',        logoKey: 'agoda',     perNight: Math.round(publicAllInPerNight * 1.04), total: Math.round(publicAllInPerNight * 1.04) * stayNights, verifyUrl: hotel.prices.agoda.verifyUrl,      isLowest: false },
+          { name: 'Public Portal A',      logoKey: 'portal_a',   perNight: Math.round(publicAllInPerNight * 0.97), total: Math.round(publicAllInPerNight * 0.97) * stayNights, verifyUrl: hotel.prices.expedia.verifyUrl,    isLowest: false },
+          { name: 'Public Portal B',  logoKey: 'portal_b',   perNight: publicAllInPerNight,                    total: publicAllInTotal,                                     verifyUrl: hotel.prices.booking.verifyUrl,    isLowest: true },
+          { name: 'Public Portal C',   logoKey: 'portal_c', perNight: Math.round(publicAllInPerNight * 0.99), total: Math.round(publicAllInPerNight * 0.99) * stayNights, verifyUrl: hotel.prices.hotelsCom.verifyUrl,  isLowest: false },
+          { name: 'Public Portal D',        logoKey: 'portal_d',     perNight: Math.round(publicAllInPerNight * 1.04), total: Math.round(publicAllInPerNight * 1.04) * stayNights, verifyUrl: hotel.prices.agoda.verifyUrl,      isLowest: false },
         ]);
 
   const providers: GoogleMarketProvider[] = rawProviders.filter(p => !isExcludedOta(p.name));
 
   const bookingProvider = providers.find(p => p.name.toLowerCase().includes('booking')) || providers[0] || {
-    name: 'Booking.com',
+    name: 'Public Portal B',
     verifyUrl: hotel.prices.booking?.verifyUrl || hotel.prices.expedia?.verifyUrl || googleHotelsDirectUrl,
   };
 
@@ -314,7 +314,7 @@ export default function GoogleMarketAuditModal({
         {/* ── THE 2-COLUMN INSTANT TRUTH CARD ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
           
-          {/* LEFT: Public Retail (Booking.com / Expedia) */}
+          {/* LEFT: Public Retail (Public Retail Portal / Public Retail Portal) */}
           <div className="p-6 rounded-3xl bg-white border border-slate-200 flex flex-col justify-between shadow-sm">
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -451,7 +451,7 @@ export default function GoogleMarketAuditModal({
                 : `${showAllProviders ? 'Hide' : 'Inspect'} verified public OTA rates (${providers.length})`}
             </span>
             <div className="flex items-center gap-1.5 text-slate-500">
-              <span className="text-[11px]">Booking.com, Expedia, Hotels.com, Agoda</span>
+              <span className="text-[11px]">major commercial retail portals and middlemen</span>
               {showAllProviders ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </div>
           </button>
@@ -512,8 +512,8 @@ export default function GoogleMarketAuditModal({
                 new CustomEvent('open-concierge', {
                   detail: {
                     prompt: isNo
-                      ? `Forklar hvorfor prisene på Booking.com eller Expedia kan avvike fra grossistprisen for ${hotel.name} i ${hotel.city}.`
-                      : `Explain why OTA prices on Booking.com or Expedia might differ from the Google Hotels lowest rate for ${hotel.name} in ${hotel.city}.`,
+                      ? `Forklar hvorfor prisene på Public Retail Portal eller Public Retail Portal kan avvike fra grossistprisen for ${hotel.name} i ${hotel.city}.`
+                      : `Explain why OTA prices on Public Retail Portal or Public Retail Portal might differ from the Google Hotels lowest rate for ${hotel.name} in ${hotel.city}.`,
                     hotelContext: {
                       id: hotel.id,
                       name: hotel.name,

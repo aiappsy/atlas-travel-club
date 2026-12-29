@@ -58,7 +58,7 @@ export default function LuxuryHomePage() {
                   <div className="text-lg sm:text-xl font-bold text-emerald-600 font-mono mt-0.5">
                     {formatPrice(user.lifetimeSavings || 1480)}
                   </div>
-                  <div className="text-[10px] text-slate-400">vs. Booking.com</div>
+                  <div className="text-[10px] text-slate-400">vs. commercial booking portals</div>
                 </div>
 
                 <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
@@ -212,12 +212,12 @@ export default function LuxuryHomePage() {
               <span>{locale === 'no' ? 'Eksklusive Medlemsfordeler' : 'Member-Exclusive Liquidation Deals'}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              {locale === 'no' ? 'Spesialavtaler for ferieleiligheter og spa' : 'Curated Condo Weeks & Spa Escapes'}
+              {locale === 'no' ? 'Spesialavtaler for ferieleiligheter og engroshoteller' : 'Curated Condo Weeks & Wholesale Hotels'}
             </h2>
             <p className="text-sm text-slate-600 mt-1 max-w-2xl">
               {locale === 'no'
-                ? 'Gjennom lukkede overskuddsavtaler gir vi medlemmene tilgang til hele ferieleiligheter til fast lavpris og gratis hotellopphold.'
-                : 'Through closed surplus allotment agreements, members access 7-night whole-condo stays and complimentary hotel room lodging.'}
+                ? 'Gjennom lukkede grossistavtaler gir vi medlemmene tilgang til hele ferieleiligheter til fast lavpris og over 1,2 millioner hoteller til ren netto innkjøpspris.'
+                : 'Through closed wholesale agreements, members access 7-night whole-condo stays and over 1.2 million global hotels at net institutional rates.'}
             </p>
           </div>
           <div className="text-xs text-slate-500 font-medium">
@@ -287,28 +287,28 @@ export default function LuxuryHomePage() {
             </div>
           </div>
 
-          {/* Card 2: Atlas Hotel Breaks */}
+          {/* Card 2: Global Wholesale Hotels */}
           <div className="group relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
             <div className="relative h-56 sm:h-64 overflow-hidden">
               <img
                 src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80"
-                alt="Atlas Hotel Breaks"
+                alt="Global Wholesale Hotels"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
               <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-emerald-600/90 backdrop-blur-md text-white text-[11px] font-black uppercase tracking-wider">
-                {locale === 'no' ? '0 kr Rompris' : '$0 Room Rate'}
+                {locale === 'no' ? '0 % Påslag' : '0% Markup'}
               </div>
               <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-[11px] font-bold border border-white/20">
-                {locale === 'no' ? 'Europeisk Hotellallotment' : 'European Hospitality Allotment'}
+                {locale === 'no' ? 'Direkte Grossistnettverk' : 'Institutional Bedbank Feed'}
               </div>
               <div className="absolute bottom-4 left-4 right-4 text-white">
-                <div className="text-xs font-bold text-amber-300 uppercase tracking-wider">Atlas Hotel Breaks</div>
+                <div className="text-xs font-bold text-amber-300 uppercase tracking-wider">Atlas Wholesale Hotels</div>
                 <div className="text-2xl font-black">
-                  {locale === 'no' ? 'Gratis hotellopphold for 2 personer' : 'Complimentary Hotel Stay for 2'}
+                  {locale === 'no' ? 'Over 1,2 millioner hoteller til nettopris' : '1.2M+ Hotels at Raw Wholesale Net Rates'}
                 </div>
                 <div className="text-xs text-slate-300 mt-0.5">
-                  {locale === 'no' ? 'Betal kun hotellets faste halvpensjon (€35–€60/pers/dag) ved utsjekk' : 'Pay only fixed half-board (€35–€60/guest/day) at checkout'}
+                  {locale === 'no' ? 'Lukkede CUG-medlemspriser uten forbrukerpåslag' : 'Closed User Group (CUG) wholesale rates with zero retail markup'}
                 </div>
               </div>
             </div>
@@ -317,31 +317,31 @@ export default function LuxuryHomePage() {
               <div className="space-y-2">
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {locale === 'no'
-                    ? 'Nyt 2–4 netter på håndplukkede kvalitetshoteller i Alpene, Dolomittene, Schwarzwald, Provence eller Toscana. Rommet er 0 kr på hotellregningen – du betaler kun for lokal gourmetfrokost og middag ved utsjekk.'
-                    : 'Experience 2–4 nights at handpicked partner hotels across the Alps, Black Forest, Provence, or Tuscany. Room charge is $0—you only pay the published half-board dining package directly to the hotel.'}
+                    ? 'Bestill hoteller og 5-stjerners resorter over hele verden direkte fra institusjonelle B2B-grossister. Vi legger på 0 kr i fortjeneste og overvåker prisen automatisk helt frem til innsjekk.'
+                    : 'Book city hotels and 5-star resorts worldwide directly through institutional B2B bedbanks. We add zero retail markup and automatically monitor for rate drops right up until check-in.'}
                 </p>
 
                 <div className="grid grid-cols-2 gap-2 pt-2 text-xs">
                   <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span className="font-semibold text-slate-800">{locale === 'no' ? 'Sparer over 6 700 kr' : 'Save $650+ vs Booking'}</span>
+                    <span className="font-semibold text-slate-800">{locale === 'no' ? 'Opptil 40 % lavere pris' : 'Save up to 40% vs Retail'}</span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span className="font-semibold text-slate-800">{locale === 'no' ? 'Offisielt innsjekkingsbevis' : 'Official Check-In Certificate'}</span>
+                    <span className="font-semibold text-slate-800">{locale === 'no' ? 'Automatisk prisfall-vakt' : 'Automated Price-Drop Guard'}</span>
                   </div>
                 </div>
               </div>
 
               <div className="pt-2 flex items-center justify-between border-t border-slate-100">
                 <div className="text-xs text-slate-500">
-                  <span className="font-bold text-slate-900">0 kr</span> / rom (500 poeng)
+                  <span className="font-bold text-slate-900">0 %</span> {locale === 'no' ? 'påslag' : 'markup'}
                 </div>
                 <Link
-                  href="/hotel-breaks"
+                  href="/hotels"
                   className="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-sm transition-all flex items-center gap-1.5"
                 >
-                  <span>{locale === 'no' ? 'Utforsk hotellopphold' : 'Explore Hotel Breaks'}</span>
+                  <span>{locale === 'no' ? 'Søk engroshoteller' : 'Search Wholesale Hotels'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -391,7 +391,7 @@ export default function LuxuryHomePage() {
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
                   {locale === 'no'
                     ? 'Det eksklusive betalingskortet for kvalitetsbevisste reisende. 0 % valutapåslag ved betaling i utlandet, adgang til over 1 300 VIP-flyplasslounger og direkte opptjening av reisekreditter.'
-                    : 'The definitive physical card for discerning global travelers. Engineered for sovereign mobility featuring 0% FX interbank spread, 1,300+ DragonPass lounges, and seamless Rewards Vault redemption.'}
+                    : 'The definitive physical card for discerning global travelers. Engineered for sovereign mobility featuring 0% FX interbank spread, 1,300+ VIP Lounge Network lounges, and seamless Rewards Vault redemption.'}
                 </p>
               </div>
 
@@ -414,8 +414,8 @@ export default function LuxuryHomePage() {
                   </div>
                   <div className="text-xs text-slate-300 leading-relaxed">
                     {locale === 'no'
-                      ? 'Inkludert DragonPass-tilgang og prioritert sikkerhetskontroll (Fast Track).'
-                      : 'Built-in DragonPass VIP privileges and fast-track airport security escort.'}
+                      ? 'Inkludert global VIP-loungetilgang og prioritert sikkerhetskontroll (Fast Track).'
+                      : 'Built-in global VIP lounge privileges and fast-track airport security escort.'}
                   </div>
                 </div>
 
@@ -548,7 +548,7 @@ export default function LuxuryHomePage() {
             <p className="text-xs text-slate-500 mt-1 leading-relaxed">
               {locale === 'no'
                 ? 'Direkte flybooking til nettopris (NDC) med 0 kr i billettpåslag og EU261-passasjervern.'
-                : 'Duffel NDC flight engine with 0% markup and built-in EU261 delay protection.'}
+                : 'Direct Airline NDC flight engine with 0% markup and built-in EU261 delay protection.'}
             </p>
           </Link>
 
@@ -594,8 +594,8 @@ export default function LuxuryHomePage() {
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               {locale === 'no'
-                ? 'Koblet direkte til store grossister (WebBeds, RateHawk) for ekte innkjøpspriser uten fordyrende OTA-påslag.'
-                : 'Direct connection to major B2B bedbanks (WebBeds, RateHawk) for raw wholesale rates without OTA advertising markup.'}
+                ? 'Koblet direkte til store grossister (institutional bedbanks, institutional bedbanks) for ekte innkjøpspriser uten fordyrende OTA-påslag.'
+                : 'Direct connection to major B2B bedbanks (institutional bedbanks, institutional bedbanks) for raw wholesale rates without OTA advertising markup.'}
             </p>
           </div>
 
@@ -609,7 +609,7 @@ export default function LuxuryHomePage() {
             <p className="text-xs text-slate-600 leading-relaxed">
               {locale === 'no'
                 ? 'Direkte tilgang til flyselskapenes egne nettopriser uten provisjonspåslag eller skjulte billettgebyrer.'
-                : 'Direct access to official airline net fares via Duffel NDC with 0% retail markup and automated EU261 flight protection.'}
+                : 'Direct access to official airline net fares via Direct Airline NDC with 0% retail markup and automated EU261 flight protection.'}
             </p>
           </div>
 

@@ -1,12 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { duffelProvider } from '@/lib/providers/duffel';
 import { registerFlightWithGuardian } from '@/lib/flightGuardianBridge';
+import { requireActiveMemberForBooking } from '@/lib/cugGuard';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+    const guard = await requireActiveMemberForBooking(request, body);
+    if (!guard.allowed && guard.response) {
+      return guard.response;
+    }
+
     const { offerId, passenger, paymentMethod } = body;
 
     if (!offerId) {

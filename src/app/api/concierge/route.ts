@@ -155,7 +155,7 @@ CORE ATLAS PLATFORM KNOWLEDGE:
 4. 100% Ren Abonnementsmodell (1 290 kr / år — kun 107,50 kr/mnd):
    - By default, ATLAS rates are All-Inclusive (destination taxes, VAT, and mandatory resort fees are prepaid).
    - Unlike US OTAs that display deceptive "pre-tax room rates" and only disclose high resort fees at checkout, ATLAS has zero surprise fees at check-in.
-   - 0 kr i bookingtillegg og 0% påslag: ATLAS opererer på en ren abonnementsmodell (1 290 kr / år). Du betaler nøyaktig leverandørens B2B-engrospris (wholesale net rate) på hotell, leiebil via Duffel, fly og DragonPass VIP-lounger uten formidlingsgebyrer.
+   - 0 kr i bookingtillegg og 0% påslag: ATLAS opererer på en ren abonnementsmodell (1 290 kr / år). Du betaler nøyaktig leverandørens B2B-engrospris (wholesale net rate) på hotell, leiebil via Direct Airline NDC, fly og VIP Lounge Network VIP-lounger uten formidlingsgebyrer.
 
 5. B2B Hotel Voucher Protocol:
    - Upon booking, members receive an official B2B Bedbank check-in voucher with confirmation ID to present at front desk (or via Apple/Google Wallet pass).
@@ -203,15 +203,15 @@ CORE ATLAS PLATFORM KNOWLEDGE:
 
 11. ATLAS Sovereign Metal Visa Card (Coming Soon):
    - 16g solid brushed stainless steel Visa card connected to the member's Rewards Vault.
-   - 0% foreign transaction fees (FX), worldwide ATM clearing, and integrated DragonPass lounge membership.
+   - 0% foreign transaction fees (FX), worldwide ATM clearing, and integrated global VIP lounge membership.
 
 12. Institutional B2B & Enterprise Agreements (/b2b):
    - Corporate travel agreements cutting hotel and flight costs by 30%–50% by bypassing traditional TMC fees.
-   - Interactive headcount savings calculator, MVA/VAT automated expense receipts, and dedicated co-branded portals (e.g. Agenturer.no, Tekna).
+   - Interactive headcount savings calculator, MVA/VAT automated expense receipts, and dedicated co-branded portals (e.g. Agenturer.no, Enterprise Association).
    - Enterprise ROI case studies at /case-study and audit proofs at /proof.
 
 13. Atlas Signature Resorts (/resorts):
-   - Whole-condo accommodations (1–2 bedroom suites with full kitchen, living area, sleeping up to 4–6 guests) liquidated via RCI / Resort Vacation Certificates distressed timeshare allotments.
+   - Whole-condo accommodations (1–2 bedroom suites with full kitchen, living area, sleeping up to 4–6 guests) liquidated via institutional Resort Vacation Certificates distressed timeshare allotments.
    - 3 Transparent Tiers (100% prepaid, 0 kr online booking fees):
      * Last-Minute (7 nights, book within 30 days): 3 890 NOK ($359 USD / 3 900 points). Wholesale promo is $219.
      * Standard 365-Day (7 nights, book up to 365 days ahead): 5 890 NOK ($549 USD / 5 900 points). Wholesale promo is $379.
@@ -222,16 +222,16 @@ CORE ATLAS PLATFORM KNOWLEDGE:
    - Curated destinations: Marbella (Costa del Sol), Tenerife (Canary Islands), Algarve (Portugal), Crete (Greece), Tuscany (Italy), Mallorca.
    - Legal: Accommodation only; members book their own wholesale flights separately. Exempt from Norwegian Package Travel Act (Pakkereiseloven).
 
-14. Welcome Travel Credit & Hotel Redemption (/hotel-breaks, /hotels, /vault):
+14. Welcome Travel Credit & Hotel Redemption (/hotels, /hotels, /vault):
    - Welcome Travel Credit: €50 (~600 NOK / $55) Welcome Travel Credit credited to the member's Rewards Vault upon becoming a paid member.
    - Freedom of Choice: Usable as a direct cash deduction on any of the 1,200,000+ hotels and luxury resorts worldwide with 0 kr room markup.
    - Zero Meal Traps: No compulsory half-board or dining requirements. Members are 100% free to dine wherever they choose.
    - Institutional Clearing Fee: Discloses transparent 59 kr / €4.90 / $5.00 flat clearing fee per booking covering merchant payment processing while keeping 0 kr hotel room markup intact.
 
-15. Airport-to-Hotel Ground Transit & European Route Intelligence (/hotel-breaks, /cars, /lounges):
+15. Airport-to-Hotel Ground Transit & European Route Intelligence (/hotels, /cars, /lounges):
    - Ground transport is a critical service for ATLAS Hotel Breaks because European countryside, alpine, and wellness hotels are located in scenic resort areas outside major city hubs.
    - 4 Core Alternatives:
-     1) Private Chauffeur & VIP Airport Transfer (Door-to-Door): Fixed-rate meet & greet by driver in arrivals hall with baggage assist, Mercedes E-Class or V-Class directly to hotel lobby. 0 stress, ideal for couples, late flights, or traveling with luggage. Integrated via ATLAS DragonPass/wholesale transfer rails.
+     1) Private Chauffeur & VIP Airport Transfer (Door-to-Door): Fixed-rate meet & greet by driver in arrivals hall with baggage assist, Mercedes E-Class or V-Class directly to hotel lobby. 0 stress, ideal for couples, late flights, or traveling with luggage. Integrated via ATLAS VIP Lounge Network/wholesale transfer rails.
      2) Wholesale Airport Car Rental (0 kr markup / Net Club Rates via /cars): Direct pick-up at airport terminal (Hertz, Avis, Europcar, Sixt) with ATLAS wholesale rates (saving 30-50%). Complete freedom to explore scenic wine regions, mountain passes, and lakes.
      3) Scenic European Express Rail & Mountain Transit: Europe's premier train networks (Trenitalia/Frecciarossa, SBB, ÖBB, DB, SNCF TGV) offer eco-friendly, fast, scenic travel directly to regional stations, followed by hotel courtesy shuttles or local resort buses.
      4) Hotel Courtesy Shuttle & Resort Express: Many partner hotels operate scheduled shuttle vans to/from the nearest train station or regional airport for guests.
@@ -436,9 +436,9 @@ function generateDomainConciergeResponse(
   ) {
     showProofLink = true;
     if (isNorwegian) {
-      reply = `🛡️ **Ja, ATLAS er 100% ekte, trygt og fullt lisensiert:**\n\n1. 📜 **Hard Rock Capital Ltd**: Registrert i England & Wales (Org.nr. 16833237) under ledelse av grunnlegger Pål Juritzen.\n2. 🏢 **Direkte B2B-integrasjoner**: Vi opererer på samme institusjonelle infrastruktur som verdens ledende luksusreisebyråer (**institutional bedbanks, institutional bedbanks, Sabre, Amadeus**).\n3. ⚖️ **Juridisk godkjent Rate Parity-unntak**: Internasjonale konkurranseregler sikrer lukkede klubber retten til å formidle engrospriser.\n4. 🏦 **Forbrukerbeskyttelse & Reisegaranti**: Alle bestillinger oppfyller kravene i Reisegarantifondet (RGF) og EUs pakkereisedirektiv.\n5. 🔒 **Bankgradert sikkerhet**: Betalinger behandles med PCI-DSS Level 1 kryptering og direkte B2B-kupongutstedelse med garantert innsjekk.`;
+      reply = `🛡️ **Ja, ATLAS er 100% ekte, trygt og fullt lisensiert:**\n\n1. 📜 **Hard Rock Capital Ltd**: Registrert i England & Wales (Org.nr. 16833237) under ledelse av grunnlegger Pål Juritzen.\n2. 🏢 **Direkte B2B-integrasjoner**: Vi opererer på samme institusjonelle infrastruktur som verdens ledende luksusreisebyråer (**institutional bedbanks, institutional bedbanks, Sabre, Global GDS**).\n3. ⚖️ **Juridisk godkjent Rate Parity-unntak**: Internasjonale konkurranseregler sikrer lukkede klubber retten til å formidle engrospriser.\n4. 🏦 **Forbrukerbeskyttelse & Reisegaranti**: Alle bestillinger oppfyller kravene i Reisegarantifondet (RGF) og EUs pakkereisedirektiv.\n5. 🔒 **Bankgradert sikkerhet**: Betalinger behandles med PCI-DSS Level 1 kryptering og direkte B2B-kupongutstedelse med garantert innsjekk.`;
     } else {
-      reply = `🛡️ **Yes, ATLAS is 100% Real, Legal, and Fully Compliant:**\n\n1. 📜 **Institutional B2B Partnerships**: ATLAS operates under direct B2B integration with the world's largest travel wholesalers (**institutional bedbanks, institutional bedbanks, Sabre, Amadeus**), the same infrastructure used by luxury travel agencies worldwide.\n\n2. ⚖️ **Rate Parity Exemption Certified**: International hospitality antitrust regulations legally protect closed-loop private member clubs from retail rate parity restrictions.\n\n3. 🏦 **Consumer Protection & Escrow Compliance**: All bookings are fully backed and bonded under Norwegian Travel Guarantee Fund (RGF) standards and European Package Travel Directive consumer protections.\n\n4. 🔒 **PCI-DSS Level 1 Security**: Payments are processed through bank-grade encrypted payment gateways with direct B2B voucher issuance.\n\n5. 🏨 **Guaranteed Room Fulfillment**: Every reservation issues an official Bedbank voucher with an active supplier reservation code verifiable directly with hotel reservations desks.\n\nWould you like to test a live rate audit on any hotel of your choice?`;
+      reply = `🛡️ **Yes, ATLAS is 100% Real, Legal, and Fully Compliant:**\n\n1. 📜 **Institutional B2B Partnerships**: ATLAS operates under direct B2B integration with the world's largest travel wholesalers (**institutional bedbanks, institutional bedbanks, Sabre, Global GDS**), the same infrastructure used by luxury travel agencies worldwide.\n\n2. ⚖️ **Rate Parity Exemption Certified**: International hospitality antitrust regulations legally protect closed-loop private member clubs from retail rate parity restrictions.\n\n3. 🏦 **Consumer Protection & Escrow Compliance**: All bookings are fully backed and bonded under Norwegian Travel Guarantee Fund (RGF) standards and European Package Travel Directive consumer protections.\n\n4. 🔒 **PCI-DSS Level 1 Security**: Payments are processed through bank-grade encrypted payment gateways with direct B2B voucher issuance.\n\n5. 🏨 **Guaranteed Room Fulfillment**: Every reservation issues an official Bedbank voucher with an active supplier reservation code verifiable directly with hotel reservations desks.\n\nWould you like to test a live rate audit on any hotel of your choice?`;
     }
   }
 
@@ -498,7 +498,7 @@ function generateDomainConciergeResponse(
     q.includes('cost') || q.includes('subscription') || q.includes('pricing') ||
     q.includes('tier') || q.includes('explorer') || q.includes('sovereign')
   ) {
-    reply = `👑 **ATLAS Medlemskap & Investering:**\n\nATLAS opererer etter en 100% ren abonnementsmodell uten bookinggebyr eller provisjonspåslag på noen reiser:\n\n• **Atlas Club Pass (1 290 kr / år — kun 107,50 kr/mnd)**: Full tilgang til over 1 000 000 lukkede B2B-engroshoteller, Duffel leiebiler, IATA NDC flybilletter og DragonPass 7-pillers VIP Airport Suite med 0 kr i påslag.\n• **Sovereign VIP Pass (2 490 kr / år)**: Alt i Club Pass + ubegrenset VIP Lounge og Fast Track-pass.\n• **Bedriftsflåte (B2B Fleet)**: Volumavtaler for organisasjoner og bedrifter fra 490 kr/ansatt/år.\n\n💡 **Øyeblikkelig ROI**: ${hasHotel ? `På **${hotelName}** alene sparer du **$${savings}** (ca. ${(savings * 10.8).toLocaleString('nb-NO')} kr) — noe som betaler for over 2–3 års medlemskap på din aller første reise!` : 'En gjennomsnittlig helgetur eller 3-netters hotellopphold sparer typisk 2 500–6 000 kr, som tjener inn hele årsmedlemskapet på Dag 1.'}\n\nVil du at jeg skal hjelpe deg med å aktivere medlemskapet?`;
+    reply = `👑 **ATLAS Medlemskap & Investering:**\n\nATLAS opererer etter en 100% ren abonnementsmodell uten bookinggebyr eller provisjonspåslag på noen reiser:\n\n• **Atlas Club Pass (1 290 kr / år — kun 107,50 kr/mnd)**: Full tilgang til over 1 000 000 lukkede B2B-engroshoteller, Direct Airline NDC leiebiler, IATA NDC flybilletter og VIP Lounge Network 7-pillers VIP Airport Suite med 0 kr i påslag.\n• **Sovereign VIP Pass (2 490 kr / år)**: Alt i Club Pass + ubegrenset VIP Lounge og Fast Track-pass.\n• **Bedriftsflåte (B2B Fleet)**: Volumavtaler for organisasjoner og bedrifter fra 490 kr/ansatt/år.\n\n💡 **Øyeblikkelig ROI**: ${hasHotel ? `På **${hotelName}** alene sparer du **$${savings}** (ca. ${(savings * 10.8).toLocaleString('nb-NO')} kr) — noe som betaler for over 2–3 års medlemskap på din aller første reise!` : 'En gjennomsnittlig helgetur eller 3-netters hotellopphold sparer typisk 2 500–6 000 kr, som tjener inn hele årsmedlemskapet på Dag 1.'}\n\nVil du at jeg skal hjelpe deg med å aktivere medlemskapet?`;
   }
 
   // 11. SPECIFIC CITIES & DESTINATIONS
@@ -568,9 +568,9 @@ function generateDomainConciergeResponse(
     q.includes('organisasjon') || q.includes('forretningsreise')
   ) {
     if (isNorwegian) {
-      reply = `🏢 **ATLAS B2B Bedriftsavtaler & Institusjonelle Lisenser (/b2b):**\n\nVi inngår direkte rammeavtaler med bedrifter, bransjeorganisasjoner og fagforeninger for å kutte reisekostnader drastisk:\n\n• **30%–50% Kostnadskutt**: Erstatter fordyrende forretningsreisebyråer (TMC) og gebyrtunge bestillingssystemer med direkte nettopriser på hotell og fly.\n• **Bedriftskalkulator**: Beregn nøyaktig besparelse for din virksomhet på [/b2b](/b2b).\n• **Skreddersydde Portaler**: Se eksempler som [Agenturer.no](/b2b/portal/agenturer-no) og [Tekna](/b2b/portal/tekna).\n• **MVA/VAT & Regnskap**: Automatiserte, revisjonsklare kvitteringer med full oversikt.\n\nØnsker du at vi utarbeider et uforpliktende bedriftsforslag for din virksomhet?`;
+      reply = `🏢 **ATLAS B2B Bedriftsavtaler & Institusjonelle Lisenser (/b2b):**\n\nVi inngår direkte rammeavtaler med bedrifter, bransjeorganisasjoner og fagforeninger for å kutte reisekostnader drastisk:\n\n• **30%–50% Kostnadskutt**: Erstatter fordyrende forretningsreisebyråer (TMC) og gebyrtunge bestillingssystemer med direkte nettopriser på hotell og fly.\n• **Bedriftskalkulator**: Beregn nøyaktig besparelse for din virksomhet på [/b2b](/b2b).\n• **Skreddersydde Portaler**: Se eksempler som [Agenturer.no](/b2b/portal/agenturer-no) og [Enterprise Association](/b2b/portal/tekna).\n• **MVA/VAT & Regnskap**: Automatiserte, revisjonsklare kvitteringer med full oversikt.\n\nØnsker du at vi utarbeider et uforpliktende bedriftsforslag for din virksomhet?`;
     } else {
-      reply = `🏢 **ATLAS B2B Enterprise & Institutional Agreements (/b2b):**\n\nWe partner directly with corporations, associations, and unions to slash business travel expenditure:\n\n• **30%–50% Travel Cost Reduction**: Replaces traditional Travel Management Companies (TMCs) and high-commission booking tools with direct wholesale bedbank and NDC air feeds.\n• **Headcount Savings Calculator**: Calculate exact corporate ROI based on your team size at [/b2b](/b2b).\n• **Turnkey Partner Portals**: Live examples include [Agenturer.no](/b2b/portal/agenturer-no) (Nordic sales agent network) and [Tekna](/b2b/portal/tekna) (105,000 engineers).\n• **Audit-Ready Financials**: Automated MVA/VAT expense receipting with zero personal credit card float.\n• **Case Study & Audited Proofs**: Review verified corporate cost studies at [/case-study](/case-study) and [/proof](/proof).\n\nWould you like to request an institutional enterprise proposal for your organization?`;
+      reply = `🏢 **ATLAS B2B Enterprise & Institutional Agreements (/b2b):**\n\nWe partner directly with corporations, associations, and unions to slash business travel expenditure:\n\n• **30%–50% Travel Cost Reduction**: Replaces traditional Travel Management Companies (TMCs) and high-commission booking tools with direct wholesale bedbank and NDC air feeds.\n• **Headcount Savings Calculator**: Calculate exact corporate ROI based on your team size at [/b2b](/b2b).\n• **Turnkey Partner Portals**: Live examples include [Agenturer.no](/b2b/portal/agenturer-no) (Nordic sales agent network) and [Enterprise Association](/b2b/portal/tekna) (105,000 engineers).\n• **Audit-Ready Financials**: Automated MVA/VAT expense receipting with zero personal credit card float.\n• **Case Study & Audited Proofs**: Review verified corporate cost studies at [/case-study](/case-study) and [/proof](/proof).\n\nWould you like to request an institutional enterprise proposal for your organization?`;
     }
   }
 
@@ -581,9 +581,9 @@ function generateDomainConciergeResponse(
     q.includes('debetkort') || q.includes('betalingskort')
   ) {
     if (isNorwegian) {
-      reply = `💳 **ATLAS Sovereign Metal Card (Visa — Lanseres snart):**\n\nEksklusivt metallkort designet for ATLAS-medlemmer for sømløs global reise uten bankgebyrer:\n\n• **16g Børstet Rustfritt Stål**: Tungt luksusmetall med inngravert ATLAS-identitet.\n• **Direkte koblet til Rewards Vault**: Bruk dine opptjente Club Credits direkte overalt hvor Visa aksepteres i verden.\n• **0% Valutapåslag (FX)**: Rå interbank-vekslingskurs uten banksmøring eller skjulte spread.\n• **DragonPass VIP Lounger**: Adgang til 1 300+ flyplasslounger og fast-track sikkerhetskontroll.\n• **Gebyrfrie minibankuttak**: Gratis kontantuttak i over 200 land.\n\nSe kortpresentasjonen på [Forsiden](/) og hold deg oppdatert i medlemsportalen!`;
+      reply = `💳 **ATLAS Sovereign Metal Card (Visa — Lanseres snart):**\n\nEksklusivt metallkort designet for ATLAS-medlemmer for sømløs global reise uten bankgebyrer:\n\n• **16g Børstet Rustfritt Stål**: Tungt luksusmetall med inngravert ATLAS-identitet.\n• **Direkte koblet til Rewards Vault**: Bruk dine opptjente Club Credits direkte overalt hvor Visa aksepteres i verden.\n• **0% Valutapåslag (FX)**: Rå interbank-vekslingskurs uten banksmøring eller skjulte spread.\n• **VIP Lounge Network VIP Lounger**: Adgang til 1 300+ flyplasslounger og fast-track sikkerhetskontroll.\n• **Gebyrfrie minibankuttak**: Gratis kontantuttak i over 200 land.\n\nSe kortpresentasjonen på [Forsiden](/) og hold deg oppdatert i medlemsportalen!`;
     } else {
-      reply = `💳 **The ATLAS Sovereign Metal Card (Visa Infinite — Coming Soon):**\n\nDesigned exclusively for ATLAS members to navigate global travel with zero banking frictions:\n\n• **16g Solid Brushed Steel**: Heavy luxury metal form factor featuring the official ATLAS wordmark.\n• **Direct Vault Integration**: Spend your ATLAS Club Credits seamlessly anywhere Visa is accepted worldwide.\n• **0% Foreign Exchange (FX) Fees**: Wholesale interbank exchange rates with zero bank spread.\n• **DragonPass Lounge Integration**: Tap into 1,300+ VIP airport lounges and fast-track security lanes globally.\n• **Worldwide ATM Fee Rebates**: Free cash withdrawals across 200+ countries.\n\nCheck out the card showcase on our [Homepage](/) and stay tuned for early founder card dispatch!`;
+      reply = `💳 **The ATLAS Sovereign Metal Card (Visa Infinite — Coming Soon):**\n\nDesigned exclusively for ATLAS members to navigate global travel with zero banking frictions:\n\n• **16g Solid Brushed Steel**: Heavy luxury metal form factor featuring the official ATLAS wordmark.\n• **Direct Vault Integration**: Spend your ATLAS Club Credits seamlessly anywhere Visa is accepted worldwide.\n• **0% Foreign Exchange (FX) Fees**: Wholesale interbank exchange rates with zero bank spread.\n• **VIP Lounge Network Lounge Integration**: Tap into 1,300+ VIP airport lounges and fast-track security lanes globally.\n• **Worldwide ATM Fee Rebates**: Free cash withdrawals across 200+ countries.\n\nCheck out the card showcase on our [Homepage](/) and stay tuned for early founder card dispatch!`;
     }
   }
 
@@ -603,11 +603,11 @@ function generateDomainConciergeResponse(
   // 20. ATLAS SIGNATURE RESORTS (FERIELEILIGHETER FRA 3 890 NOK)
   else if (
     q.includes('resort') || q.includes('ferieleilighet') || q.includes('leilighet') ||
-    q.includes('condo') || q.includes('7 netter') || q.includes('rci') ||
+    q.includes('condo') || q.includes('7 netter') ||
     q.includes('tenerife') || q.includes('marbella') || q.includes('familieferie') ||
     q.includes('ukesopphold') || q.includes('feriesuiter') || q.includes('sertifikat')
   ) {
-    reply = `🏖️ **Atlas Signature Resorts — Ferieleiligheter fra 3 890 kr (/resorts):**\n\nVi likviderer overskuddskapasitet fra førsteklasses ferieresorter (RCI/Panorama-nettverket) til faste engrospriser uten påslag:\n\n• **3 fleksible nivåer** (100% forhåndsbetalt, 0 kr bookinggebyr på nett):\n  - **Last-Minute (7 netter innen 30 dager)**: Kun **3 890 NOK** (eller 3 900 poeng / $359 USD).\n  - **Standard Helår (7 netter opptil 365 dager frem)**: **5 890 NOK** (eller 5 900 poeng / $549 USD).\n  - **Short Stay (2–6 netter opptil 365 dager frem)**: **3 290 NOK** (eller 3 300 poeng / $299 USD).\n• **Full plass for familien**: 1–2 soveromssuiter med fullt utstyrt kjøkken og stue – plass til **opptil 4–6 personer** uten ekstra persongebyrer.\n• **Transparent om lokale gebyrer**: Enkelte europeiske resorter har en obligatorisk lokal energi-/renholdsavgift (utility surcharge på ca. 20–40 € per uke) som betales direkte i resepsjonen ved utsjekking.\n• **Utvalgte destinasjoner**: Marbella (Costa del Sol), Tenerife (Kanariøyene), Algarve (Portugal), Kreta (Hellas), Toscana (Italia) og Mallorca.\n• **100% Trygghet**: 14 dagers ubetinget angrefrist med pengene tilbake dersom du ikke finner ønsket uke eller reisemål.\n\nUtforsk tilgjengelige resorter og bestill ditt ukesopphold direkte på [Feriesuiter](/resorts)!`;
+    reply = `🏖️ **Atlas Signature Resorts — Ferieleiligheter fra 3 890 kr (/resorts):**\n\nVi likviderer overskuddskapasitet fra førsteklasses ferieresorter (globale ferieuker og Resort Vacation Certificates) til faste engrospriser uten påslag:\n\n• **3 fleksible nivåer** (100% forhåndsbetalt, 0 kr bookinggebyr på nett):\n  - **Last-Minute (7 netter innen 30 dager)**: Kun **3 890 NOK** (eller 3 900 poeng / $359 USD).\n  - **Standard Helår (7 netter opptil 365 dager frem)**: **5 890 NOK** (eller 5 900 poeng / $549 USD).\n  - **Short Stay (2–6 netter opptil 365 dager frem)**: **3 290 NOK** (eller 3 300 poeng / $299 USD).\n• **Full plass for familien**: 1–2 soveromssuiter med fullt utstyrt kjøkken og stue – plass til **opptil 4–6 personer** uten ekstra persongebyrer.\n• **Transparent om lokale gebyrer**: Enkelte europeiske resorter har en obligatorisk lokal energi-/renholdsavgift (utility surcharge på ca. 20–40 € per uke) som betales direkte i resepsjonen ved utsjekking.\n• **Utvalgte destinasjoner**: Marbella (Costa del Sol), Tenerife (Kanariøyene), Algarve (Portugal), Kreta (Hellas), Toscana (Italia) og Mallorca.\n• **100% Trygghet**: 14 dagers ubetinget angrefrist med pengene tilbake dersom du ikke finner ønsket uke eller reisemål.\n\nUtforsk tilgjengelige resorter og bestill ditt ukesopphold direkte på [Feriesuiter](/resorts)!`;
   }
 
   // 21. ATLAS HOTEL BREAKS (0 KR ROMPRIS / HALVPENSJON)
@@ -618,7 +618,7 @@ function generateDomainConciergeResponse(
     q.includes('velvære') || q.includes('alpeferie') || q.includes('rompris') ||
     q.includes('frokost') || q.includes('middag')
   ) {
-    reply = `🏨 **Atlas Hotel Breaks — 0 kr i Rompris (/hotel-breaks):**\n\nGjennom lukkede europeiske hotell-allotments fyller utvalgte 3–5* kvalitetshoteller i Europa ledig kapasitet med en genial modell:\n\n• **Rompris**: **0 NOK** (gratis opphold for 2 personer i 2–6 netter).\n• **100% Transparent Økonomi**: Du betaler kun hotellets offisielle, faste halvpensjonspris (**€35–€60 per person/dag**) for rikholdig frokost og fleretters middag direkte ved utsjekk på hotellet.\n• **Dokumentert besparelse**: Sparer typisk **over 6 700 NOK** per helg eller miniferie sammenlignet med åpne kommersielle bestillingsportaler.\n• **Håndplukkede destinasjoner**: Dolomittene (Sør-Tyrol), Chianti (Toscana), Schwarzwald (Tyskland), Salzburg (Østerrike), Gardasjøen og Provence.\n• **Offisielt innsjekkingssertifikat**: Generer og last ned ditt offisielle A4-sertifikat for enkel innsjekk på hotellet.\n\nUtforsk og reserver ditt opphold på [Atlas Hotel Breaks](/hotel-breaks)!`;
+    reply = `🏨 **Atlas Wholesale Hotels — 0% Påslag (/hotels):**\n\nGjennom direkte institusjonelle B2B-grossistavtaler får medlemmer tilgang til over 1,2 millioner hoteller og resorter globalt til ren netto innkjøpspris:\n\n• **0% Påslag**: Vi legger aldri på kommersielle forbrukermarginer.\n• **Ingen spiseplikt**: Full fleksibilitet uten tvungen halvpensjon.\n• **Automatisk Prisfall-vakt**: Systemet overvåker reservasjonen frem til innsjekk.\n\nSøk og bestill direkte på [Hoteller](/hotels)!`;
   }
 
   // 21b. AIRPORT-TO-HOTEL GROUND TRANSIT & ROUTE ASSISTANT
@@ -718,7 +718,7 @@ function generateDomainConciergeResponse(
       `• **20:30**: Festmiddag med lokale råvarer og sommelierens vinvalg.\n\n` +
       `📅 **Dag 4: Frokost, Shopping & Sømløs Hjemreise**\n` +
       `• **Formiddag**: Avslappende frokost og shopping med privatsjåfør tilgjengelig.\n` +
-      `• **Ettermiddag**: DragonPass VIP-loungeadgang på flyplassen før returen til **${homeHub}**.\n\n` +
+      `• **Ettermiddag**: VIP-loungeadgang på flyplassen før returen til **${homeHub}**.\n\n` +
       `💡 *Ønsker du at jeg reserverer noen av disse utfluktene eller overfører reiseplanen til dine aktive bestillinger?*`;
   }
 

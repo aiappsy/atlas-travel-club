@@ -97,10 +97,10 @@ export default function TermsOfServicePage() {
                 : 'Membership subscriptions (Digital Pass, Silver, Gold VIP, Platinum Nomad, and Corporate Fleet) are billed on an annual or monthly recurring basis. Your membership automatically renews unless canceled prior to the renewal date via the Member Portal or by contacting Member Concierge.'}
             </p>
             <p>
-              <strong>{locale === 'no' ? '30-dagers prisgaranti:' : '30-Day Rate Parity Guarantee:'}</strong>{' '}
+              <strong>{locale === 'no' ? '100% Verdigaranti (knyttet til gjennomført reise):' : '100% Money-Back Value Guarantee (Requires Active Booking & Travel):'}</strong>{' '}
               {locale === 'no'
-                ? 'Dersom du innen 30 dager finner en lavere åpen offentlig pris for et identisk rom og vilkår på Expedia eller Booking.com som ATLAS ikke slår, refunderer vi 100% av din årlige medlemskontingent.'
-                : 'If, within 30 days of joining, you find a lower publicly available retail rate for an identical room, dates, and cancellation terms on Expedia or Booking.com that ATLAS cannot beat at wholesale, ATLAS will refund 100% of your annual membership fee upon verification.'}
+                ? 'Garantien er strengt knyttet til aktiv bestilling og fullført reise. Dersom dine verifiserte engros-besparelser sammenlignet med åpne kommersielle bestillingsportaler (enten på ditt første 2+ netters hotellopphold eller samlet gjennom året) ikke overstiger den årlige medlemskontingenten, refunderer ATLAS 100% av medlemskontingenten. Garantien krever faktisk gjennomført reise.'
+                : 'The guarantee is strictly tied to completed travel through ATLAS. If the verified wholesale savings on completed bookings (either on the first 2+ night stay or cumulatively across the membership year) compared to major commercial retail booking portals do not exceed the annual membership fee, ATLAS refunds 100% of the membership fee. The guarantee cannot be claimed without booking and completing travel.'}
             </p>
           </section>
 
@@ -112,10 +112,10 @@ export default function TermsOfServicePage() {
                 : '4. Booking, Fulfillment & Check-In Vouchers'}
             </h2>
             <p>
-              <strong>{locale === 'no' ? 'Leverandørnettverk:' : 'Fulfillment:'}</strong>{' '}
+              <strong>{locale === 'no' ? 'Leverandørnettverk & Oppgjørsgebyr:' : 'Fulfillment & Institutional Clearing Fee:'}</strong>{' '}
               {locale === 'no'
-                ? 'Hotellbestillinger, villaer og flybilletter formidles gjennom direkte integrerte B2B Bedbanks, GDS-strømmer og partnernettverk (inkludert RateHawk, WebBeds og Amadeus).'
-                : 'Hotel bookings, luxury villas, nomad colivings, and jet charters are fulfilled through integrated direct B2B Bedbanks, GDS feeds, and partner networks (including RateHawk, WebBeds, and Amadeus).'}
+                ? 'Hotellbestillinger og fly formidles gjennom direkte integrerte B2B Bedbanks og institusjonelle feeds med 0 kr i klubbpåslag. For å dekke transaksjons- og kortkostnader påløper et fast institusjonelt oppgjørs- og API-gebyr på 59 kr (€4.90 / $5.00) per fullført reservasjon.'
+                : 'Hotel bookings and flights are fulfilled through integrated direct B2B Bedbanks and institutional networks at 0% club markup. To recover payment gateway and banking transaction costs, a flat institutional clearing and API dispatch fee of €4.90 (59 NOK / $5.00) applies per completed reservation.'}
             </p>
             <p>
               <strong>{locale === 'no' ? 'Kuponger & Bekreftelser:' : 'Vouchers:'}</strong>{' '}
@@ -139,10 +139,10 @@ export default function TermsOfServicePage() {
                 : 'By opting into the automated rebooking sentinel, you authorize ATLAS to monitor post-booking wholesale price dips and autonomously re-secure the lower rate on your behalf, crediting the net savings back to your chosen payout method.'}
             </p>
             <p>
-              <strong>{locale === 'no' ? 'EU261 Kompensasjon:' : 'Flight Delay Claims:'}</strong>{' '}
+              <strong>{locale === 'no' ? 'EU261 / UK261 Kompensasjon (0% Gebyr):' : 'EC 261 / UK 261 Flight Delay Claims (0% Fee):'}</strong>{' '}
               {locale === 'no'
-                ? 'Krav om flyforsinkelseskompensasjon behandles under EU261/UK261 i samarbeid med autoriserte partnere. Kompensasjonen overføres direkte til medlemmet ved suksess.'
-                : 'Flight delay compensation claims are processed under EU261/UK261 regulations via partner legal claims administrators. Compensation is wired directly to the member upon successful airline recovery.'}
+                ? 'ATLAS overvåker ruter via flyselskapenes endringsvarsler (webhooks) og offisielle NOAA/ICAO METAR-værlogger, og genererer et komplett juridisk kravdokument under EU-forordning 261/2004 og UK 261 med 0 % gebyr, slik at medlemmet beholder 100 % av kompensasjonen direkte fra flyselskapet.'
+                : 'ATLAS monitors booked flights via carrier schedule-change webhooks and official NOAA/ICAO METAR weather station logs, generating a complete statutory demand dossier under Regulation (EC) No 261/2004 & UK 261 with 0% commission deduction so the member retains 100% of the airline payout.'}
             </p>
           </section>
 
@@ -150,26 +150,20 @@ export default function TermsOfServicePage() {
           <section className="space-y-3">
             <h2 className="text-xl font-black text-slate-900">
               {locale === 'no'
-                ? '6. Lojalitetsprogram (Club Credits) og VCC-oppgjør'
-                : '6. Loyalty Program (Club Credits) & VCC Settlement'}
+                ? '6. Rewards Vault (100 % Provisjonsrefusjon) og 30–60 Dagers Escrow-regel'
+                : '6. Rewards Vault (100% Commission Rebate) & 30–60 Day Escrow Rule'}
             </h2>
             <p>
-              <strong>{locale === 'no' ? 'Tokenverdi & Opptjening:' : 'Token Value & Accrual:'}</strong>{' '}
+              <strong>{locale === 'no' ? '100 % Provisjonsrefusjon:' : '100% Commission Rebate:'}</strong>{' '}
               {locale === 'no'
-                ? 'Medlemmer kan opptjene ATLAS Club Credits ved bestillinger. Verdien er fastsatt til 100 poeng = 1,00 USD. Poeng har ingen kontantverdi utenom ATLAS-bestillinger og kan ikke overføres til tredjepart.'
-                : 'Members earn ATLAS Club Credits on qualifying wholesale and cruise reservations. Club Credits are fixed at 100 points = $1.00 USD. Points carry no independent cash liquidation value outside ATLAS bookings.'}
+                ? 'På cruise og luksusresorter med faste utsalgspriser tilbakefører ATLAS 100 % av reisebyråprovisjonen (10–16 %) direkte til medlemmets Rewards Vault. Verdien er fastsatt til 100 poeng = 1,00 USD. Poeng har ingen kontantverdi utenom ATLAS-bestillinger.'
+                : 'On cruises and price-fixed luxury resorts, ATLAS rebates 100% of the booking commission (10%–16%) directly to the member’s Rewards Vault. Credits are valued at 100 points = $1.00 USD and carry no cash withdrawal value outside ATLAS travel bookings.'}
             </p>
             <p>
-              <strong>{locale === 'no' ? 'Maksimal samfinansiering (50 % Tak):' : 'Co-Payment Cap (50% Ceiling):'}</strong>{' '}
+              <strong>{locale === 'no' ? 'Likviditets- og Escrow-regel (30–60 dager):' : 'Points Liquidity & 30–60 Day Bank Settlement Escrow Rule:'}</strong>{' '}
               {locale === 'no'
-                ? 'For å bevare klubbens likviditetsbuffer kan oppsparte Club Credits dekke maksimalt 50 % av en reservasjons totalbeløp. Resterende 50 % må gjøres opp med godkjent betalingskort via Stripe.'
-                : 'To protect platform liquidity and working capital buffers, Club Credits can fund up to a maximum of 50% of any travel transaction. The remaining balance must be paid via an authorized credit card through Stripe.'}
-            </p>
-            <p>
-              <strong>{locale === 'no' ? 'Opptjeningssperre & Utløp:' : 'Vesting Delay & Expiration:'}</strong>{' '}
-              {locale === 'no'
-                ? 'Opptjente poeng frigis etter fullført reise (7 dager for hotell, 14 dager for cruise etter utsjekk) etter bekreftet oppgjør fra reiseleverandør. Poeng utløper etter 18 måneders inaktivitet på medlemskontoen. Se våre utfyllende '
-                : 'Points vest and clear into the member vault following itinerary completion (7 days post check-out for hotels, 14 days for cruises) following partner commission reconciliation. Unredeemed credits expire after 18 months of account inactivity. See our full '}
+                ? 'Ettersom rederier og hotellpartnere gjør opp provisjon 30 til 60 dager etter fullført reise, vises opptjente poeng først som 🟡 Venter på oppgjør (Pending / In Escrow) og kan ikke brukes før pengene er mottatt. Så snart provisjonen er fysisk bokført på HARD ROCK CAPITAL LTD sin bankkonto, endres status til 🟢 Disponibel (Cleared / Spendable) og kan brukes fritt (opptil 100 %) på nye reiser. Se våre utfyllende '
+                : 'Because cruise lines and resort suppliers settle commissions 30 to 60 days after completed travel, earned credits initially post as 🟡 Pending (In Escrow) and cannot be spent or redeemed. Only once the commission funds have physically cleared into HARD ROCK CAPITAL LTD’s bank account do credits transition to 🟢 Cleared / Spendable, at which point they can be redeemed up to 100% toward future travel. See our full '}
               <Link href="/legal/commercial-terms" className="text-amber-600 font-bold hover:underline">
                 {locale === 'no' ? 'Kommersielle vilkår →' : 'Commercial Terms →'}
               </Link>

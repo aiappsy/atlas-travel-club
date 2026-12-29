@@ -43,7 +43,23 @@ export default function CarsPage() {
   // Rental duration calculation
   const rentalDays = Math.max(1, Math.round((new Date(returnDate).getTime() - new Date(pickupDate).getTime()) / (1000 * 3600 * 24)) || 7);
 
-  // Fetch cars from Duffel Cars API route
+  // Mount Welcome Pickups partner widget (partner_id: 122881)
+  useEffect(() => {
+    const host = document.getElementById('welcomepickups');
+    if (!host) return;
+    host.innerHTML = '';
+    const propsScript = document.createElement('script');
+    propsScript.type = 'text/props';
+    propsScript.text = JSON.stringify({ partner_id: '122881' });
+    host.appendChild(propsScript);
+
+    const bundle = document.createElement('script');
+    bundle.src = 'https://cdn.b2b.welcomepickups.com/widget/bundle.js';
+    bundle.async = true;
+    host.appendChild(bundle);
+  }, []);
+
+  // Fetch cars from Global B2B Car Fleet API route
   useEffect(() => {
     async function loadCars() {
       setLoading(true);
@@ -54,7 +70,7 @@ export default function CarsPage() {
           setOffers(data.offers);
         }
       } catch (err) {
-        console.error('Failed to load cars from Duffel provider:', err);
+        console.error('Failed to load cars from Direct Airline NDC provider:', err);
       } finally {
         setLoading(false);
       }
@@ -82,7 +98,7 @@ export default function CarsPage() {
         <div className="max-w-4xl mx-auto text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold uppercase tracking-wider border border-emerald-200">
             <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-            {isNo ? '0 kr i påslag • Globale B2B-priser' : '0% Club Markup • Duffel Global Fleet'}
+            {isNo ? '0 kr i påslag • Globale B2B-priser' : '0% Club Markup • Global B2B Car Fleet'}
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
@@ -92,7 +108,7 @@ export default function CarsPage() {
           <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
             {isNo
               ? 'Atlas tar 0 kr i påslag på leiebil. Du får samme forhandlerpriser som reisebyråene, uten skjulte formidlingsgebyrer. Betaling skjer trygt ved henting.'
-              : 'Atlas adds zero club markup on car rentals. You pay the raw wholesale rate directly at the counter, beating Expedia and Rentalcars retail pricing.'}
+              : 'Atlas adds zero club markup on car rentals. You pay the raw wholesale rate directly at the counter, beating commercial retail portals and rental desk markups.'}
           </p>
 
           {/* Value Prop Proof Badges */}
@@ -106,7 +122,7 @@ export default function CarsPage() {
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2 justify-center">
               <TrendingDown className="w-4 h-4 text-emerald-600 shrink-0" />
               <span className="text-xs font-bold text-slate-700">
-                {isNo ? 'Lavere enn åpne nettsider' : 'Beats Expedia'}
+                {isNo ? 'Lavere enn åpne nettsider' : 'Beats Commercial Portals'}
               </span>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2 justify-center">
@@ -139,7 +155,7 @@ export default function CarsPage() {
               <div className="text-xs text-slate-700 leading-relaxed mt-0.5">
                 {isNo
                   ? 'Som lukket medlemsklubb formidler vi direkte nettopriser fra globale flåteleverandører. Vi legger ikke på formidlingsgebyrer, slik at du sparer på hver leieperiode.'
-                  : 'Atlas receives an 8%–12% backend commission directly from our fleet partner (Duffel). Because we monetize on volume commission, we pass 100% of the wholesale discount directly to our members.'}
+                  : 'Atlas receives an 8%–12% backend commission directly from our fleet partner (Global B2B Fleet). Because we monetize on volume commission, we pass 100% of the wholesale discount directly to our members.'}
               </div>
             </div>
           </div>
@@ -232,13 +248,13 @@ export default function CarsPage() {
         {loading ? (
           <div className="py-20 text-center text-slate-500">
             <div className="w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-sm font-bold">{isNo ? 'Henter sanntids B2B-priser fra Duffel Cars...' : 'Fetching live B2B rates from Duffel Cars...'}</p>
+            <p className="text-sm font-bold">{isNo ? 'Henter sanntids B2B-priser fra Global B2B Car Fleet...' : 'Fetching live B2B rates from Global B2B Car Fleet...'}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {filteredOffers.map((car) => {
               const memberTotal = car.memberPrice;
-              const expediaTotal = car.expediaRetailBenchmark;
+              const publicTotal = car.publicRetailBenchmark;
               const savingsTotal = car.memberInstantSavings;
 
               return (
@@ -259,7 +275,7 @@ export default function CarsPage() {
                         {car.category} ({car.carGroup})
                       </span>
                       <span className="px-3 py-1 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200 backdrop-blur-md">
-                        {isNo ? `Spar ${formatPrice(convertPrice(savingsTotal))} vs Expedia` : `Save ${formatPrice(convertPrice(savingsTotal))} vs Expedia`}
+                        {isNo ? `Spar ${formatPrice(convertPrice(savingsTotal))} vs Commercial Portals` : `Save ${formatPrice(convertPrice(savingsTotal))} vs Commercial Portals`}
                       </span>
                     </div>
 
@@ -311,8 +327,8 @@ export default function CarsPage() {
                         <span>0 kr (0%)</span>
                       </div>
                       <div className="flex justify-between text-slate-500 border-t border-slate-200/60 pt-1">
-                        <span>{isNo ? 'Veil. markedspris:' : 'Expedia Retail:'}</span>
-                        <span className="line-through">{formatPrice(convertPrice(expediaTotal))}</span>
+                        <span>{isNo ? 'Veil. markedspris:' : 'Commercial Portal Retail:'}</span>
+                        <span className="line-through">{formatPrice(convertPrice(publicTotal))}</span>
                       </div>
                     </div>
 
@@ -334,8 +350,8 @@ export default function CarsPage() {
                     <div className="pt-3 border-t border-slate-100 flex items-end justify-between">
                       <div>
                         <div className="text-xs text-slate-400 line-through">
-                          {isNo ? 'Expedia: ' : 'Expedia: '}
-                          {formatPrice(convertPrice(expediaTotal))}
+                          {isNo ? 'Veil. butikkpris: ' : 'Public Retail: '}
+                          {formatPrice(convertPrice(publicTotal))}
                         </div>
                         <div className="flex items-baseline gap-2">
                           <span className="text-2xl font-black text-slate-900">
@@ -364,6 +380,36 @@ export default function CarsPage() {
             })}
           </div>
         )}
+      </div>
+
+      {/* Airport Transfers — Welcome Pickups (370+ Destinations) */}
+      <div className="max-w-6xl mx-auto px-4 mt-10">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 text-sky-800 text-[11px] font-bold uppercase tracking-wider border border-sky-200 mb-2">
+                {isNo ? '370+ destinasjoner • Møt-og-hilse på flyplassen' : '370+ Destinations • Flight-Monitored Airport Transfers'}
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+                {isNo ? 'Forhåndsbestill flyplasstransport' : 'Pre-Book Airport Transfers & Pickups'}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                {isNo
+                  ? 'Fastpris med engelsktalende sjåfør, flysporing og møt-og-hilse i ankomsthallen via vårt partnernettverk.'
+                  : 'Fixed-price airport transfers with English-speaking drivers, flight monitoring, and arrival hall meet-and-greet.'}
+              </p>
+            </div>
+            <a
+              href="https://www.book-online-transfers.com/en/atlastravelclub-airport-taxi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider shrink-0"
+            >
+              {isNo ? 'Åpne full booking-side' : 'Open Full Transfer Portal'} <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+          <div id="welcomepickups" className="min-h-[120px] rounded-xl border border-slate-100 bg-slate-50/60 p-3" />
+        </div>
       </div>
 
       {/* Reservation Modal with Full Financial Transparency */}
@@ -418,8 +464,8 @@ export default function CarsPage() {
                   </div>
                   <div className="text-xs text-emerald-700 font-semibold text-right">
                     {isNo
-                      ? `Du sparer ${formatPrice(convertPrice(selectedCar.memberInstantSavings))} sammenlignet med Expedia`
-                      : `You save ${formatPrice(convertPrice(selectedCar.memberInstantSavings))} compared to Expedia`}
+                      ? `Du sparer ${formatPrice(convertPrice(selectedCar.memberInstantSavings))} sammenlignet med åpne portaler`
+                      : `You save ${formatPrice(convertPrice(selectedCar.memberInstantSavings))} compared to commercial retail portals`}
                   </div>
                 </div>
 

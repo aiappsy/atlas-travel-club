@@ -2,7 +2,7 @@
  * Atlas Travel Club - Central Orchestration Brain
  * 
  * Functions as the Master Dispatcher overseeing specialized domain subagents:
- * 1. Hotel Subagent (WebBeds, RateHawk)
+ * 1. Hotel Subagent (institutional bedbanks, institutional bedbanks)
  * 2. Flight Subagent (Duffel NDC)
  * 3. Lounge Subagent (DragonPass)
  * 4. Cruise Subagent (Traveltek CruiseConnect)

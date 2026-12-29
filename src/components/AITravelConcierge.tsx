@@ -154,8 +154,8 @@ export default function AITravelConcierge() {
     return {
       sender: 'ai',
       text: isNo
-        ? `👋 Velkommen til Atlas Travel Club, ${name}! Jeg er **Aura**, din døgnåpne reiseconcierge.\n\nJeg overvåker lukkede grossistdatabaser, direkte NDC-flynettverk og eksklusive medlemsfordeler over hele verden:\n\n• **Hoteller & suiter**: Ekte B2B-engrospriser med 0 kr i påslag\n• **🏖️ Atlas Signature Resorts**: 7 netter ferieleilighet fra **3 890 NOK** (eller 3 900 poeng) for hele familien\n• **🏨 Atlas Hotel Breaks**: **0 kr i rompris** på 1 500 kvalitetshoteller i Alpene og Sør-Europa (uten spiseplikt eller halvpensjonsfeller)\n\nHva kan jeg hjelpe deg med av reiseråd, ferieleiligheter eller hotellbestillinger i dag?`
-        : `👋 Welcome to Atlas Travel Club, ${name}! I am **Aura**, your private 24/7 Travel Concierge.\n\nI monitor confidential wholesale bedbanks, direct airline NDC networks, and member-exclusive distressed inventory worldwide:\n\n• **Hotels & Suites**: Raw B2B wholesale rates with 0% retail markup\n• **🏖️ Atlas Signature Resorts**: 7-night full condo stays from **3,890 NOK** ($359 USD / 3,900 pts) for up to 6 guests\n• **🏨 Atlas Hotel Breaks**: **$0 room rates** at 1,500 curated partner hotels across the Alps and Southern Europe (zero mandatory meal requirements)\n\nHow may I assist with your reservations, condo weeks, or travel itineraries today?`,
+        ? `👋 Velkommen til Atlas Travel Club, ${name}! Jeg er **Aura**, din døgnåpne reiseconcierge.\n\nJeg overvåker lukkede grossistdatabaser, direkte NDC-flynettverk og eksklusive medlemsfordeler over hele verden:\n\n• **Hoteller & suiter**: Ekte B2B-engrospriser med 0 kr i påslag\n• **🏖️ Atlas Signature Resorts**: 7 netter ferieleilighet fra **3 890 NOK** (eller 3 900 poeng) for hele familien\n\nHva kan jeg hjelpe deg med av reiseråd, ferieleiligheter eller hotellbestillinger i dag?`
+        : `👋 Welcome to Atlas Travel Club, ${name}! I am **Aura**, your private 24/7 Travel Concierge.\n\nI monitor confidential wholesale bedbanks, direct airline NDC networks, and member-exclusive distressed inventory worldwide:\n\n• **Hotels & Suites**: Raw B2B wholesale rates with 0% retail markup\n• **🏖️ Atlas Signature Resorts**: 7-night full condo stays from **3,890 NOK** ($359 USD / 3,900 pts) for up to 6 guests\n\nHow may I assist with your reservations, condo weeks, or travel itineraries today?`,
       time: isNo ? 'Akkurat nå' : 'Just now',
     };
   };
@@ -344,7 +344,7 @@ export default function AITravelConcierge() {
           ...prev,
           {
             sender: 'ai',
-            text: `📡 **Real-Time Travel Market Scan Report** (${new Date().toLocaleTimeString()}):\n\n• **Bedbanks & GDS Polled**: ${data.report.totalFeedsScanned} Active Feeds (institutional bedbanks, institutional bedbanks, Amadeus, W2M, Travco, Sabre)\n• **Inventory Freshness**: ${data.report.propertiesEvaluated.toLocaleString()} properties evaluated with **${data.report.averageWholesaleSpread}%** average retail markup eliminated.\n• **Dynamic Price Drops**: ${data.report.activePruvoDropsDetected} active rate drops captured via Pruvo engine.\n• **EU261 Disruption Alerts**: ${data.report.activeDisruptionAlerts} flight delay claims monitored via ATLAS Sentinel Engine.\n• **Top Arbitrage Opportunity**: ${data.report.topArbitrageDeals[0]?.hotelName} (${data.report.topArbitrageDeals[0]?.city}) saving **${data.report.topArbitrageDeals[0]?.savingsPercent}%**.\n\nAura's recommendations are now 100% synchronized with the live wholesale travel market.`,
+            text: `📡 **Real-Time Travel Market Scan Report** (${new Date().toLocaleTimeString()}):\n\n• **Bedbanks & GDS Polled**: ${data.report.totalFeedsScanned} Active Feeds (institutional bedbanks, institutional bedbanks, Global GDS, Global Wholesale Feeds)\n• **Inventory Freshness**: ${data.report.propertiesEvaluated.toLocaleString()} properties evaluated with **${data.report.averageWholesaleSpread}%** average retail markup eliminated.\n• **Dynamic Price Drops**: ${data.report.activePruvoDropsDetected} active rate drops captured via Price-Drop Sentinel engine.\n• **EU261 Disruption Alerts**: ${data.report.activeDisruptionAlerts} flight delay claims monitored via ATLAS Sentinel Engine.\n• **Top Arbitrage Opportunity**: ${data.report.topArbitrageDeals[0]?.hotelName} (${data.report.topArbitrageDeals[0]?.city}) saving **${data.report.topArbitrageDeals[0]?.savingsPercent}%**.\n\nAura's recommendations are now 100% synchronized with the live wholesale travel market.`,
             time: 'Just now',
           },
         ]);
@@ -819,14 +819,7 @@ export default function AITravelConcierge() {
                 <span>🏖️</span>
                 <span>{isNo ? 'Feriesuiter (fra 3 890 kr)' : 'Condos (from 3,890 NOK)'}</span>
               </Link>
-              <Link
-                href="/hotel-breaks"
-                onClick={() => setIsOpen(false)}
-                className="shrink-0 px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 rounded-xl text-[10px] font-bold text-emerald-900 flex items-center gap-1 transition-colors border border-emerald-200 cursor-pointer"
-              >
-                <span>🏨</span>
-                <span>{isNo ? 'Hotellopphold (0 kr rom)' : 'Hotel Breaks ($0 Room)'}</span>
-              </Link>
+
               <Link
                 href="/nomads"
                 onClick={() => setIsOpen(false)}

@@ -106,7 +106,7 @@ export default function CaseStudyPage() {
           </h2>
 
           <p className="text-sm text-slate-600 leading-relaxed">
-            For the modern traveler, the <strong>"Retail Trap"</strong> is an invisible tax. As framed in the <em>Sovereign Travel Manifesto</em>, paying standard retail prices for a hotel room is effectively a <strong>"voluntary tax"</strong> levied not by the state, but by the "OTA Cartel"—a dominant group of Online Travel Agencies including Expedia, Booking.com, and Hotels.com. These platforms maintain an iron grip on the market by imposing an artificial retail markup that typically ranges from <strong>20% to 45%</strong>.
+            For the modern traveler, the <strong>"Retail Trap"</strong> is an invisible tax. As framed in the <em>Sovereign Travel Manifesto</em>, paying standard retail prices for a hotel room is effectively a <strong>"voluntary tax"</strong> levied not by the state, but by the "OTA Cartel"—dominant commercial Online Travel Agencies and major retail booking middlemen. These platforms maintain an iron grip on the market by imposing an artificial retail markup that typically ranges from <strong>20% to 45%</strong>.
           </p>
 
           <div className="p-5 rounded-2xl bg-amber-50/80 border border-amber-200 text-amber-950 space-y-2">
@@ -226,7 +226,7 @@ export default function CaseStudyPage() {
             <div className="p-5 rounded-2xl bg-slate-800/90 border border-amber-500/30">
               <div className="text-[11px] font-bold text-amber-400 uppercase">3. Total Public Retail Price</div>
               <div className="text-2xl font-black text-white mt-1 font-mono">${totalRetail}</div>
-              <div className="text-xs text-slate-300 mt-1">Final price on Expedia/Hotels.com ($389/nt).</div>
+              <div className="text-xs text-slate-300 mt-1">Final price on Commercial Retail Portals ($389/nt).</div>
             </div>
           </div>
 
@@ -309,7 +309,7 @@ export default function CaseStudyPage() {
                 1. Wholesale Liquidity Access
               </div>
               <p className="text-xs text-slate-600">
-                Direct XML integration into B2B Bedbanks (RateHawk, WebBeds), bypassing the 20%–45% retail markup across 1,000,000+ properties.
+                Direct XML integration into B2B Bedbanks , bypassing the 20%–45% retail markup across 1,000,000+ properties.
               </p>
             </div>
 

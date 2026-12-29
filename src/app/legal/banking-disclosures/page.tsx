@@ -31,7 +31,7 @@ export default function BankingDisclosuresPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-black text-slate-900">1. Program Sponsorship & Partner Bank Disclosures</h2>
             <p>
-              ATLAS VIP Platform Inc. is a financial technology platform and private travel collective, not an FDIC-insured bank.
+              HARD ROCK CAPITAL LTD (Company No. 16833237, trading as "ATLAS") is a private travel club and technology platform, not an FDIC-insured bank.
             </p>
             <p>
               The <strong>ATLAS Obsidian / Gold Visa® Prepaid and Debit Card</strong> program is issued by licensed sponsor bank partners pursuant to a license from Visa U.S.A. Inc. and Visa International. Funds deposited into member card accounts are held by FDIC-insured or FCA-regulated partner financial institutions up to applicable legal limits.
@@ -50,7 +50,7 @@ export default function BankingDisclosuresPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-black text-slate-900">3. Price-Drop Refund & Travel Vault Dividend Settlement</h2>
             <p>
-              <strong>Price-Drop Refunds:</strong> Recovered funds from the automated 24/7 Pruvo Sentinel are credited to the member's designated payout account (original payment card, PayPal, bank wire, or ATLAS card) within 24 to 72 business hours following supplier confirmation.
+              <strong>Price-Drop Refunds:</strong> Recovered funds from the automated 24/7 ATLAS Price-Drop Sentinel are credited to the member's designated payout account (original payment card, PayPal, bank wire, or ATLAS card) within 24 to 72 business hours following supplier confirmation.
             </p>
             <p>
               <strong>Travel Vault Dividends:</strong> Annual club profit share distributions are calculated based on verifiable member booking volume and distributed annually on December 15th to active tier members.

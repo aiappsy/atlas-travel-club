@@ -62,7 +62,7 @@ export default function EuNorwayCompliancePage() {
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-700">
               <li>
-                <strong>EU Digital Markets Act (Regulation (EU) 2022/1925):</strong> The European Commission has formally designated dominant Online Travel Agencies (including Booking.com) as <strong>"Gatekeepers"</strong> under the DMA. Article 5(3) of the DMA explicitly prohibits gatekeepers from imposing wide or narrow Most Favored Nation (MFN) or Rate Parity obligations on accommodation providers. Hotels are legally entitled to supply room nights at lower rates through alternative closed-loop channels.
+                <strong>EU Digital Markets Act (Regulation (EU) 2022/1925):</strong> The European Commission has formally designated dominant major commercial booking portals and retail middlemen as <strong>"Gatekeepers"</strong> under the DMA. Article 5(3) of the DMA explicitly prohibits gatekeepers from imposing wide or narrow Most Favored Nation (MFN) or Rate Parity obligations on accommodation providers. Hotels are legally entitled to supply room nights at lower rates through alternative closed-loop channels.
               </li>
               <li>
                 <strong>French Loi Macron (Code du tourisme Art. L. 311-5-1):</strong> Nullified all rate parity clauses enforced by OTAs in France, establishing the statutory right of hotels to distribute wholesale clearing inventory through private buyer clubs.
@@ -127,7 +127,7 @@ export default function EuNorwayCompliancePage() {
                     <strong>All-Inclusive Pricing:</strong> All room prices displayed to members clearly indicate total room night costs, mandatory local taxes, and resort charges prior to final booking confirmation.
                   </li>
                   <li>
-                    <strong>Verifiable Price Comparisons:</strong> Benchmark comparisons (Expedia, Hotels.com, Agoda) are derived from real-time verifiable public market rates for identical property and room categories.
+                    <strong>Verifiable Price Comparisons:</strong> Benchmark comparisons (major commercial retail booking portals) are derived from real-time verifiable public market rates for identical property and room categories.
                   </li>
                 </ul>
               </div>

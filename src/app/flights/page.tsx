@@ -511,7 +511,7 @@ export default function FlightsPage() {
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="font-bold text-slate-800">
-                {liveOffers.length > 0 ? 'Live Duffel NDC/GDS Flight Inventory' : 'Curated Verified Global Routes'}
+                {liveOffers.length > 0 ? 'Live Direct Airline NDC/GDS Flight Inventory' : 'Curated Verified Global Routes'}
               </span>
               <span>• {displayedFlights.length} Offers Available</span>
             </div>
@@ -601,9 +601,9 @@ export default function FlightsPage() {
 
                   {/* Pricing Ledger & Action */}
                   <div className="bg-slate-50/90 p-5 sm:p-6 border-t border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    {/* Left: 2-column clear rate comparison (Duffel NDC Net vs Public OTA All-In) */}
+                    {/* Left: 2-column clear rate comparison (Direct Airline NDC Net vs Public OTA All-In) */}
                     <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-                      {/* Duffel Live NDC Net Rate Column */}
+                      {/* Direct Airline Live NDC Net Rate Column */}
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-1.5">
                           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -806,7 +806,7 @@ export default function FlightsPage() {
                   )}
 
                   <div className="flex justify-between text-slate-600">
-                    <span>Base Carrier Net Fare (Duffel NDC):</span>
+                    <span>Base Carrier Net Fare (Direct Airline NDC):</span>
                     <span className="font-mono text-slate-900 font-bold">{formatPrice(c.baseNetFare, { sourceCurrency: srcCurr })}</span>
                   </div>
                   <div className="flex justify-between text-slate-600">
@@ -814,7 +814,7 @@ export default function FlightsPage() {
                     <span className="font-mono text-slate-900 font-bold">{formatPrice(c.airportTaxesAndSecurity, { sourceCurrency: srcCurr })}</span>
                   </div>
                   <div className="flex justify-between text-slate-600">
-                    <span>Digital IATA Ticketing Fee (Duffel):</span>
+                    <span>Digital IATA Ticketing Fee (Direct NDC):</span>
                     <span className="font-mono text-slate-900 font-bold">{formatPrice(c.ticketingAndPnrFee, { sourceCurrency: 'USD' })}</span>
                   </div>
                   <div className="flex justify-between text-indigo-700 font-bold">
@@ -829,12 +829,12 @@ export default function FlightsPage() {
                     <span className="font-mono text-emerald-700 font-black">$0.00 (0% Markup)</span>
                   </div>
                   <div className="border-t border-slate-200 pt-2 flex justify-between text-sm font-black text-slate-900">
-                    <span>Duffel All-In Ticket Clearing Rate:</span>
+                    <span>Direct NDC All-In Ticket Clearing Rate:</span>
                     <span className="text-emerald-600 text-lg font-mono">{formatPrice(c.totalAmountCharged, { sourceCurrency: srcCurr })}</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
                     <div>
-                      <div className="text-[11px] text-slate-500 font-bold">Public Retail Comparison (Expedia / OTA):</div>
+                      <div className="text-[11px] text-slate-500 font-bold">Public Retail Comparison (Commercial Portals / OTA):</div>
                       <div className="text-sm font-bold line-through text-slate-400 font-mono">
                         {formatPrice(c.retailOtaComparison, { sourceCurrency: srcCurr })}
                       </div>
@@ -865,7 +865,7 @@ export default function FlightsPage() {
                     <CheckCircle2 className="w-7 h-7 text-emerald-600" />
                   </div>
                   <h4 className="text-lg font-black text-slate-900 pt-1">Electronic Ticket Issued</h4>
-                  <p className="text-emerald-700 text-[11px]">Direct IATA/NDC Settlement Confirmed via Duffel</p>
+                  <p className="text-emerald-700 text-[11px]">Direct IATA/NDC Settlement Confirmed via Direct Airline NDC</p>
                 </div>
 
                 <div className="bg-white rounded-xl p-4 border border-emerald-200 space-y-2">
@@ -970,7 +970,7 @@ export default function FlightsPage() {
                   {isBooking ? (
                     <>
                       <RefreshCw className="w-4 h-4 animate-spin" />
-                      Issuing E-Ticket with Airline (Duffel NDC)...
+                      Issuing E-Ticket with Airline (Direct Airline NDC)...
                     </>
                   ) : (
                     <>

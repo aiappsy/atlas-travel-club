@@ -14,7 +14,7 @@ interface DestinationComparison {
   name: string;
   resortName: string;
   retailOTA: {
-    expedia: number;
+    portalA: number;
     bookingCom: number;
     hotelsCom: number;
     rackRate: number;
@@ -29,7 +29,7 @@ const DESTINATION_DATA: DestinationComparison[] = [
     name: 'Las Vegas, NV',
     resortName: 'The Bellagio Resort & Fountain View Suite',
     retailOTA: {
-      expedia: 389,
+      portalA: 389,
       bookingCom: 395,
       hotelsCom: 389,
       rackRate: 440,
@@ -42,7 +42,7 @@ const DESTINATION_DATA: DestinationComparison[] = [
     name: 'Cancun, Mexico',
     resortName: 'Secrets Riviera All-Inclusive Oceanfront',
     retailOTA: {
-      expedia: 510,
+      portalA: 510,
       bookingCom: 525,
       hotelsCom: 510,
       rackRate: 580,
@@ -55,7 +55,7 @@ const DESTINATION_DATA: DestinationComparison[] = [
     name: 'Paris, France',
     resortName: 'Le Grand Palace Vendôme Deluxe',
     retailOTA: {
-      expedia: 620,
+      portalA: 620,
       bookingCom: 640,
       hotelsCom: 620,
       rackRate: 710,
@@ -68,7 +68,7 @@ const DESTINATION_DATA: DestinationComparison[] = [
     name: 'Orlando, FL',
     resortName: 'Kingdom Bay Family Resort & Waterpark',
     retailOTA: {
-      expedia: 275,
+      portalA: 275,
       bookingCom: 289,
       hotelsCom: 275,
       rackRate: 310,
@@ -81,7 +81,7 @@ const DESTINATION_DATA: DestinationComparison[] = [
     name: 'Tokyo, Japan',
     resortName: 'Tokyo Sky Panorama High-Floor Suite',
     retailOTA: {
-      expedia: 390,
+      portalA: 390,
       bookingCom: 405,
       hotelsCom: 390,
       rackRate: 460,
@@ -116,7 +116,7 @@ export default function SavingsCalculator() {
   const targetHotelId = hotelIdMap[dest.id] || 'bellagio-las-vegas';
 
   // Pricing calculations
-  const otaHotelTotal = dest.retailOTA.expedia * nights;
+  const otaHotelTotal = dest.retailOTA.portalA * nights;
   const wholesaleHotelTotal = dest.wholesaleRate * nights;
   const hotelSavings = otaHotelTotal - wholesaleHotelTotal;
 
@@ -168,7 +168,7 @@ export default function SavingsCalculator() {
               Compare Member Rates vs. Public Portals
             </h2>
             <p className="text-sm text-slate-600">
-              Public booking portals add markups to protect published rates. Below is a live comparison comparing closed-loop member rates against Expedia, Booking.com, and Hotels.com.
+              Public booking portals add markups to protect published rates. Below is a live comparison comparing closed-loop member rates against major public retail portals.
             </p>
           </div>
 
@@ -304,17 +304,17 @@ export default function SavingsCalculator() {
                   <div className="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl text-xs border border-slate-100">
                     <span className="text-slate-600 flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-rose-500"></span>
-                      Expedia.com Public Price:
+                      Public Retail Portal A:
                     </span>
                     <span className="font-mono font-bold text-slate-400 line-through">
-                      {formatPrice(dest.retailOTA.expedia * nights)} ({formatPrice(dest.retailOTA.expedia)}/nt)
+                      {formatPrice(dest.retailOTA.portalA * nights)} ({formatPrice(dest.retailOTA.portalA)}/nt)
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl text-xs border border-slate-100">
                     <span className="text-slate-600 flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-rose-500"></span>
-                      Booking.com Public Price:
+                      Public Retail Portal B:
                     </span>
                     <span className="font-mono font-bold text-slate-400 line-through">
                       {formatPrice(dest.retailOTA.bookingCom * nights)} ({formatPrice(dest.retailOTA.bookingCom)}/nt)
@@ -324,7 +324,7 @@ export default function SavingsCalculator() {
                   <div className="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl text-xs border border-slate-100">
                     <span className="text-slate-600 flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-rose-500"></span>
-                      Hotels.com Public Price:
+                      Public Retail Portal C:
                     </span>
                     <span className="font-mono font-bold text-slate-400 line-through">
                       {formatPrice(dest.retailOTA.hotelsCom * nights)} ({formatPrice(dest.retailOTA.hotelsCom)}/nt)

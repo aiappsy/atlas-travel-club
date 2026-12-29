@@ -29,7 +29,7 @@ export default function SavingsProofPage() {
   // Multi-Vertical ROI State
   // 1. Hotels
   const [hotelNights, setHotelNights] = useState<number>(12); // annual nights
-  const hotelSavingsPerNight = 165; // average wholesale margin saved vs Booking/Expedia
+  const hotelSavingsPerNight = 165; // average wholesale margin saved vs Commercial Retail Portals
 
   // 2. Flights
   const [annualFlights, setAnnualFlights] = useState<number>(4); // roundtrips per year

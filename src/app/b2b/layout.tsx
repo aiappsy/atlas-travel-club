@@ -76,7 +76,7 @@ export default function B2BLayout({
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Atlas B2B Enterprise • Akkreditert Closed User Group (CUG) i henhold til WebBeds & IATA NDC</span>
+            <span>Atlas B2B Enterprise • Akkreditert Closed User Group (CUG) i henhold til institutional bedbanks & IATA NDC</span>
           </div>
           <div className="flex items-center gap-4 text-slate-400">
             <Link href="/terms" className="hover:text-white transition-colors">Betingelser</Link>

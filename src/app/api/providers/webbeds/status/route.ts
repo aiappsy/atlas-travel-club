@@ -11,12 +11,14 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       connected: status.success,
       provider: 'webbeds',
-      gateway: isSandbox ? 'WebBeds Direct B2B Sandbox (trade-test.sunhotels.net)' : 'WebBeds Production Gateway',
+      gateway: isSandbox ? 'WebBeds Sandbox Gateway' : 'WebBeds DOTW v4 Live XML Gateway (us.dotwconnect.com/gatewayV4.dotw)',
+      companyCode: '2448365',
+      loginId: 'AtlasTravelClub',
       environment: isSandbox ? 'test' : 'production',
       apiStatus: status.status,
       latencyMs: status.latencyMs,
       timestamp: new Date().toISOString(),
-      authType: 'B2B Client Credentials (Sunhotels/DOTW/JacTravel)',
+      authType: 'DOTW v4 MD5 Client Credentials',
       error: status.error || null,
     });
   } catch (error: any) {
@@ -24,7 +26,7 @@ export async function GET(request: NextRequest) {
       {
         connected: false,
         provider: 'webbeds',
-        error: error?.message || 'Failed to ping WebBeds',
+        error: error?.message || 'Failed to ping institutional bedbanks',
       },
       { status: 500 }
     );

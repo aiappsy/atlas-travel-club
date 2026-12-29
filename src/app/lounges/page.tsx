@@ -124,7 +124,7 @@ export default function AirportPerksPage() {
         <div className="max-w-4xl mx-auto text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold uppercase tracking-wider border border-amber-200">
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-            {isNo ? 'VIP-flyplasstjenester • DragonPass-partner' : 'Atlas Airport VIP Ecosystem • DragonPass Partner'}
+            {isNo ? 'VIP-flyplasstjenester • Globalt VIP-loungenettverk' : 'Atlas Airport VIP Ecosystem • VIP Lounge Network Partner'}
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
@@ -173,7 +173,7 @@ export default function AirportPerksPage() {
               <div className="text-xs text-slate-700 leading-relaxed mt-0.5">
                 {isNo
                   ? 'Atlas er en lukket medlemsklubb og tjener utelukkende på årskontingenten. Derfor formidler vi flyplasstjenester til direkte engrospriser. En familie på fire sparer ofte over 2 500 kr på lounge, Fast Track og eSIM på en enkelt reise.'
-                  : 'As an exclusive club, Atlas monetizes via annual memberships. We pass 100% of DragonPass wholesale net pricing directly to members without markups, proving immediate ROI.'}
+                  : 'As an exclusive club, Atlas monetizes via annual memberships. We pass 100% of institutional wholesale net pricing directly to members without markups, proving immediate ROI.'}
               </div>
             </div>
           </div>
@@ -290,7 +290,7 @@ export default function AirportPerksPage() {
         {loading ? (
           <div className="py-20 text-center text-slate-500">
             <div className="w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-sm font-bold">{isNo ? 'Henter flyplasstjenester fra DragonPass...' : 'Loading services from DragonPass...'}</p>
+            <p className="text-sm font-bold">{isNo ? 'Henter flyplasstjenester fra VIP Lounge Network...' : 'Loading services from VIP Lounge Network...'}</p>
           </div>
         ) : (
           <div>
@@ -422,8 +422,8 @@ export default function AirportPerksPage() {
                       <p className="text-xs text-slate-500">{d.terminal} • {d.locationDetails}</p>
                       <p className="text-xs text-slate-600 leading-relaxed">
                         {isNo
-                          ? 'Vis ditt digitale Atlas DragonPass-kort ved bestilling for å motta umiddelbar rabatt på mat og alkoholfri drikke.'
-                          : 'Present your digital DragonPass in the terminal to receive instant dining discounts.'}
+                          ? 'Vis ditt digitale digitale Atlas Lounge-pass ved bestilling for å motta umiddelbar rabatt på mat og alkoholfri drikke.'
+                          : 'Present your digital Atlas Lounge Pass in the terminal to receive instant dining discounts.'}
                       </p>
                     </div>
 
@@ -629,7 +629,7 @@ export default function AirportPerksPage() {
 
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
                   <div className="flex justify-between text-slate-600">
-                    <span>{isNo ? 'DragonPass B2B-engrospris:' : 'DragonPass Wholesale:'}</span>
+                    <span>{isNo ? 'B2B-engrospris:' : 'Wholesale Lounge Rate:'}</span>
                     <span className="font-bold text-slate-900">£{activeModalItem.costGbp.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-emerald-700 font-bold">
@@ -681,7 +681,7 @@ export default function AirportPerksPage() {
                 {/* Simulated Digital Barcode / QR display */}
                 <div className="p-5 rounded-2xl bg-slate-950 text-white space-y-3">
                   <div className="text-[11px] uppercase tracking-widest text-amber-400 font-black">
-                    ATLAS • DRAGONPASS PASS
+                    ATLAS • VIP LOUNGE PASS
                   </div>
                   <div className="w-36 h-36 bg-white p-2 rounded-xl mx-auto flex items-center justify-center">
                     {/* Visual QR representation */}

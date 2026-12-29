@@ -293,7 +293,7 @@ function MembershipContent() {
                   Payout & Refund Routing
                 </h3>
                 <p className="text-[11px] text-slate-500">
-                  Choose where your Pruvo price-drop refunds and AirHelp $650 delay compensation are deposited:
+                  Choose where your Automated price-drop refunds and Flight Guardian €600 delay compensation are deposited:
                 </p>
                 <div className="space-y-2 pt-1">
                   <label className="flex items-center gap-3 p-3 rounded-xl border border-emerald-500 bg-emerald-50/50 cursor-pointer">
@@ -537,8 +537,8 @@ function MembershipContent() {
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               {locale === 'no'
-                ? 'Når hoteller samarbeider med offentlige portaler som Expedia og Booking.com, forplikter de seg juridisk til aldri å vise lavere priser åpent. Dette tvinger opp prisene med 20–45 % for å finansiere milliardkampanjer i søkemotorer.'
-                : 'When hotels partner with Expedia and Booking.com, contracts legally bind them never to publicly advertise lower prices. This inflates public hotel rates by 20% to 45% to fund billions in search ads.'}
+                ? 'Når hoteller samarbeider med offentlige portaler som åpne kommersielle bestillingsportaler, forplikter de seg juridisk til aldri å vise lavere priser åpent. Dette tvinger opp prisene med 20–45 % for å finansiere milliardkampanjer i søkemotorer.'
+                : 'When hotels partner with commercial booking portals, contracts legally bind them never to publicly advertise lower prices. This inflates public hotel rates by 20% to 45% to fund billions in search ads.'}
             </p>
           </div>
 
@@ -551,8 +551,8 @@ function MembershipContent() {
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               {locale === 'no'
-                ? 'For å selge ledig kapasitet uten å bryte prispariteten, legger kvalitetshotellene overskuddsrom inn i lukkede grossistdatabaser (WebBeds, RateHawk). Disse engrosprisene er ved lov forbeholdt lukkede medlemsklubber.'
-                : 'To sell surplus rooms without breaching parity, luxury hotels dump inventory into B2B clearinghouses (WebBeds). By statute, these net rates can only be booked behind gated private memberships.'}
+                ? 'For å selge ledig kapasitet uten å bryte prispariteten, legger kvalitetshotellene overskuddsrom inn i lukkede grossistdatabaser (institutional bedbanks, institutional bedbanks). Disse engrosprisene er ved lov forbeholdt lukkede medlemsklubber.'
+                : 'To sell surplus rooms without breaching parity, luxury hotels dump inventory into B2B clearinghouses (institutional bedbanks). By statute, these net rates can only be booked behind gated private memberships.'}
             </p>
           </div>
 
@@ -580,7 +580,7 @@ function MembershipContent() {
             <p className="text-xs text-slate-600 leading-relaxed">
               {locale === 'no'
                 ? 'Automatisk overvåking av flyforsinkelser døgnet rundt. Dersom flyet ditt er over 3 timer forsinket, hjelper vi deg å kreve inntil 7 000 kr (€600) i kontanter uten provisjonskutt (i motsetning til tjenester som tar 35–50 %).'
-                : 'Automated 24/7 flight delay sentinel. If your flight is delayed 3+ hours, we help you recover up to €600 (~7 000 NOK) in statutory cash with 0% legal deduction (unlike AirHelp’s 35–50% cut).'}
+                : 'Automated 24/7 flight delay sentinel. If your flight is delayed 3+ hours, we help you recover up to €600 (~7 000 NOK) in statutory cash with 0% legal deduction (unlike commercial claim agencies’s 35–50% cut).'}
             </p>
           </div>
         </div>
@@ -820,10 +820,12 @@ function MembershipContent() {
         <div className="p-8 rounded-3xl bg-white border border-slate-200 text-center space-y-3 shadow-sm">
           <ShieldCheck className="w-12 h-12 text-emerald-600 mx-auto" />
           <h3 className="text-xl sm:text-2xl font-black text-slate-900">
-            100% Rate Parity Money-Back Guarantee
+            100% Lifetime Value Guarantee
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            If within 30 days of joining you find a publicly available price on Expedia or Booking.com for an identical room and date that ATLAS cannot beat at raw wholesale, we will refund 100% of your membership fee immediately.
+            {locale === 'no'
+              ? 'Garantien er strengt knyttet til aktiv bestilling og fullført reise. Dersom dine verifiserte engrosbesparelser på fullførte reiser i løpet av året ikke overstiger din årskontingent (€110 / 1 290 NOK), refunderer ATLAS 100% av medlemsavgiften din.'
+              : 'The guarantee is strictly tied to active booking and completed travel. If your verified wholesale savings across completed stays during your membership year do not exceed your annual membership fee, ATLAS refunds 100% of your membership fee.'}
           </p>
         </div>
       </div>

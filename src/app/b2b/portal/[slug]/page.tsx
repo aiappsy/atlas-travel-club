@@ -249,7 +249,7 @@ export default function OrganizationPortalPage({
               }`}
             >
               <Plane className="w-3.5 h-3.5" />
-              <span>{isNo ? 'Fly (Duffel NDC + EU261 Sentinel)' : 'Flights (Duffel NDC + EU261 Sentinel)'}</span>
+              <span>{isNo ? 'Fly (Direct Airline NDC + EU261 Sentinel)' : 'Flights (Direct Airline NDC + EU261 Sentinel)'}</span>
             </button>
             <button
               onClick={() => setActiveTab('leisure')}
@@ -335,36 +335,36 @@ export default function OrganizationPortalPage({
               </div>
             </div>
 
-            {/* 2. Gourmet & Spa */}
-            <div className="bg-slate-900/80 border border-rose-500/30 rounded-3xl p-6 space-y-4">
+            {/* 2. Global Wholesale Hotels */}
+            <div className="bg-slate-900/80 border border-emerald-500/30 rounded-3xl p-6 space-y-4">
               <div className="flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full bg-rose-400/20 text-rose-300 text-[10px] font-mono font-bold uppercase border border-rose-400/30">
-                  {isNo ? '0 kr Rompris' : '$0 Room Rate'}
+                <span className="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-300 text-[10px] font-mono font-bold uppercase border border-emerald-400/30">
+                  {isNo ? '0 % Påslag' : '0% Markup'}
                 </span>
-                <span className="text-sm font-mono font-black text-rose-300">
-                  {isNo ? '0 kr rom (500 pts)' : '$0 room (500 pts)'}
+                <span className="text-sm font-mono font-black text-emerald-300">
+                  {isNo ? 'Ren Nettopris' : 'Raw Net Rates'}
                 </span>
               </div>
               <div>
                 <h4 className="text-lg font-bold text-white flex items-center gap-2">
                   <span>🏨</span>
-                  <span>Atlas Hotel Breaks (Hotellopphold)</span>
+                  <span>{isNo ? 'Globale Engroshoteller' : 'Global Wholesale Hotels'}</span>
                 </h4>
                 <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
                   {isNo
-                    ? 'Gratis hotellopphold for 2 personer på kvalitetshoteller i Alpene, Dolomittene, Schwarzwald og Toscana. Betal kun hotellets faste halvpensjonspris (€35–€60/pers/dag) ved utsjekk.'
-                    : 'Complimentary lodging for 2 guests at European partner hotels in the Alps, Black Forest, and Tuscany. Pay only published fixed half-board (€35–€60/guest/day) at checkout.'}
+                    ? 'Over 1,2 millioner hoteller og resorter globalt til ren B2B-grossistpris med 0 % påslag og automatisk prisfall-overvåking frem til innsjekk.'
+                    : 'Over 1.2 million global hotels and resorts at institutional B2B bedbank net rates with 0% markup and automated price-drop monitoring.'}
                 </p>
               </div>
               <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
                 <span className="text-[11px] text-emerald-400 font-semibold">
-                  {isNo ? '✓ Spar 6 700+ kr' : '✓ Save $650+ vs Booking'}
+                  {isNo ? '✓ Spar opptil 40 %' : '✓ Save up to 40% vs Retail'}
                 </span>
                 <Link
-                  href="/hotel-breaks"
+                  href="/hotels"
                   className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition-all flex items-center gap-1"
                 >
-                  <span>{isNo ? 'Reserver hotell' : 'Reserve Hotel'}</span>
+                  <span>{isNo ? 'Søk hoteller' : 'Search Hotels'}</span>
                   <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>

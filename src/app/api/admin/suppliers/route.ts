@@ -4,7 +4,7 @@ import { SupplierConfig } from '@/lib/providers/types';
 let suppliers: SupplierConfig[] = [
   {
     id: 'webbeds',
-    name: 'WebBeds Direct B2B Bedbank',
+    name: 'institutional bedbanks Direct B2B Bedbank',
     category: 'Hotel Bedbank',
     enabled: true,
     apiKey: process.env.WEBBEDS_USERNAME || 'webbeds_auth_pending',
@@ -16,7 +16,7 @@ let suppliers: SupplierConfig[] = [
   },
   {
     id: 'ratehawk',
-    name: 'RateHawk B2B Engine (Emerging Travel)',
+    name: 'institutional bedbanks B2B Engine (Emerging Travel)',
     category: 'Hotel Bedbank',
     enabled: true,
     apiKey: process.env.RATEHAWK_API_KEY || 'ratehawk_auth_pending',
@@ -40,7 +40,7 @@ let suppliers: SupplierConfig[] = [
   },
   {
     id: 'priceline',
-    name: 'Priceline Partner Network (PPN)',
+    name: 'Public Retail Partner Network (PPN)',
     category: 'OTA Partner Network',
     enabled: true,
     apiKey: 'ppn_affiliate_id_7741',

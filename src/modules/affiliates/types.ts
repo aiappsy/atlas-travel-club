@@ -1,9 +1,10 @@
 export interface PartnerCommissionModel {
-  membershipPriceNok: number; // 1 290 NOK
+  membershipPriceNok: number; // 1 290 NOK (€110)
   threeAndFreeThreshold: number; // 3 members = own fee waived
-  directCommissionPerMemberNok: number; // 350 NOK (approx €30)
-  tier2OverridePerMemberNok: number; // 120 NOK (approx €10)
-  b2bCorporateCommissionPercent: number; // 20% recurring
+  directCommissionPerMemberNok: number; // 270 NOK (~€24)
+  tier2OverridePerMemberNok: number; // 90 NOK (~€8)
+  b2bYear1CommissionPercent: number; // 25% Year 1 ACV
+  b2bRenewalCommissionPercent: number; // 10% Recurring Renewal ACV
 }
 
 export interface PartnerIncomeSimulation {
@@ -13,9 +14,12 @@ export interface PartnerIncomeSimulation {
   avgSeatsPerDeal: number;
   b2cDirectAnnualIncomeNok: number;
   b2cTier2AnnualIncomeNok: number;
-  b2bCorporateAnnualIncomeNok: number;
-  totalAnnualIncomeNok: number;
-  monthlyAverageNok: number;
+  b2bCorporateYear1IncomeNok: number;
+  b2bCorporateRenewalIncomeNok: number;
+  b2bTotalContractValueNok: number;
+  totalYear1IncomeNok: number;
+  totalRenewalIncomeNok: number;
+  monthlyAverageYear1Nok: number;
   isMembershipFree: boolean;
 }
 
@@ -28,3 +32,4 @@ export interface PartnerApplicationData {
   estimatedReach: string;
   notes?: string;
 }
+

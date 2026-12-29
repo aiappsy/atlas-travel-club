@@ -58,8 +58,8 @@ export interface AtlasNormalizedCarOffer {
   memberPrice: number;          // Total price member pays (= rawSupplierRate)
   estimatedCommissionPct: number; // 8% - 12% earned by Hard Rock Capital Ltd
   estimatedCommissionAmount: number; // Cash commission earned by Atlas
-  expediaRetailBenchmark: number; // Estimated OTA comparison
-  memberInstantSavings: number;  // Net savings vs Expedia
+  publicRetailBenchmark: number; // Estimated OTA comparison
+  memberInstantSavings: number;  // Net savings vs Commercial Portals
   
   // Policies
   cancellationPolicy: string;
@@ -184,9 +184,9 @@ export class DuffelCarsProvider {
     const commissionPct = 10;
     const estimatedCommissionAmount = Math.round(rawAmount * (commissionPct / 100) * 100) / 100;
     
-    // Expedia Benchmark (Expedia typically adds 18-22% retail markup)
-    const expediaRetailBenchmark = Math.round(rawAmount * 1.20 * 100) / 100;
-    const memberInstantSavings = Math.round((expediaRetailBenchmark - memberPrice) * 100) / 100;
+    // Public Retail Benchmark (Commercial retail sites typically add 18-22% retail markup)
+    const publicRetailBenchmark = Math.round(rawAmount * 1.20 * 100) / 100;
+    const memberInstantSavings = Math.round((publicRetailBenchmark - memberPrice) * 100) / 100;
 
     return {
       id: rate.id,
@@ -213,7 +213,7 @@ export class DuffelCarsProvider {
       memberPrice,
       estimatedCommissionPct: commissionPct,
       estimatedCommissionAmount,
-      expediaRetailBenchmark,
+      publicRetailBenchmark,
       memberInstantSavings,
       cancellationPolicy: 'Gratis avbestilling frem til 48 timer før henting',
       pickupStation: {
@@ -274,7 +274,7 @@ export class DuffelCarsProvider {
         memberPrice: 3450,
         estimatedCommissionPct: 10,
         estimatedCommissionAmount: 345,
-        expediaRetailBenchmark: 4190,
+        publicRetailBenchmark: 4190,
         memberInstantSavings: 740,
         cancellationPolicy: 'Gratis avbestilling frem til 48 timer før henting',
         pickupStation: {
@@ -309,7 +309,7 @@ export class DuffelCarsProvider {
         memberPrice: 4890,
         estimatedCommissionPct: 11,
         estimatedCommissionAmount: 538,
-        expediaRetailBenchmark: 5950,
+        publicRetailBenchmark: 5950,
         memberInstantSavings: 1060,
         cancellationPolicy: 'Gratis avbestilling frem til 48 timer før henting',
         pickupStation: {
@@ -344,7 +344,7 @@ export class DuffelCarsProvider {
         memberPrice: 6400,
         estimatedCommissionPct: 12,
         estimatedCommissionAmount: 768,
-        expediaRetailBenchmark: 7890,
+        publicRetailBenchmark: 7890,
         memberInstantSavings: 1490,
         cancellationPolicy: 'Gratis avbestilling frem til 24 timer før henting',
         pickupStation: {
@@ -379,7 +379,7 @@ export class DuffelCarsProvider {
         memberPrice: 2190,
         estimatedCommissionPct: 9,
         estimatedCommissionAmount: 197,
-        expediaRetailBenchmark: 2690,
+        publicRetailBenchmark: 2690,
         memberInstantSavings: 500,
         cancellationPolicy: 'Gratis avbestilling frem til 48 timer før henting',
         pickupStation: {

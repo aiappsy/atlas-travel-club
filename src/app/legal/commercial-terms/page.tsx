@@ -42,7 +42,7 @@ export default function CommercialTermsPage() {
           <section className="space-y-2.5">
             <h2 className="text-base font-black text-slate-900">1. Scope of Wholesale B2B Distribution</h2>
             <p>
-              HARD ROCK CAPITAL LTD (&quot;ATLAS&quot;, trading as ATLAS Travel Club) operates as an authorized closed-loop technology client connecting verified members directly to licensed global B2B Bedbanks and wholesale liquidity providers (including WebBeds, Travco, and RateHawk).
+              HARD ROCK CAPITAL LTD (&quot;ATLAS&quot;, trading as ATLAS Travel Club) operates as an authorized closed-loop technology client connecting verified members directly to licensed global B2B Bedbanks and wholesale liquidity providers (including institutional bedbanks, Travco, and institutional bedbanks).
             </p>
             <p>
               All wholesale rates procured through these feeds are intended solely for authenticated, password-gated members who have executed the club covenant. Rates are never indexed, broadcast, or resold on public search engines.

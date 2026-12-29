@@ -35,8 +35,8 @@ export const INITIAL_B2B_ORGANIZATIONS: B2BOrganization[] = [
   {
     id: 'org-tekna',
     slug: 'tekna',
-    name: 'Tekna – Teknisk-naturvitenskapelig forening',
-    shortName: 'Tekna',
+    name: 'Nordic Engineering & Executive Association',
+    shortName: 'Enterprise Association',
     tagline: 'Eksklusiv medlemsfordel for 105 000 ingeniører og teknologer',
     primaryColor: '#007272',
     allowedEmailDomains: ['tekna.no', 'student.tekna.no'],
@@ -44,12 +44,12 @@ export const INITIAL_B2B_ORGANIZATIONS: B2BOrganization[] = [
     seatCount: 10000,
     seatsClaimed: 2410,
     contactPerson: {
-      name: 'Medlemsfordeler Tekna',
+      name: 'Executive Member Benefits',
       email: 'fordel@tekna.no',
       role: 'Avdelingsleder Medlemsservice',
     },
     customWelcomeMessage:
-      'Som Tekna-medlem reiser du med markedets beste vilkår. Bestill forretningsreiser og ferier direkte til engrospris, med heldekkende EU261-passasjerbeskyttelse inkludert.',
+      'Som bedrifts- og foreningsmedlem reiser du med markedets beste vilkår. Bestill forretningsreiser og ferier direkte til engrospris, med heldekkende EU261-passasjerbeskyttelse inkludert.',
     discountPercentage: 40,
     annualFeePerSeatNok: 590,
     estimatedSavingsYtdNok: 1840000,
