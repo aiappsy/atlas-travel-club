@@ -110,6 +110,16 @@ async function fetchLiveMetarWeather(icaoCode: string): Promise<{
   };
 }
 
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+};
+
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
+}
+
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
@@ -241,13 +251,16 @@ export async function GET(req: NextRequest) {
         aircraftRegistration: liveAeroData.registration || null,
         aircraftType: liveAeroData.aircraft_type || null,
         inboundFlight: liveAeroData.inbound_fa_flight_id || null,
+        arrivalDelaySeconds: typeof liveAeroData.arrival_delay === 'number' ? liveAeroData.arrival_delay : null,
+        cancelled: Boolean(liveAeroData.cancelled),
       } : null,
+      myflyrightWidgetUrl: process.env.NEXT_PUBLIC_MYFLYRIGHT_WIDGET_URL || '',
       verifiedAt: new Date().toISOString(),
-    });
+    }, { headers: CORS_HEADERS });
   } catch (error: any) {
     return NextResponse.json(
       { error: error?.message || 'Failed to calculate flight statutory entitlement' },
-      { status: 500 }
+      { status: 500, headers: CORS_HEADERS }
     );
   }
 }
