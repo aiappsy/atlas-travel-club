@@ -5,10 +5,21 @@ import { processDisruptionClaim } from '@/lib/flights/claimAutomation';
 
 export const dynamic = 'force-dynamic';
 
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+};
+
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
+}
+
 /**
  * POST /api/flights/monitor
- * Registers a member's flight (ATLAS-booked or external) into Firestore `tracked_flights`
- * so the scheduled FlightAware monitor automatically watches for >=3h delays or cancellations.
+ * Registers a member's flight (ATLAS-booked or external, including The Hemingway Desk)
+ * into Firestore `tracked_flights` so the scheduled FlightAware monitor automatically
+ * watches for >=3h delays or cancellations.
  */
 export async function POST(req: NextRequest) {
   try {
@@ -18,7 +29,7 @@ export async function POST(req: NextRequest) {
     if (!flightNumber || !departureDate || !memberEmail) {
       return NextResponse.json(
         { success: false, error: 'Missing required fields: flightNumber, departureDate, memberEmail' },
-        { status: 400 }
+        { status: 400, headers: CORS_HEADERS }
       );
     }
 
@@ -33,14 +44,20 @@ export async function POST(req: NextRequest) {
       userId: userId || undefined,
     });
 
-    return NextResponse.json({
-      success: ok,
-      message: ok
-        ? `Flight ${flightNumber.toUpperCase()} registered for proactive EC261/UK261 monitoring`
-        : 'Firestore not initialized in this environment',
-    });
+    return NextResponse.json(
+      {
+        success: ok,
+        message: ok
+          ? `Flight ${flightNumber.toUpperCase()} registered for proactive EC261/UK261 monitoring`
+          : 'Firestore not initialized in this environment',
+      },
+      { headers: CORS_HEADERS }
+    );
   } catch (err: any) {
-    return NextResponse.json({ success: false, error: err?.message || 'Monitor registration failed' }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: err?.message || 'Monitor registration failed' },
+      { status: 500, headers: CORS_HEADERS }
+    );
   }
 }
 
