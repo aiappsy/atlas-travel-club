@@ -17,6 +17,14 @@ function clean(val: unknown, maxLen = 300): string {
   return String(val ?? '').trim().slice(0, maxLen);
 }
 
+const VALID_RATE_MODELS = [
+  'promo_code',
+  'free_room_half_board',
+  'value_add_perks',
+  'fixed_package',
+  'channel_api',
+] as const;
+
 /**
  * POST /api/partners/onboard
  * Receives direct hotel onboarding + digital 1-page agreement signature
@@ -35,6 +43,9 @@ export async function POST(req: NextRequest) {
     const website = clean(body.website, 240);
     const roomCount = clean(body.roomCount, 40);
     const pmsSystem = clean(body.pmsSystem, 100);
+    const channelManager = clean(body.channelManager, 100) || 'None / Direct Only';
+    const propertyChannelId = clean(body.propertyChannelId, 120);
+    const requestApiKey = Boolean(body.requestApiKey);
 
     const contactName = clean(body.contactName, 120);
     const contactTitle = clean(body.contactTitle, 100);
@@ -42,19 +53,37 @@ export async function POST(req: NextRequest) {
     const contactPhone = clean(body.contactPhone, 60);
     const reservationsEmail = clean(body.reservationsEmail, 160).toLowerCase() || contactEmail;
 
-    const rateModel = ['promo_code', 'fixed_package', 'channel_api'].includes(body.rateModel)
+    const rateModel = VALID_RATE_MODELS.includes(body.rateModel)
       ? body.rateModel
       : 'promo_code';
+
+    const stayLengths: string[] = Array.isArray(body.stayLengths)
+      ? body.stayLengths.map((x: unknown) => clean(x, 60)).filter(Boolean).slice(0, 6)
+      : ['1-2 Nights', '3-4 Nights', '5-7 Nights (Full Week)'];
+
     const discountPercent = clean(body.discountPercent, 20);
     const promoCode = clean(body.promoCode, 60);
     const bookingEngineUrl = clean(body.bookingEngineUrl, 300);
     const currency = clean(body.currency, 10) || (country.toLowerCase().includes('norway') ? 'NOK' : 'GBP');
     const publicRate = clean(body.publicRate, 40);
     const netRate = clean(body.netRate, 40);
-    const packageNights = clean(body.packageNights, 40);
+    const packageNights = clean(body.packageNights, 60);
     const inclusions = clean(body.inclusions, 400);
     const channelHub = clean(body.channelHub, 100);
-    const settlementMethod = clean(body.settlementMethod, 120);
+
+    // Free Room + Mandatory Half Board fields
+    const halfBoardPricingType = body.halfBoardPricingType === 'guide_range' ? 'guide_range' : 'exact';
+    const halfBoardExactPrice = clean(body.halfBoardExactPrice, 40);
+    const halfBoardMinPrice = clean(body.halfBoardMinPrice, 40);
+    const halfBoardMaxPrice = clean(body.halfBoardMaxPrice, 40);
+    const halfBoardIncludes = clean(body.halfBoardIncludes, 300);
+
+    // Value-Add / Luxury Perks fields
+    const upgradePerk = clean(body.upgradePerk, 200);
+    const hotelCreditAmount = clean(body.hotelCreditAmount, 160);
+    const extraPerks = clean(body.extraPerks, 300);
+
+    const settlementMethod = clean(body.settlementMethod, 160);
     const cancellationPolicy = clean(body.cancellationPolicy, 160) || 'Free cancellation up to 72 hours prior to arrival';
 
     const blackoutPresets: string[] = Array.isArray(body.blackoutPresets)
@@ -62,7 +91,7 @@ export async function POST(req: NextRequest) {
       : [];
     const customBlackouts = clean(body.customBlackouts, 400);
     const availabilityFloor =
-      clean(body.availabilityFloor, 160) ||
+      clean(body.availabilityFloor, 180) ||
       'Minimum 180 open nights/year (Sun-Thu & shoulder seasons) or Last Room Availability outside declared blackouts';
 
     const agreedTerms = Boolean(body.agreedTerms);
@@ -99,12 +128,17 @@ export async function POST(req: NextRequest) {
       website,
       roomCount,
       pmsSystem,
+      channelManager,
+      propertyChannelId,
+      requestApiKey,
+      partnerApiKey: null,
       contactName,
       contactTitle,
       contactEmail,
       contactPhone,
       reservationsEmail,
       rateModel,
+      stayLengths,
       discountPercent,
       promoCode,
       bookingEngineUrl,
@@ -114,6 +148,14 @@ export async function POST(req: NextRequest) {
       packageNights,
       inclusions,
       channelHub,
+      halfBoardPricingType,
+      halfBoardExactPrice,
+      halfBoardMinPrice,
+      halfBoardMaxPrice,
+      halfBoardIncludes,
+      upgradePerk,
+      hotelCreditAmount,
+      extraPerks,
       settlementMethod,
       cancellationPolicy,
       blackoutPresets,
@@ -124,7 +166,7 @@ export async function POST(req: NextRequest) {
         signatoryName,
         signatoryTitle,
         signedAtUtc,
-        agreementVersion: 'v1.0',
+        agreementVersion: 'v1.1',
         legalEntity: 'HARD ROCK CAPITAL LTD (Reg. No. 16833237)',
         clientIp,
         userAgent,
@@ -147,12 +189,23 @@ export async function POST(req: NextRequest) {
     let founderEmailSent = false;
     let partnerEmailSent = false;
 
+    const halfBoardPriceText =
+      halfBoardPricingType === 'guide_range'
+        ? `Guide range ${halfBoardMinPrice || '?'}–${halfBoardMaxPrice || '?'} ${currency}/person/night`
+        : `${halfBoardExactPrice || 'Standard menu price'} ${currency}/person/night`;
+
     const rateSummary =
       rateModel === 'promo_code'
-        ? `Private CUG Promo Code: ${discountPercent || '25'}% off live BAR | Code: ${promoCode || 'To be confirmed'} | Engine: ${bookingEngineUrl || 'N/A'}`
-        : rateModel === 'fixed_package'
-          ? `Fixed Off-Peak Net Package (${packageNights || '2 nights'}): ${netRate || 'TBD'} ${currency} net (vs. ${publicRate || 'N/A'} ${currency} retail) | Inclusions: ${inclusions || 'Breakfast'}`
-          : `Connectivity Hub / Channel Manager API: ${channelHub || pmsSystem || 'TBD'}`;
+        ? `Private CUG Promo Code: -${discountPercent || '25'}% off live BAR | Code: ${promoCode || 'TBD'} | Engine: ${bookingEngineUrl || 'N/A'}`
+        : rateModel === 'free_room_half_board'
+          ? `Free Room (0 ${currency}) + Mandatory Half Board: ${halfBoardPriceText} | Includes: ${halfBoardIncludes || 'Breakfast + Dinner/Buffet'}`
+          : rateModel === 'value_add_perks'
+            ? `Value-Add / Luxury Perks: Upgrade: ${upgradePerk || '1-cat upgrade'} | Credit/Voucher: ${hotelCreditAmount || 'TBD'} | Extras: ${extraPerks || 'Late checkout'}`
+            : rateModel === 'fixed_package'
+              ? `Fixed Off-Peak Net Package (${packageNights || '2 nights'}): ${netRate || 'TBD'} ${currency} net (vs. ${publicRate || 'N/A'} ${currency} retail) | Inclusions: ${inclusions || 'Breakfast'}`
+              : `Connectivity Hub / Channel Manager API: ${channelHub || channelManager || pmsSystem || 'TBD'} (-${discountPercent || '25%'})`;
+
+    const stayLengthsText = stayLengths.length ? stayLengths.join(', ') : 'Flexible (1-7 nights)';
 
     const blackoutSummary = [
       blackoutPresets.length ? blackoutPresets.join(', ') : 'Standard peak holidays',
@@ -169,7 +222,12 @@ export async function POST(req: NextRequest) {
 • Property: ${hotelName} (${category || 'Independent Hotel'}, ${roomCount || '?'} rooms)
 • Location: ${region}, ${country}
 • Website: ${website || 'N/A'}
-• PMS / Booking Engine: ${pmsSystem || 'Not specified'}
+
+Booking Software & Tech Stack:
+• PMS: ${pmsSystem || 'Not specified'}
+• Channel Manager: ${channelManager}
+• Property / Channel ID: ${propertyChannelId || 'Not provided'}
+• Requested ATLAS Partner API Key: ${requestApiKey ? 'YES (auto-issued on approval in Admin)' : 'No'}
 
 Primary Contact & Reservations:
 • Contact: ${contactName} (${contactTitle})
@@ -178,7 +236,8 @@ Primary Contact & Reservations:
 
 Agreed Commercial Model:
 • ${rateSummary}
-• Settlement: ${settlementMethod || (rateModel === 'promo_code' ? 'Direct guest payment at hotel' : 'HARD ROCK CAPITAL LTD Net 7 days post-checkout')}
+• Eligible Stay Lengths: ${stayLengthsText}
+• Settlement: ${settlementMethod || 'Direct guest payment / Net 7 days post-checkout'}
 • Cancellation: ${cancellationPolicy}
 
 Blackouts & Availability:
@@ -189,10 +248,10 @@ Blackouts & Availability:
 Digital Signature Audit:
 • Signed By: ${signatoryName}, ${signatoryTitle}
 • Timestamp (UTC): ${signedAtUtc}
-• Agreement Version: v1.0 (${language.toUpperCase()})
+• Agreement Version: v1.1 (${language.toUpperCase()})
 • Client IP: ${clientIp}
 
-Review & Approve in Admin Portal: https://atlaspartners.web.app/admin.html`;
+Review, Approve & Issue API Key in Admin Portal: https://atlaspartners.web.app/admin.html`;
 
       const partnerSubject =
         language === 'no'
@@ -206,15 +265,16 @@ Review & Approve in Admin Portal: https://atlaspartners.web.app/admin.html`;
 Takk for at dere registrerte ${hotelName} som direkte hotellpartner hos ATLAS Travel Club (drevet av HARD ROCK CAPITAL LTD, UK org.nr. 16833237).
 
 Oppsummering av signert 1-sides partneravtale (Ref: ${partnerId}):
-• Hotell: ${hotelName} (${region})
+• Hotell & System: ${hotelName} (${region}) | PMS: ${pmsSystem} | Channel Manager: ${channelManager}
 • Prismodell: ${rateSummary}
+• Oppholdslengder: ${stayLengthsText}
 • Sperredatoer (Blackout): ${blackoutSummary}
 • Tilgjengelighet: ${availabilityFloor} (med 7 dagers varsel ved ad-hoc sperring; bekreftede bookinger honoreres alltid)
-• Lukket medlemsklubb (CUG): Priser vises utelukkende bak betalt medlemsinnlogging på https://atlastravelclub.com og indekseres aldri i søkemotorer.
+• Lukket medlemsklubb (CUG): Priser og goder vises utelukkende bak betalt medlemsinnlogging på https://atlastravelclub.com og indekseres aldri i søkemotorer.
 • Signert digitalt av: ${signatoryName} (${signatoryTitle}) – ${signedAtUtc}
 
 Neste steg:
-Jeg går gjennom oppsettet i løpet av 24 timer og tar kontakt direkte dersom vi trenger bilder eller bekreftelse på promokode før vi åpner for våre medlemmer.
+Jeg går gjennom oppsettet i løpet av 24 timer og tar kontakt direkte for eventuell teknisk tilkobling / ATLAS Partner API-nøkkel og bilder før vi åpner for våre medlemmer.
 
 Med vennlig hilsen,
 Pål A. Juritzen
@@ -227,15 +287,16 @@ pal@atlastravelclub.com | +47 400 59 493
 Thank you for onboarding ${hotelName} as a Direct Hotel Partner with ATLAS Travel Club (operated by HARD ROCK CAPITAL LTD, UK Company No. 16833237).
 
 Summary of your signed 1-page partner agreement (Ref: ${partnerId}):
-• Property: ${hotelName} (${region}, ${country})
-• Rate Model: ${rateSummary}
+• Property & Tech: ${hotelName} (${region}, ${country}) | PMS: ${pmsSystem} | Channel Manager: ${channelManager}
+• Offer Model: ${rateSummary}
+• Eligible Stay Lengths: ${stayLengthsText}
 • Declared Blackout Dates: ${blackoutSummary}
 • Availability Commitment: ${availabilityFloor} (7 days' written notice for ad-hoc stop-sells; confirmed bookings always honored)
-• Strict Closed User Group (CUG): Your private rates are displayed exclusively behind a paid annual membership login at https://atlastravelclub.com and are never publicly indexed.
+• Strict Closed User Group (CUG): Your private member terms are displayed exclusively behind a paid annual membership login at https://atlastravelclub.com and are never publicly indexed.
 • Digitally Signed By: ${signatoryName} (${signatoryTitle}) at ${signedAtUtc}
 
 Next Steps:
-I will review your property profile within 24 hours and reach out directly if we need photography or a quick test booking before activating your private member listing.
+I will review your property profile within 24 hours and follow up directly regarding technical connection / your ATLAS Partner API key and photography before activating your private member listing.
 
 Warm regards,
 Pål A. Juritzen

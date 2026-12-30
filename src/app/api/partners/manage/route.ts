@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'crypto';
 import { adminDb } from '@/lib/firebaseAdmin';
 
 export const dynamic = 'force-dynamic';
@@ -56,11 +57,22 @@ export async function PATCH(req: NextRequest) {
     const partnerId = String(body.partnerId || '').trim();
     const status = String(body.status || '').trim();
     const internalNotes = body.internalNotes !== undefined ? String(body.internalNotes).slice(0, 1000) : undefined;
+    const forceNewApiKey = Boolean(body.generateApiKey);
 
     if (!partnerId) {
       return NextResponse.json({ success: false, error: 'partnerId is required' }, { status: 400, headers: CORS_HEADERS });
     }
-    const updateData: Record<string, unknown> = { updatedAt: new Date().toISOString() };
+
+    const docRef = adminDb.collection('direct_hotel_partners').doc(partnerId);
+    const existingSnap = await docRef.get();
+    if (!existingSnap.exists) {
+      return NextResponse.json({ success: false, error: 'Partner not found' }, { status: 404, headers: CORS_HEADERS });
+    }
+    const existing = existingSnap.data() || {};
+
+    const now = new Date().toISOString();
+    const updateData: Record<string, unknown> = { updatedAt: now };
+
     if (status) {
       if (!VALID_STATUSES.includes(status as (typeof VALID_STATUSES)[number])) {
         return NextResponse.json({ success: false, error: 'Invalid status' }, { status: 400, headers: CORS_HEADERS });
@@ -71,8 +83,25 @@ export async function PATCH(req: NextRequest) {
       updateData.internalNotes = internalNotes;
     }
 
-    await adminDb.collection('direct_hotel_partners').doc(partnerId).update(updateData);
-    return NextResponse.json({ success: true, partnerId, ...updateData }, { headers: CORS_HEADERS });
+    // Automatically issue an ATLAS Partner API Key upon approval/go-live if not yet issued (or on explicit regenerate)
+    if (
+      forceNewApiKey ||
+      ((status === 'approved' || status === 'live_in_atlas') && !existing.partnerApiKey)
+    ) {
+      updateData.partnerApiKey = `atlas_htl_live_${crypto.randomBytes(12).toString('hex')}`;
+      updateData.apiKeyIssuedAt = now;
+    }
+
+    await docRef.update(updateData);
+    return NextResponse.json(
+      {
+        success: true,
+        partnerId,
+        partnerApiKey: (updateData.partnerApiKey as string) || existing.partnerApiKey || null,
+        ...updateData,
+      },
+      { headers: CORS_HEADERS }
+    );
   } catch (err: any) {
     return NextResponse.json(
       { success: false, error: err?.message || 'Update failed' },
